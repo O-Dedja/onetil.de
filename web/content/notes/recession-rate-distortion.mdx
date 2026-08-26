@@ -1,0 +1,85 @@
+---
+title: "When Is a Recession? Categories as a Rate–Distortion Trade-off"
+date: "2026-08-26"
+summary: "NBER recession dating looks like judgment rather than measurement — because it is: a lossy compression of a multi-dimensional macro state into one bit, in exactly the sense Shannon meant it."
+tags: ["econometrics", "information theory", "philosophy of language"]
+---
+
+## The puzzle
+
+The NBER's Business Cycle Dating Committee does not define a recession as two
+consecutive quarters of falling GDP. It never has. Instead it reads industrial
+production, real income, employment, and wholesale-retail sales alongside GDP,
+and asks a small committee of economists to render a judgment. This gets
+called unscientific fairly often. I want to argue close to the opposite: it is
+close to optimal, for a reason that has nothing to do with economics and
+everything to do with Claude Shannon.
+
+## Rate–distortion, briefly
+
+Say the economy's true state each month is a vector $X \in \mathbb{R}^n$ —
+growth in output, jobs, income, sales. A recession call is a function
+$Y = f(X) \in \{0, 1\}$: one bit. Compressing $n$ correlated numbers into one
+bit necessarily throws information away. Shannon's rate–distortion theory
+asks exactly how much you must throw away to hit a given rate:
+
+$$
+R(D) = \min_{\, p(y \mid x) \,:\, \mathbb{E}[\,d(X,Y)\,] \,\le\, D \,} I(X;Y)
+$$
+
+$R(D)$ is the fewest bits needed so that expected distortion stays under $D$.
+Turn the question around, the way the NBER effectively must: fix the rate at
+$R = 1$ bit — recession or not — and ask which encoder $p(y \mid x)$
+*minimizes* distortion at that rate. That encoder is the best possible
+recession rule, not an arbitrary one.
+
+## Why a hard rule loses
+
+"Two negative quarters of GDP" is one particular choice of $p(y \mid x)$: it
+looks at a single coordinate of $X$ and ignores the rest. If the coordinates
+of $X$ are correlated — and output, employment, and income move together,
+imperfectly — a rule conditioning on only one of them is provably not the
+distortion-minimizing encoder at $R=1$, whenever the other coordinates carry
+information about the shared latent state that the first doesn't fully
+capture on its own. That's the ordinary information-theoretic reason a
+committee can outperform a formula here: more of $X$, used well, gives
+(weakly) lower distortion than less of $X$, at the same rate. A committee
+reading many indicators before calling a date is doing, with human judgment
+instead of a channel code, exactly what rate–distortion theory recommends —
+spend the correlated signal you have before you spend your one bit.
+
+## Where Wittgenstein and Rosch enter
+
+This is also why "recession" resists a dictionary definition. Wittgenstein's
+example was "game": no single feature — competition, luck, rules, fun — is
+common to all of them, only a family of overlapping resemblances. Rosch's
+prototype theory gave the psychological version: categories have graded
+membership around a prototype (a robin is a "better" bird than a penguin)
+rather than sharp necessary-and-sufficient boundaries. 2008–09 is a prototype
+recession: every coordinate of $X$ collapsed together, distortion near zero,
+any reasonable code agrees. Early 2022 in the US — two negative GDP quarters,
+while employment and income kept rising — sits far from the prototype. It is
+exactly the region rate–distortion theory predicts will be contested: the
+point where compressing $X$ to one bit is irreducibly lossy, so different
+admissible codes genuinely disagree with each other. "Family resemblance" and
+"positive distortion at the decision boundary" are the same fact in two
+vocabularies.
+
+## The self-referential part
+
+This site scores its own forecasts the way a recession call would need to be
+scored to avoid the problem above: never with a single hit-or-miss bit. The
+[data](/data) pages report *coverage* — the share of held-out points actually
+inside the stated interval — because collapsing "was the forecast good" to
+one bit is the same lossy operation just diagnosed. A forecast that misses
+its median but whose 80% interval covers the outcome nine times out of ten
+*is* the well-calibrated forecast; a hard right/wrong bit would call it a
+failure and reward a lucky point guess instead. Refusing the one-bit summary
+here isn't a stylistic choice. It's the same discipline the NBER practices
+quietly, and the one Shannon gave a name to in 1959.
+
+---
+
+*$I(X;Y)$ above is the standard Shannon mutual information; $d(\cdot,\cdot)$
+is left as an arbitrary distortion measure. Hamming loss recovers ordinary
+misclassification, but nothing here depends on that particular choice.*

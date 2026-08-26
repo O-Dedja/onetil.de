@@ -1,0 +1,52 @@
+import Link from "next/link";
+import styles from "./Nav.module.css";
+
+const LINKS = [
+  { href: "/notes", label: "Notes" },
+  { href: "/data", label: "Data" },
+  { href: "/colophon", label: "Colophon" },
+];
+
+export function Nav() {
+  return (
+    <header className={styles.nav}>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.wordmark} aria-label="onetil.de — home">
+          <Mark />
+          <span>onetil</span>
+        </Link>
+        <nav aria-label="Primary">
+          <ul className={styles.links}>
+            {LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/**
+ * The recurring mark: a line observed, then a line projected — the
+ * same motif used in the favicon and the chart's forecast origin.
+ * It is the one shape in the system that repeats on purpose.
+ */
+function Mark() {
+  return (
+    <svg
+      className={styles.mark}
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M1 13 L7 9 L11 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M11 11 L17 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="0.5 3" />
+      <circle cx="11" cy="11" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}

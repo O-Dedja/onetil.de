@@ -1,0 +1,25 @@
+[project]
+name = "onetil-engine"
+version = "0.1.0"
+description = "Data acquisition, forecasting, and evaluation for onetil.de"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Heavy ML dependencies stay opt-in — importing onetil_engine never
+# requires torch or the OpenAI SDK; only calling these specific
+# forecasters/providers does. See forecasting/chronos2.py and
+# models/openai_provider.py.
+chronos = ["chronos-forecasting>=2.1.0", "pandas>=2.0"]
+openai = ["openai>=1.0"]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["onetil_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+
+.header {
+  max-width: var(--measure);
+  margin-bottom: var(--space-7);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--step-4);
+  font-style: italic;
+}

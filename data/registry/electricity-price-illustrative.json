@@ -1,0 +1,366 @@
+{
+  "id": "electricity-price-illustrative",
+  "title": "Illustrative day-ahead electricity price",
+  "summary": "A synthetic monthly series standing in for a live feed from the ENTSO-E Transparency Platform, forecast with a seasonal-naive baseline.",
+  "provenance": {
+    "source": "synthetic fixture \u2014 no live source connected yet",
+    "datasetName": "Illustrative day-ahead electricity price",
+    "retrievedAt": "2026-08-26T21:07:18Z",
+    "frequency": "monthly",
+    "units": "EUR/MWh",
+    "geography": "synthetic \u2014 modeled loosely on Central-Western Europe",
+    "sourceUrl": "https://transparency.entsoe.eu/",
+    "transformation": "monthly mean of a simulated AR(1) process with trend and seasonal component",
+    "missingValueTreatment": "none \u2014 fixture has no missing values by construction"
+  },
+  "observations": [
+    {
+      "date": "2021-08-01",
+      "value": 62.96
+    },
+    {
+      "date": "2021-09-01",
+      "value": 68.42
+    },
+    {
+      "date": "2021-10-01",
+      "value": 74.38
+    },
+    {
+      "date": "2021-11-01",
+      "value": 83.4
+    },
+    {
+      "date": "2021-12-01",
+      "value": 83.2
+    },
+    {
+      "date": "2022-01-01",
+      "value": 85.16
+    },
+    {
+      "date": "2022-02-01",
+      "value": 86.89
+    },
+    {
+      "date": "2022-03-01",
+      "value": 79.52
+    },
+    {
+      "date": "2022-04-01",
+      "value": 73.65
+    },
+    {
+      "date": "2022-05-01",
+      "value": 64.51
+    },
+    {
+      "date": "2022-06-01",
+      "value": 50.95
+    },
+    {
+      "date": "2022-07-01",
+      "value": 63.43
+    },
+    {
+      "date": "2022-08-01",
+      "value": 63.59
+    },
+    {
+      "date": "2022-09-01",
+      "value": 75.62
+    },
+    {
+      "date": "2022-10-01",
+      "value": 79.61
+    },
+    {
+      "date": "2022-11-01",
+      "value": 86.21
+    },
+    {
+      "date": "2022-12-01",
+      "value": 95.43
+    },
+    {
+      "date": "2023-01-01",
+      "value": 90.24
+    },
+    {
+      "date": "2023-02-01",
+      "value": 92.11
+    },
+    {
+      "date": "2023-03-01",
+      "value": 82.5
+    },
+    {
+      "date": "2023-04-01",
+      "value": 80.0
+    },
+    {
+      "date": "2023-05-01",
+      "value": 73.97
+    },
+    {
+      "date": "2023-06-01",
+      "value": 60.13
+    },
+    {
+      "date": "2023-07-01",
+      "value": 58.37
+    },
+    {
+      "date": "2023-08-01",
+      "value": 55.42
+    },
+    {
+      "date": "2023-09-01",
+      "value": 63.74
+    },
+    {
+      "date": "2023-10-01",
+      "value": 65.62
+    },
+    {
+      "date": "2023-11-01",
+      "value": 64.18
+    },
+    {
+      "date": "2023-12-01",
+      "value": 82.54
+    },
+    {
+      "date": "2024-01-01",
+      "value": 81.81
+    },
+    {
+      "date": "2024-02-01",
+      "value": 82.77
+    },
+    {
+      "date": "2024-03-01",
+      "value": 77.94
+    },
+    {
+      "date": "2024-04-01",
+      "value": 78.75
+    },
+    {
+      "date": "2024-05-01",
+      "value": 66.84
+    },
+    {
+      "date": "2024-06-01",
+      "value": 60.67
+    },
+    {
+      "date": "2024-07-01",
+      "value": 70.17
+    },
+    {
+      "date": "2024-08-01",
+      "value": 68.43
+    },
+    {
+      "date": "2024-09-01",
+      "value": 63.25
+    },
+    {
+      "date": "2024-10-01",
+      "value": 66.88
+    },
+    {
+      "date": "2024-11-01",
+      "value": 84.42
+    },
+    {
+      "date": "2024-12-01",
+      "value": 85.66
+    },
+    {
+      "date": "2025-01-01",
+      "value": 92.8
+    },
+    {
+      "date": "2025-02-01",
+      "value": 86.09
+    },
+    {
+      "date": "2025-03-01",
+      "value": 82.88
+    },
+    {
+      "date": "2025-04-01",
+      "value": 70.04
+    },
+    {
+      "date": "2025-05-01",
+      "value": 64.68
+    },
+    {
+      "date": "2025-06-01",
+      "value": 65.21
+    },
+    {
+      "date": "2025-07-01",
+      "value": 54.96
+    },
+    {
+      "date": "2025-08-01",
+      "value": 67.99
+    },
+    {
+      "date": "2025-09-01",
+      "value": 70.51
+    },
+    {
+      "date": "2025-10-01",
+      "value": 69.77
+    },
+    {
+      "date": "2025-11-01",
+      "value": 84.85
+    },
+    {
+      "date": "2025-12-01",
+      "value": 82.81
+    },
+    {
+      "date": "2026-01-01",
+      "value": 96.28
+    },
+    {
+      "date": "2026-02-01",
+      "value": 91.22
+    },
+    {
+      "date": "2026-03-01",
+      "value": 91.06
+    },
+    {
+      "date": "2026-04-01",
+      "value": 75.2
+    },
+    {
+      "date": "2026-05-01",
+      "value": 66.11
+    },
+    {
+      "date": "2026-06-01",
+      "value": 68.23
+    },
+    {
+      "date": "2026-07-01",
+      "value": 62.23
+    }
+  ],
+  "illustrative": true,
+  "forecastMeta": {
+    "model": "seasonal-naive",
+    "modelVersion": "1.0.0",
+    "forecastHorizon": 12,
+    "quantileLevels": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+  },
+  "forecast": [
+    {
+      "date": "2026-08-01",
+      "median": 67.99,
+      "lower": 52.9409,
+      "upper": 83.0391
+    },
+    {
+      "date": "2026-09-01",
+      "median": 70.51,
+      "lower": 55.4609,
+      "upper": 85.5591
+    },
+    {
+      "date": "2026-10-01",
+      "median": 69.77,
+      "lower": 54.7209,
+      "upper": 84.8191
+    },
+    {
+      "date": "2026-11-01",
+      "median": 84.85,
+      "lower": 69.8009,
+      "upper": 99.8991
+    },
+    {
+      "date": "2026-12-01",
+      "median": 82.81,
+      "lower": 67.7609,
+      "upper": 97.8591
+    },
+    {
+      "date": "2027-01-01",
+      "median": 96.28,
+      "lower": 81.2309,
+      "upper": 111.3291
+    },
+    {
+      "date": "2027-02-01",
+      "median": 91.22,
+      "lower": 76.1709,
+      "upper": 106.2691
+    },
+    {
+      "date": "2027-03-01",
+      "median": 91.06,
+      "lower": 76.0109,
+      "upper": 106.1091
+    },
+    {
+      "date": "2027-04-01",
+      "median": 75.2,
+      "lower": 60.1509,
+      "upper": 90.2491
+    },
+    {
+      "date": "2027-05-01",
+      "median": 66.11,
+      "lower": 51.0609,
+      "upper": 81.1591
+    },
+    {
+      "date": "2027-06-01",
+      "median": 68.23,
+      "lower": 53.1809,
+      "upper": 83.2791
+    },
+    {
+      "date": "2027-07-01",
+      "median": 62.23,
+      "lower": 47.1809,
+      "upper": 77.2791
+    }
+  ],
+  "evaluation": [
+    {
+      "metric": "MAE",
+      "value": 3.9617,
+      "description": "Mean absolute error over the last 12 held-out points."
+    },
+    {
+      "metric": "RMSE",
+      "value": 4.7041,
+      "description": "Root mean squared error over the same holdout."
+    },
+    {
+      "metric": "MASE",
+      "value": 0.5254,
+      "description": "Holdout MAE relative to in-sample seasonal-naive MAE. Below 1.0 beats that baseline."
+    },
+    {
+      "metric": "coverage",
+      "value": 1.0,
+      "description": "Share of held-out points inside the interval; nominal target is 80%."
+    }
+  ]
+}

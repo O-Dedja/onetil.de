@@ -1,0 +1,312 @@
+/*
+  onetil.de — design tokens
+  ─────────────────────────
+  One palette, one type scale, one spacing scale. Every visual decision
+  in the system should trace back to a variable defined here. If a
+  component needs a value that isn't a token, that's a signal to add
+  the token, not to hardcode the value.
+
+  Palette: a cold, quiet paper-and-ink field with a single accent
+  (a Prussian-blue "Preußischblau", the pigment of blueprints and
+  hand-drawn charts) used to mark projection and interaction. No
+  second hue — the chart's uncertainty band is the same accent at
+  lower opacity, not a different color, so "forecast" always reads
+  as one idea rather than a palette to learn.
+
+  Type: Libre Caslon for anything that is asserted (headings, the
+  wordmark) — a face that has already been legible for three
+  centuries — set against IBM Plex Sans for anything that is read
+  at length, and IBM Plex Mono for anything that is measured
+  (numbers, dates, units, code). Display carries voice; body carries
+  content; mono carries data. Mixing them is a mistake, not a style.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* ── Color ─────────────────────────────────────────── */
+  /* Every foreground/background pairing below (both themes) is
+     WCAG AA or better for normal text — ink on paper ≈16.5:1,
+     ink-muted on paper ≈6.1:1, accent on paper ≈10.7:1 (light);
+     dark mode ranges ≈6.9–14.9:1. Recheck with any color edit. */
+  --paper: #f6f6f3;
+  --paper-raised: #fbfbf9;
+  --ink: #15181c;
+  --ink-muted: #575d65;
+  --line: #dcdbd4;
+  --accent: #1b3a5c;
+  --accent-rgb: 27, 58, 92;
+  --accent-contrast: #f6f6f3;
+  --negative: #7a2e2e;
+
+  /* ── Type families ─────────────────────────────────── */
+  --font-display: "Libre Caslon Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ── Type scale — ratio 1.25 (major third) ────────────
+     Named by step, not by role, so the same scale serves
+     headings, chart labels, and prose without a second system. */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.052rem;
+  --step-6: 3.815rem;
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* ── Space — 4px base ──────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ── Layout ────────────────────────────────────────── */
+  --measure: 65ch;
+  --content-max: 1180px;
+  --radius: 2px;
+  --line-width: 1px;
+
+  /* ── Motion ────────────────────────────────────────── */
+  --duration-fast: 120ms;
+  --duration-base: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15171a;
+    --paper-raised: #1c1f23;
+    --ink: #eceae5;
+    --ink-muted: #9aa1a8;
+    --line: #2b2e33;
+    --accent: #8fb4d9;
+    --accent-rgb: 143, 180, 217;
+    --accent-contrast: #10181f;
+    --negative: #d68f8f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Reset ───────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: var(--leading-normal);
+  font-feature-settings: "tnum" 1;
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible, deliberate focus — never suppressed. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Screen-reader-only utility — used for chart data tables and skip links. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -3rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--space-2) var(--space-4);
+  z-index: 100;
+  transition: top var(--duration-fast) var(--ease-standard);
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ── Typographic roles ─────────────────────────────────
+   Headings default to the display face; everything else
+   inherits body. Roles are applied with classes, not tag
+   selectors, so structure (h1/h2/h3) stays independent of
+   visual size — a note's h1 and the homepage's hero title
+   can share a class without sharing a heading level. */
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  margin: 0;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.hairline {
+  border: none;
+  border-top: var(--line-width) solid var(--line);
+  margin: 0;
+}
+
+/* ── Prose (notes/essays) ──────────────────────────────
+   Deliberately narrow — this is the one place in the
+   system optimized purely for reading, not for showing. */
+.prose {
+  max-width: var(--measure);
+  font-size: var(--step-0);
+  line-height: var(--leading-relaxed);
+}
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+.prose h3 {
+  font-size: var(--step-1);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--space-4);
+}
+.prose li + li {
+  margin-top: var(--space-2);
+}
+.prose a {
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+.prose blockquote {
+  margin: var(--space-6) 0;
+  padding-left: var(--space-5);
+  border-left: var(--line-width) solid var(--accent);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.1em 0.35em;
+}
+.prose pre {
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+.prose pre code {
+  border: none;
+  padding: 0;
+}
+.prose hr {
+  border: none;
+  border-top: var(--line-width) solid var(--line);
+  margin: var(--space-8) 0;
+}
+
+/* KaTeX inherits the mono figures for consistency with the rest
+   of the numeral system, and never overflows its measure. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--space-2) 0;
+}

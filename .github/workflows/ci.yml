@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    name: web (lint + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm run build
+
+  engine:
+    name: engine (lint + test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+
+  pipeline-smoke-test:
+    name: pipeline still runs end-to-end on a clean checkout
+    runs-on: ubuntu-latest
+    needs: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ./engine
+      # Deliberately not a diff against the committed registry: the
+      # synthetic fixture anchors to "today" so its demo data stays
+      # current (see acquisition/synthetic_fixture.py), which means
+      # its own output is never byte-identical two days running.
+      # This only checks that a fresh run still produces a valid
+      # artifact — the shape the website's lib/data.ts depends on.
+      - run: python scripts/run_pipeline.py
+      - name: validate the published artifact has the shape the site expects
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          path = pathlib.Path("data/registry/electricity-price-illustrative.json")
+          artifact = json.loads(path.read_text())
+          required = {"id", "title", "summary", "provenance", "observations"}
+          missing = required - artifact.keys()
+          assert not missing, f"artifact missing required keys: {missing}"
+          assert len(artifact["observations"]) > 0, "artifact has no observations"
+          print("artifact shape OK:", path)
+          PY
