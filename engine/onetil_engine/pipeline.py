@@ -1,12 +1,23 @@
 """
 Orchestrates one dataset from acquisition to a persisted artifact:
-fetch -> fill gaps -> backtest-evaluate -> forecast -> persist.
+fetch -> merge into accumulated history -> fill gaps -> backtest
+-> forecast -> persist.
 
 Deliberately one function, not a class or a workflow-engine DAG —
 with a handful of datasets and one schedule, a scheduler is a
 solution in search of a problem. Reach for real orchestration (see
 docs/architecture.md, "When to add a scheduler") once there is
 enough of both to justify it.
+
+Forecaster selection is a list, tried in order, not a single
+argument: `run_pipeline` calls `.forecast()` on each candidate and
+uses the first that doesn't raise `ImportError`. In practice this
+means "use Chronos-2 if `chronos-forecasting` happens to be
+installed in whatever environment this runs in, otherwise fall back
+to the dataset's own statistical baseline" — with no branch anywhere
+that says so explicitly, and no code to change when Chronos becomes
+available. See `scripts/run_pipeline.py` for how each dataset orders
+its candidates.
 """
 
 from __future__ import annotations
@@ -19,7 +30,8 @@ from onetil_engine.acquisition.base import DataSource
 from onetil_engine.contracts import (
     EvaluationMetric,
     ForecastMeta,
-    ProvenanceMeta,
+    ForecastPoint,
+    ObservationPoint,
     SeriesArtifact,
 )
 from onetil_engine.evaluation.metrics import (
@@ -29,38 +41,70 @@ from onetil_engine.evaluation.metrics import (
     root_mean_squared_error,
 )
 from onetil_engine.forecasting.base import Forecaster
+from onetil_engine.history import load_history, merge, save_history
 from onetil_engine.processing.transform import fill_calendar_gaps
-from onetil_engine.seasonality import season_length_for
 
 QUANTILE_LEVELS: tuple[float, ...] = (0.1, 0.5, 0.9)
 DEFAULT_HORIZON = 12
 BACKTEST_HOLDOUT = 12
 
 
+def select_forecast(
+    candidates: list[Forecaster],
+    observations: list[ObservationPoint],
+    horizon: int,
+    quantile_levels: tuple[float, ...],
+) -> tuple[list[ForecastPoint], Forecaster]:
+    """Try each candidate in order; use the first that runs. An
+    unavailable optional dependency (Chronos-2's torch, say) raises
+    `ImportError` and this moves on to the next candidate rather than
+    failing the whole pipeline."""
+    last_error: Exception | None = None
+    for forecaster in candidates:
+        try:
+            return forecaster.forecast(observations, horizon, quantile_levels), forecaster
+        except ImportError as exc:
+            last_error = exc
+            continue
+    raise RuntimeError(f"no forecaster candidate could run: {last_error}")
+
+
 def run_pipeline(
     source: DataSource,
-    forecaster: Forecaster,
+    forecaster_candidates: list[Forecaster],
     *,
     title: str,
     summary: str,
     registry_dir: Path,
+    history_dir: Path | None = None,
     horizon: int = DEFAULT_HORIZON,
     backtest_holdout: int = BACKTEST_HOLDOUT,
+    mase_season_length: int = 1,
     illustrative: bool = False,
 ) -> SeriesArtifact:
     raw = source.fetch()
-    observations, fill_note = fill_calendar_gaps(raw.observations, raw.provenance.frequency)
+
+    if history_dir is not None:
+        history_path = history_dir / f"{source.id}.csv"
+        observations = merge(load_history(history_path), raw.observations)
+        save_history(history_path, observations)
+    else:
+        observations = raw.observations
+
+    observations, fill_note = fill_calendar_gaps(observations, raw.provenance.frequency)
 
     provenance = raw.provenance
     if provenance.missing_value_treatment is None:
         provenance = replace(provenance, missing_value_treatment=fill_note)
 
-    evaluation = _backtest(observations, forecaster, backtest_holdout, provenance, QUANTILE_LEVELS)
+    evaluation = _backtest(
+        observations, forecaster_candidates, backtest_holdout, mase_season_length, QUANTILE_LEVELS
+    )
 
-    forecast = forecaster.forecast(observations, horizon, QUANTILE_LEVELS)
+    forecast, used = select_forecast(forecaster_candidates, observations, horizon, QUANTILE_LEVELS)
     forecast_meta = ForecastMeta(
-        model=forecaster.name,
-        model_version=forecaster.version,
+        model=used.name,
+        model_version=used.version,
         forecast_horizon=horizon,
         quantile_levels=list(QUANTILE_LEVELS),
         evaluation_methodology=(
@@ -90,18 +134,17 @@ def run_pipeline(
 
 
 def _backtest(
-    observations,
-    forecaster: Forecaster,
+    observations: list[ObservationPoint],
+    forecaster_candidates: list[Forecaster],
     holdout: int,
-    provenance: ProvenanceMeta,
+    mase_season_length: int,
     quantile_levels: tuple[float, ...],
 ) -> list[EvaluationMetric]:
-    m = season_length_for(provenance.frequency)
-    if len(observations) <= holdout + m:
-        return []  # not enough history left to fit after holding out a full season
+    if len(observations) <= holdout + mase_season_length:
+        return []  # not enough history left to fit after holding out the backtest window
 
     train, test = observations[:-holdout], observations[-holdout:]
-    backtest_forecast = forecaster.forecast(train, holdout, quantile_levels)
+    backtest_forecast, used = select_forecast(forecaster_candidates, train, holdout, quantile_levels)
 
     actual = [o.value for o in test]
     predicted = [f.median for f in backtest_forecast]
@@ -114,7 +157,7 @@ def _backtest(
         EvaluationMetric(
             metric="MAE",
             value=round(mean_absolute_error(actual, predicted), 4),
-            description=f"Mean absolute error over the last {holdout} held-out points.",
+            description=f"Mean absolute error over the last {holdout} held-out points ({used.name}).",
         ),
         EvaluationMetric(
             metric="RMSE",
@@ -123,8 +166,10 @@ def _backtest(
         ),
         EvaluationMetric(
             metric="MASE",
-            value=round(mean_absolute_scaled_error(actual, predicted, training_values, m), 4),
-            description="Holdout MAE relative to in-sample seasonal-naive MAE. Below 1.0 beats that baseline.",
+            value=round(
+                mean_absolute_scaled_error(actual, predicted, training_values, mase_season_length), 4
+            ),
+            description="Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline.",
         ),
         EvaluationMetric(
             metric="coverage",

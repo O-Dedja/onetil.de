@@ -11,11 +11,6 @@ export default async function NotesIndex() {
     <div className={styles.wrap}>
       <header className={styles.header}>
         <p className="eyebrow">Notes</p>
-        <h1 className={styles.title}>Mathematics, econometrics, epistemology.</h1>
-        <p className={`${styles.lede} measure`}>
-          Worked out in full: intuition first, then the formal definition,
-          then the derivation, then why it matters.
-        </p>
       </header>
 
       <ol className={styles.list}>

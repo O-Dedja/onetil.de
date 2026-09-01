@@ -23,10 +23,8 @@ from datetime import date
 from statistics import NormalDist
 
 from onetil_engine.contracts import ForecastPoint, ObservationPoint
-from onetil_engine.processing.dates import add_months, to_iso
+from onetil_engine.processing.dates import add_periods, to_iso
 from onetil_engine.seasonality import season_length_for
-
-_STEP_MONTHS = {"monthly": 1, "quarterly": 3}
 
 
 @dataclass(frozen=True)
@@ -64,13 +62,6 @@ class SeasonalNaiveForecaster:
         z_upper = NormalDist().inv_cdf(upper_level)
 
         last_date = date.fromisoformat(observations[-1].date)
-        try:
-            step = _STEP_MONTHS[self.frequency]
-        except KeyError as exc:
-            raise NotImplementedError(
-                f"seasonal-naive can compute a season length for frequency={self.frequency!r} "
-                "but does not yet know how to step its calendar — add it to _STEP_MONTHS"
-            ) from exc
 
         points: list[ForecastPoint] = []
         for h in range(1, horizon + 1):
@@ -79,7 +70,7 @@ class SeasonalNaiveForecaster:
             sigma_h = sigma * (k + 1) ** 0.5
             points.append(
                 ForecastPoint(
-                    date=to_iso(add_months(last_date, step * h)),
+                    date=to_iso(add_periods(last_date, self.frequency, h)),
                     median=round(median, 4),
                     lower=round(median + z_lower * sigma_h, 4),
                     upper=round(median + z_upper * sigma_h, 4),

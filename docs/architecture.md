@@ -1,14 +1,12 @@
 # Architecture
 
-This collects reasoning that doesn't fit naturally inside any single
-file's docstring — decisions that span the repository, and the
-conditions under which each one should be revisited. Read a module's
-own docstring for anything scoped to that file; read this for
-anything bigger than one file.
+Reasoning that spans the repository rather than fitting in one file's
+docstring, and the conditions under which each decision should be
+revisited.
 
 ## The pipeline, as built vs. as sketched
 
-The project brief this repository was built from described:
+The original brief described:
 
 ```
 fetch → validate → transform → time-series representation →
@@ -18,131 +16,168 @@ forecast → uncertainty → evaluation → visualization → interpretation
 `engine/onetil_engine/pipeline.py` implements:
 
 ```
-fetch → fill calendar gaps → backtest-evaluate → forecast → persist
+fetch → merge into accumulated history → fill calendar gaps →
+backtest-evaluate → forecast → persist
 ```
 
-Two stages are implicit rather than separate functions. "Validate" and
-"time-series representation" both collapse into the acquisition
-boundary: `DataSource.fetch()` already returns data in the shape
-`SeriesArtifact` expects — `ObservationPoint` records with an ISO date
-and a float — so there is no separate representation step to write.
-Representation *is* the contract. Splitting it into its own module
-before there is a second, different data shape to reconcile against
-would be solving a problem that does not exist yet.
+"Validate" and "time-series representation" collapse into the
+acquisition boundary: `DataSource.fetch()` already returns data in
+the shape `SeriesArtifact` expects. "Interpretation" — turning a
+forecast into a written sentence via an LLM — still isn't
+implemented; `models/openai_provider.py` is an adapter nothing calls
+yet, because writing the calling code before there's a real reader
+to check the prompt against just means guessing.
 
-"Interpretation" — turning a forecast into a written sentence via an
-LLM — is deliberately not implemented. `models/openai_provider.py`
-exists as an adapter, but nothing calls it. Writing the calling code
-before there is a real page that needs the interpretation would mean
-guessing at a prompt with no real reader to check it against.
+## Why history accumulation instead of always refetching everything
 
-## Why a synthetic fixture instead of a live data source
+SILSO (sunspots) and NOAA's Mauna Loa file return their entire
+history on every request. USGS's earthquake feed and NOAA SWPC's Kp
+index do not — they're rolling windows (roughly the last 30 days).
+Forecasting either honestly needs more history than one fetch of a
+rolling-window source ever contains, so `onetil_engine/history.py`
+persists each dataset's raw observations to `data/history/<id>.csv`
+and merges newly fetched points into it by date, new values winning
+on overlap (a source finalizing a provisional reading should be
+reflected, not shadowed by what was recorded first).
 
-Two honest reasons. First, environment: the sandbox this repository
-was first built in can reach package registries (npm, PyPI) but not
-arbitrary open-data APIs — there was no way to write a live adapter
-and prove it actually works, and an adapter that has never
-successfully run is a worse placeholder than one labeled as such.
-Second, and more durable: a fixture explicitly marked `illustrative`,
-with a `provenance.source` that says so in plain words, is honest. A
-demo dataset quietly posing as live economic data would violate this
-project's own stated principle before a single real dataset was ever
-added to it.
+Full-history sources pass through the same merge unchanged — folding
+a complete series into itself is a no-op — so every `DataSource`
+takes the same path through the pipeline regardless of which kind it
+is. One code path, not a special case for "sources that need this."
 
-`SyntheticElectricityPriceFixture` anchors its date range to "today"
-at call time rather than a fixed historical window, so the demo looks
-current whenever it's regenerated — trading exact day-to-day
-reproducibility (see the CI note below) for never looking obviously
-stale in a screenshot taken years from now.
+## Why earthquakes become a daily count, not a series of magnitudes
 
-**When to replace it**: the moment there is real network access to
-ENTSO-E (or any comparable source), write a `DataSource` against it,
-wire it into `scripts/run_pipeline.py`, and either retire the
-synthetic fixture or keep it as a test double — `tests/test_pipeline.py`
-depends on it being fast, deterministic, and network-free, properties
-a live adapter should not try to have.
+An earthquake feed is irregular events, not a value at every period.
+Forecasting "how big will the next one be, and when" is a
+fundamentally different and much harder problem than forecasting
+"how many M2.5+ events happen per day" — this project does the
+second, explicitly, rather than quietly substituting it for the
+first. `processing/aggregate.daily_event_counts` gives every day in
+range an explicit count, including zero: "nothing happened" is a
+real observation here, not a gap to fill in later.
+
+## Why Chronos-2 is a fallback list, not a single hardcoded choice
+
+Every dataset in `scripts/run_pipeline.py` lists its forecasters in
+preference order:
+
+```python
+forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")]
+```
+
+`pipeline.select_forecast` tries each in turn and uses the first
+that doesn't raise `ImportError`. This is what makes "forecast with
+Chronos-2, with no code change required when it becomes available"
+literally true rather than aspirational: install the `chronos` extra
+anywhere this runs, and every dataset switches over on its own. The
+statistical baseline is never a placeholder for Chronos — it's real,
+tested, and it's what `evaluation/metrics.py`'s MASE checks a
+fancier model against, so "Chronos is worth its complexity here" is
+a number, not an assumption.
+
+## Why two statistical baselines, not one
+
+`SeasonalNaiveForecaster` needs a fixed season length — sensible for
+CO2's clear annual cycle (m=12), meaningless for sunspots (an ~11-year
+cycle, not a fixed period), earthquake counts, or the Kp index (no
+strong fixed periodicity in any of them). `NaiveDriftForecaster`
+(a straight line through the first and last observation, Hyndman &
+Athanasopoulos §5.2) is the general-purpose fallback for exactly
+those cases. Getting its interval right required subtracting the
+drift estimate from each residual before computing their variance —
+skip that and a noise-free trending series reports a wide interval
+purely for having a slope, mistaking trend for uncertainty. See the
+hand-verified test in `tests/test_naive_drift.py` for the failure
+mode this guards against.
+
+## On endpoints verified by research rather than execution
+
+This sandbox can reach package registries (npm, PyPI, GitHub) but not
+most of the open-data APIs this project publishes from — SILSO and
+NOAA's GML either aren't reachable at all or actively decline
+automated fetches from this tooling specifically (gml.noaa.gov's
+robots.txt does; a normal HTTP client, which is what
+`scripts/run_pipeline.py` actually is, is not bound by that the way a
+crawler is). USGS's earthquake feed *was* reachable and fetched live
+while building `acquisition/earthquakes.py` — its format is confirmed,
+not just documented. The other three adapters (sunspots, CO2, Kp) are
+written against each source's own published format documentation,
+and exercised locally by unit tests that mock the HTTP call with a
+realistic sample of that documented shape (`tests/test_acquisition_*.py`)
+— real coverage of the parsing logic, honest about not being a live
+network test. The first scheduled run of `refresh-data.yml`, on
+GitHub's infrastructure with no such restriction, is this project's
+actual first live-network proof for the other three.
+
+## Why there's now a scheduler, and why it's this one
+
+`.github/workflows/refresh-data.yml` runs `scripts/run_pipeline.py`
+on a cron schedule and commits whatever changed. This is the whole
+automation layer — no queue, no bespoke orchestrator, no database.
+With four datasets on one schedule, GitHub Actions' own cron is
+already more infrastructure than the problem needs; a real scheduler
+(Airflow, Dagster) would earn its keep once different datasets need
+different cadences, retries, or failure alerting that a single
+`if git diff --cached --quiet` can't express. `select_forecast`'s
+per-dataset candidate list and `run_pipeline.py`'s per-source
+try/except (one bad source logs and continues, not fails the run)
+are already the seams a real scheduler would hang retries and
+alerting off, so adopting one later shouldn't require rewriting
+either.
+
+`ci.yml` (PR gating) and `refresh-data.yml` (the actual automation)
+are deliberately separate workflows: the first must be fast and
+network-free to be a fair merge gate, the second is allowed to be
+slow and occasionally fail on someone else's API being down.
 
 ## Why the data contract isn't generated (yet)
 
 `web/lib/types.ts` and `engine/onetil_engine/contracts.py` define the
-same `SeriesArtifact` shape twice, by hand, in each language's own
-idiom. That is a real maintenance cost, accepted deliberately rather
-than overlooked: the two can drift. Generating one from the other —
-a JSON Schema as the single source of truth, with codegen for both
-sides — is a legitimate future upgrade, but it is infrastructure that
-pays for itself only once there is more than one producer or consumer
-of the contract. Right now there is exactly one of each. Building a
-schema pipeline today would spend this year's attention on next
-year's problem.
+same `SeriesArtifact` shape twice, by hand. Generating one from the
+other is a legitimate future upgrade that pays for itself once there
+is more than one producer or consumer of the contract; right now
+there is exactly one of each, so a schema pipeline today would spend
+this year's attention on next year's problem.
 
-**When to revisit**: the second time a field is added on one side and
-forgotten on the other. One drift is a mistake; a second is a signal.
-
-## Why there's no scheduler yet
-
-`pipeline.py` is a function, not a class, a queue consumer, or a DAG
-node, and `scripts/run_pipeline.py` is a plain script meant to be run
-by hand or by the simplest possible cron job or CI schedule. With one
-dataset, orchestration tooling — Airflow, Dagster, even a bespoke
-task queue — would add a system to operate for no scheduling problem
-it actually solves yet.
-
-**When to add one**: once there are enough datasets that they need
-different refresh cadences, retries, or failure alerting — not
-before. At that point `run_pipeline()`'s signature (a `DataSource`
-and a `Forecaster` in, a `SeriesArtifact` out) is already the unit of
-work a scheduler would orchestrate; adopting one shouldn't require
-rewriting the pipeline function itself.
+**Revisit when**: the second time a field is added on one side and
+forgotten on the other.
 
 ## Design system: CSS custom properties instead of a framework
 
 `web/app/globals.css` defines every color, size, and spacing value as
-a custom property; nothing is hardcoded outside that file. A utility
-framework (Tailwind) or component library was considered and rejected
-for this project specifically — a utility-class system optimizes for
-speed of assembly, and the fastest way to assemble an interface is
-usually the one that ends up looking like every other interface
-assembled the same way. A dozen explicit tokens are easier to audit
-against the standard this project holds itself to — does every
-visual decision trace back to a documented reason — and they carry no
-framework version to eventually migrate off of.
+a custom property; nothing is hardcoded outside that file. A dozen
+explicit tokens are easier to audit against "does every visual
+decision trace back to a documented reason" than a utility-class
+system optimized for speed of assembly, and they carry no framework
+version to migrate off of later.
 
 ## Fonts: vendored via @fontsource instead of next/font/google
 
-`next/font/google` still needs to reach Google's servers at build
-time, every time. `@fontsource/*` packages vendor the same font files
-through npm, so `npm install` is the only network dependency the type
-system ever has, once. The build works offline afterward, indefinitely
-— even somewhere without general internet access, which is exactly
-the constraint this repository was first built under. Three weights
-each of Libre Caslon Text, IBM Plex Sans, and IBM Plex Mono are the
-entire type system; see `web/app/layout.tsx`.
+`next/font/google` needs to reach Google's servers at build time,
+every time. `@fontsource/*` vendors the same font files through npm,
+so `npm install` is the only network dependency the type system ever
+has. Three weights each of Libre Caslon Text, IBM Plex Sans, and IBM
+Plex Mono are the entire type system; see `web/app/layout.tsx`.
 
 ## MDX compiled by hand instead of next-mdx-remote
 
-`web/lib/mdx.ts` calls `@mdx-js/mdx`'s `evaluate()` directly rather
-than adding `next-mdx-remote` as a dependency. It's the same handful
-of lines that library wraps: read a file, compile MDX with the math
-plugins, run the result. Writing them out means there is no black box
-between "a file in `content/notes/`" and "a rendered page" that a
-future maintainer has to trust instead of read.
+`web/lib/mdx.ts` calls `@mdx-js/mdx`'s `evaluate()` directly. It's
+the same handful of lines that library wraps, and writing them out
+means there's no black box between a file in `content/notes/` and
+the page it renders as.
 
 ## Evaluation: why coverage is a first-class metric, not a footnote
 
-`evaluation/metrics.py` computes MAE, RMSE, and MASE like any
-forecasting library would, but `interval_coverage` is not a
-convenience add-on. This project's central claim is that uncertainty
-should be visible and honest; coverage is the only metric here that
-actually checks that claim against held-out data instead of taking
-the forecaster's word for it. A model can post an excellent MAE and
-still misrepresent its own uncertainty — the two are measured
-independently on purpose, and both are shown on every dataset page.
+`interval_coverage` is the only metric here that checks this
+project's central claim — that uncertainty is shown honestly —
+against held-out data instead of taking the forecaster's word for
+it. A model can post an excellent MAE and still misrepresent its own
+uncertainty; the two are measured independently on purpose, and both
+are shown on every dataset page.
 
 ## Versioning
 
-There is no version negotiation between `web/` and `engine/` yet — one
+No version negotiation between `web/` and `engine/` yet — one
 `SeriesArtifact` shape, one implicit version. If the contract ever
-needs a breaking change, add a top-level `schemaVersion` field to
-`SeriesArtifact` *before* making that change, not after — retrofitting
-a version field once two incompatible shapes already exist in the
-wild is the harder order to do it in.
+needs a breaking change, add a top-level `schemaVersion` field
+*before* making it, not after.

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """
 Run every configured dataset through the pipeline and publish the
-results to data/registry/. This is the one script a cron job, a
-GitHub Action, or a human runs to refresh the site's data.
+results to data/registry/. This is the one script a scheduled
+GitHub Action (see .github/workflows/refresh-data.yml) or a human
+runs to refresh the site's data — and the only place a new dataset
+needs to be registered.
 
     python scripts/run_pipeline.py
 
-Add a new dataset by adding one entry to DATASETS below — nothing
-else in this file needs to change, and nothing outside the engine
-needs to know a new dataset exists until it appears in the registry.
+Each dataset lists its forecaster candidates in preference order.
+Chronos2Forecaster is tried first everywhere; it raises ImportError
+until `pip install -e ".[chronos]"` has been run, at which point
+every dataset below starts using it automatically — no code changes,
+here or anywhere else. See onetil_engine/pipeline.select_forecast.
 """
 
 from __future__ import annotations
@@ -18,32 +22,80 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 
-from onetil_engine.acquisition.synthetic_fixture import SyntheticElectricityPriceFixture
+from onetil_engine.acquisition.co2 import Co2Source
+from onetil_engine.acquisition.earthquakes import EarthquakeCountSource
+from onetil_engine.acquisition.kp_index import KpIndexSource
+from onetil_engine.acquisition.sunspots import SunspotSource
+from onetil_engine.forecasting.chronos2 import Chronos2Forecaster
+from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
 from onetil_engine.forecasting.seasonal_naive import SeasonalNaiveForecaster
 from onetil_engine.pipeline import run_pipeline
 
-REGISTRY_DIR = Path(__file__).resolve().parent.parent / "data" / "registry"
+ROOT = Path(__file__).resolve().parent.parent
+REGISTRY_DIR = ROOT / "data" / "registry"
+HISTORY_DIR = ROOT / "data" / "history"
 
 DATASETS = [
     dict(
-        source=SyntheticElectricityPriceFixture(),
-        forecaster=SeasonalNaiveForecaster(),
-        title="Illustrative day-ahead electricity price",
+        source=SunspotSource(),
+        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
+        title="Daily sunspot number",
         summary=(
-            "A synthetic monthly series standing in for a live feed from the ENTSO-E "
-            "Transparency Platform, forecast with a seasonal-naive baseline."
+            "How active the sun's surface is, day to day. The longest continuously "
+            "measured series in this registry — SILSO's record runs back to 1818."
         ),
-        illustrative=True,
+        mase_season_length=1,
+        horizon=30,
+    ),
+    dict(
+        source=Co2Source(),
+        forecaster_candidates=[Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
+        title="Atmospheric CO2 (Mauna Loa)",
+        summary="The Keeling Curve, continued: monthly atmospheric CO2 with its clear annual cycle.",
+        mase_season_length=12,
+        horizon=12,
+    ),
+    dict(
+        source=EarthquakeCountSource(),
+        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
+        title="Global earthquakes, M2.5+",
+        summary="How many magnitude-2.5-or-larger earthquakes happen per day, worldwide.",
+        mase_season_length=1,
+        horizon=14,
+    ),
+    dict(
+        source=KpIndexSource(),
+        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
+        title="Geomagnetic activity (Kp index)",
+        summary="Daily mean planetary Kp — how disturbed Earth's magnetic field is by the solar wind.",
+        mase_season_length=1,
+        horizon=14,
     ),
 ]
 
 
 def main() -> None:
+    failures = []
     for spec in DATASETS:
-        artifact = run_pipeline(registry_dir=REGISTRY_DIR, **spec)
-        print(f"published {artifact.id} -> data/registry/{artifact.id}.json")
+        source = spec["source"]
+        try:
+            artifact = run_pipeline(
+                registry_dir=REGISTRY_DIR,
+                history_dir=HISTORY_DIR,
+                **spec,
+            )
+        except Exception as exc:  # noqa: BLE001 — one bad source must not sink the rest
+            print(f"FAILED {source.id}: {exc}")
+            failures.append(source.id)
+            continue
+
+        print(f"published {artifact.id} -> data/registry/{artifact.id}.json  (model: {artifact.forecast_meta.model})")
         for metric in artifact.evaluation:
             print(f"  {metric.metric}: {metric.value}")
+
+    if failures:
+        print(f"\n{len(failures)} of {len(DATASETS)} dataset(s) failed: {', '.join(failures)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

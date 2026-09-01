@@ -7,12 +7,9 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.line}>
-          onetil.de — minimal, universal, useful, timeless.{" "}
-          <Link href="/colophon">Read the colophon.</Link>
+          <Link href="/colophon">Colophon</Link>
         </p>
-        <p className={styles.meta}>
-          © {year}. Built to be read in 2030 without embarrassment.
-        </p>
+        <p className={styles.meta}>© {year}</p>
       </div>
     </footer>
   );

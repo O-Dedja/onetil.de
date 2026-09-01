@@ -10,7 +10,7 @@ author.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 
 def add_months(d: date, n: int) -> date:
@@ -22,3 +22,23 @@ def add_months(d: date, n: int) -> date:
 
 def to_iso(d: date) -> str:
     return d.isoformat()
+
+
+_MONTHLY_STEP = {"monthly": 1, "quarterly": 3}
+
+
+def add_periods(d: date, frequency: str, n: int) -> date:
+    """Step a date forward (or back) by `n` periods of `frequency`.
+
+    One dispatcher for every date-stepping need in the engine —
+    forecasters, calendar-gap filling, anything with a frequency
+    string — instead of each module growing its own copy of "what is
+    a period."
+    """
+    if frequency == "daily":
+        return d + timedelta(days=n)
+    if frequency == "weekly":
+        return d + timedelta(weeks=n)
+    if frequency in _MONTHLY_STEP:
+        return add_months(d, _MONTHLY_STEP[frequency] * n)
+    raise NotImplementedError(f"add_periods does not yet support frequency={frequency!r}")

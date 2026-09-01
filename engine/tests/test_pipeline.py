@@ -1,19 +1,22 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from onetil_engine.acquisition.synthetic_fixture import SyntheticElectricityPriceFixture
 from onetil_engine.forecasting.seasonal_naive import SeasonalNaiveForecaster
-from onetil_engine.pipeline import run_pipeline
+from onetil_engine.pipeline import run_pipeline, select_forecast
 
 
 def test_pipeline_end_to_end_writes_valid_artifact(tmp_path: Path):
     source = SyntheticElectricityPriceFixture(months_of_history=48)
     artifact = run_pipeline(
         source,
-        SeasonalNaiveForecaster(),
+        [SeasonalNaiveForecaster()],
         title="Illustrative day-ahead electricity price",
         summary="A synthetic fixture, not a live feed — see provenance.",
         registry_dir=tmp_path,
+        mase_season_length=12,
         horizon=6,
         illustrative=True,
     )
@@ -32,17 +35,109 @@ def test_pipeline_end_to_end_writes_valid_artifact(tmp_path: Path):
 
 
 def test_pipeline_reproducible_with_same_seed(tmp_path: Path):
-    kwargs = {"title": "t", "summary": "s", "illustrative": True}
+    kwargs = {"title": "t", "summary": "s", "illustrative": True, "mase_season_length": 12}
     a = run_pipeline(
         SyntheticElectricityPriceFixture(months_of_history=48, seed=1),
-        SeasonalNaiveForecaster(),
+        [SeasonalNaiveForecaster()],
         registry_dir=tmp_path / "a",
         **kwargs,
     )
     b = run_pipeline(
         SyntheticElectricityPriceFixture(months_of_history=48, seed=1),
-        SeasonalNaiveForecaster(),
+        [SeasonalNaiveForecaster()],
         registry_dir=tmp_path / "b",
         **kwargs,
     )
     assert [o.value for o in a.observations] == [o.value for o in b.observations]
+
+
+def test_pipeline_accumulates_history_across_runs(tmp_path: Path):
+    """A rolling-window source (like the real earthquake/Kp feeds)
+    should have its published series grow across repeated pipeline
+    runs, not shrink back to whatever one fetch happens to return."""
+    history_dir = tmp_path / "history"
+    registry_dir = tmp_path / "registry"
+
+    class RollingWindowSource:
+        id = "rolling"
+
+        def __init__(self, observations):
+            self._observations = observations
+
+        def fetch(self):
+            from onetil_engine.acquisition.base import RawSeries
+            from onetil_engine.contracts import ProvenanceMeta
+
+            return RawSeries(
+                observations=self._observations,
+                provenance=ProvenanceMeta(
+                    source="test",
+                    dataset_name="test",
+                    retrieved_at="2024-01-01T00:00:00Z",
+                    frequency="daily",
+                    units="unit",
+                    geography="test",
+                ),
+            )
+
+    from onetil_engine.contracts import ObservationPoint
+
+    window_1 = [ObservationPoint(date=f"2024-01-{d:02d}", value=float(d)) for d in range(1, 11)]
+    window_2 = [ObservationPoint(date=f"2024-01-{d:02d}", value=float(d)) for d in range(6, 16)]
+
+    from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
+
+    run_pipeline(
+        RollingWindowSource(window_1),
+        [NaiveDriftForecaster(frequency="daily")],
+        title="t",
+        summary="s",
+        registry_dir=registry_dir,
+        history_dir=history_dir,
+        horizon=1,
+    )
+    second = run_pipeline(
+        RollingWindowSource(window_2),
+        [NaiveDriftForecaster(frequency="daily")],
+        title="t",
+        summary="s",
+        registry_dir=registry_dir,
+        history_dir=history_dir,
+        horizon=1,
+    )
+
+    # window_1 gave days 1-10, window_2 gave days 6-15 -> merged history is days 1-15
+    assert [o.date for o in second.observations] == [f"2024-01-{d:02d}" for d in range(1, 16)]
+
+
+def test_select_forecast_falls_back_when_a_candidate_is_unavailable():
+    class BrokenForecaster:
+        name = "broken"
+        version = "0"
+
+        def forecast(self, observations, horizon, quantile_levels):
+            raise ImportError("pretend a heavy dependency is missing")
+
+    from onetil_engine.contracts import ObservationPoint
+    from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
+
+    obs = [ObservationPoint(date=f"2024-01-{d:02d}", value=float(d)) for d in range(1, 11)]
+    _, used = select_forecast(
+        [BrokenForecaster(), NaiveDriftForecaster(frequency="daily")], obs, 3, (0.1, 0.9)
+    )
+    assert used.name == "naive-drift"
+
+
+def test_select_forecast_raises_when_every_candidate_fails():
+    class BrokenForecaster:
+        name = "broken"
+        version = "0"
+
+        def forecast(self, observations, horizon, quantile_levels):
+            raise ImportError("nothing available")
+
+    from onetil_engine.contracts import ObservationPoint
+
+    obs = [ObservationPoint(date="2024-01-01", value=1.0)]
+    with pytest.raises(RuntimeError):
+        select_forecast([BrokenForecaster()], obs, 1, (0.1, 0.9))

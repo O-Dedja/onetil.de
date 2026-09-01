@@ -1,155 +1,115 @@
 # onetil.de
 
 A mathematical notebook, a forecasting laboratory, a philosophical cabinet,
-and a public data instrument, in that order of how often each gets used.
+and a public data instrument.
 
-onetil.de is a personal, evolving repository combining statistics,
-econometrics, time-series forecasting, data visualization, and writing on
-mathematics and epistemology. It is not a portfolio and it is not a SaaS
-dashboard. It is designed to be worked on for years, by one person, and to
-still make sense to a stranger long after that.
+Real, continuously updating phenomena — sunspots, atmospheric CO2, global
+earthquakes, geomagnetic activity — fetched, forecast, and scored
+automatically. No dataset is hand-typed or synthetic; anything shown as
+"illustrative" says so explicitly in its own provenance.
 
 ```
-data  →  model  →  prediction  →  understanding
+fetch  →  accumulate history  →  forecast  →  backtest  →  publish
 ```
 
-Every dataset on the site carries that whole chain with it: where the number
-came from, what touched it, what predicted it, and how well that prediction
-actually did once reality arrived. None of those four things is allowed to
-stand in for another — a forecast is not an observation, a correlation is not
-an explanation, and a model's confidence is only ever displayed as wide as
-its track record earns.
-
-## Philosophy: MUTU
-
-Four principles, applied to design and to code equally:
-
-- **Minimal** — remove anything that doesn't earn its place.
-- **Universal** — favor structures (a type scale, a data contract) that
-  generalize across many future datasets and pages, not one-off solutions.
-- **Useful** — a visualization reveals something or it doesn't belong.
-- **Timeless** — no design trend with a shelf life, no dependency kept
-  around out of inertia.
-
-Durability follows from taking the other four seriously for long enough:
-code and design that a competent stranger could pick up in twenty years
-without an oral history of why anything is the way it is. The full
-philosophy — including how it maps to Dieter Rams' ten principles and to
-Gödel, Escher, Bach's interest in self-reference and formal systems — is
-written out at [`/colophon`](web/app/colophon/page.tsx) on the live site.
-This file stays focused on how the repository actually works.
+That whole chain runs unattended on a schedule
+(`.github/workflows/refresh-data.yml`). Nobody runs a script by hand for
+the site to stay current.
 
 ## Repository layout
 
-Two languages, two toolchains, one seam between them:
-
 ```
 onetil/
-├── web/                  Next.js + TypeScript site (what visitors see)
-│   ├── app/               routes: /, /notes, /notes/[slug], /data, /data/[id], /colophon
-│   ├── components/        TimeSeriesChart (server-rendered SVG), Nav, Footer
-│   ├── content/notes/      essays, as MDX with LaTeX via remark-math/rehype-katex
-│   └── lib/                lib/types.ts (the data contract) + lib/data.ts, lib/mdx.ts
-├── engine/                Python: acquisition, forecasting, evaluation
-│   └── onetil_engine/
-│       ├── contracts.py         Python half of the same data contract
-│       ├── acquisition/          DataSource protocol + the synthetic fixture
-│       ├── processing/           calendar-gap filling, date arithmetic
-│       ├── forecasting/          Forecaster protocol, seasonal-naive, Chronos-2 (stub)
-│       ├── models/               ModelProvider protocol, OpenAI adapter (stub)
-│       ├── evaluation/           MAE, RMSE, MASE, pinball loss, interval coverage
-│       └── pipeline.py           fetch → fill gaps → backtest → forecast → persist
-├── data/registry/          JSON artifacts, one per dataset — the seam itself
-├── scripts/run_pipeline.py  the one script that refreshes data/registry
-├── docs/architecture.md    the "why," collected in one place
-└── .github/workflows/ci.yml
+├── web/                    Next.js + TypeScript site
+│   ├── app/                  /, /notes, /notes/[slug], /data, /data/[id], /colophon
+│   ├── components/charts/    TimeSeriesChart — server-rendered SVG, zero client JS
+│   └── lib/types.ts          the data contract
+├── engine/onetil_engine/
+│   ├── contracts.py           Python half of the same contract
+│   ├── acquisition/           one module per live source (see below)
+│   ├── forecasting/           Forecaster protocol + seasonal-naive, drift, Chronos-2
+│   ├── evaluation/metrics.py  MAE, RMSE, MASE, pinball loss, interval coverage
+│   ├── history.py             accumulates rolling-window sources across runs
+│   └── pipeline.py            fetch → history → backtest → forecast → persist
+├── data/registry/           published JSON, one file per dataset (site reads this)
+├── data/history/            accumulated raw history for rolling-window sources
+├── scripts/run_pipeline.py  the only script; the only place a dataset is registered
+└── .github/workflows/
+    ├── ci.yml                 lint + test on every push (no live network calls)
+    └── refresh-data.yml       scheduled: runs the pipeline, commits what changed
 ```
 
-**Why two languages instead of one.** Next.js and a Python forecasting stack
-(Chronos-2 is PyTorch) do not share a runtime; pretending otherwise with the
-brief's illustrative `app/ | forecasting/ | models/` flat layout would just
-hide the seam instead of designing it. `data/registry/` **is** the designed
-seam: the website only ever reads JSON files from that directory, and the
-engine only ever writes them. Either half can be rewritten in a different
-language without the other noticing, as long as the JSON shape holds.
+## Datasets, live
 
-## The data contract
+| Dataset | Source | Frequency |
+|---|---|---|
+| Daily sunspot number | [SILSO](https://www.sidc.be/SILSO/), Royal Observatory of Belgium | daily |
+| Atmospheric CO2 (Mauna Loa) | [NOAA GML](https://gml.noaa.gov/ccgg/trends/) | monthly |
+| Global earthquakes, M2.5+ | [USGS](https://earthquake.usgs.gov/earthquakes/feed/) | daily count |
+| Geomagnetic Kp index | [NOAA SWPC](https://www.swpc.noaa.gov/) | daily mean |
 
-[`web/lib/types.ts`](web/lib/types.ts) and
-[`engine/onetil_engine/contracts.py`](engine/onetil_engine/contracts.py)
-define the same `SeriesArtifact` shape by hand, in each language's own
-idiom (Python `snake_case` dataclasses, serialized to the `camelCase` JSON
-TypeScript expects). They are kept in sync manually rather than generated
-from a single schema — see docs/architecture.md, "Why the contract isn't
-generated (yet)," for when that stops being the right call.
+Add another: write a class with a `fetch() -> RawSeries` method
+(`acquisition/base.py`), add one entry to `DATASETS` in
+`scripts/run_pipeline.py`. Nothing else changes — the pipeline, the
+homepage grid, `/data`, and the sitemap all pick it up automatically.
+
+Sunspots and CO2 return their full history on every fetch. Earthquakes and
+Kp only expose a rolling window (USGS's feed is 30 days; SWPC's is
+similar), so `onetil_engine.history` merges each run's fetch into
+`data/history/<id>.csv` — the published series grows across runs even
+though no single fetch ever returns more than a slice of it.
+
+## Forecasting
+
+Every dataset lists its forecasters in preference order — Chronos-2 first,
+a statistical baseline always last:
+
+```python
+forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")]
+```
+
+`pipeline.select_forecast` tries each in turn and uses the first that
+doesn't raise `ImportError`. Install `chronos-forecasting`
+(`pip install -e "engine[chronos]"`) and every dataset starts using it —
+no code changes, here or anywhere else. Until then, the baseline runs:
+seasonal-naive with a closed-form interval (Hyndman & Athanasopoulos) for
+CO2's clear annual cycle, naive-with-drift for everything without a fixed
+season (sunspots' cycle is ~11 years, not a fixed period; earthquakes and
+Kp have none). Both baselines are real, tested, always-available methods,
+not placeholders — see their docstrings for the derivations, and
+`evaluation/metrics.py`'s MASE for how "beats the baseline" gets checked
+rather than assumed.
+
+`refresh-data.yml` does not install the `chronos` extra by default —
+running PyTorch and downloading a model on every scheduled run has a real
+cost. Uncomment one line in that workflow to make Chronos the production
+forecaster; the code path is already there.
 
 ## Getting started
 
-**The site**, using the sample data already committed in `data/registry/`:
-
 ```bash
-cd web
-npm install
-npm run dev        # http://localhost:3000
+cd web && npm install && npm run dev        # http://localhost:3000
+
+cd engine && pip install -e ".[dev]" && pytest   # 44 tests, all mocked/deterministic, no network
+
+python scripts/run_pipeline.py    # needs real internet — fetches all four live sources
 ```
 
-**The engine**, to regenerate that sample data or add a new dataset:
+The registry starts empty in this repository. It fills in the moment the
+pipeline runs somewhere with real internet access — locally, or via the
+first scheduled GitHub Action run after this repo is pushed and the
+workflow is enabled.
 
-```bash
-cd engine
-pip install -e ".[dev]"
-pytest                        # 25 tests, all pure-Python, no network
-cd ..
-python scripts/run_pipeline.py   # writes data/registry/*.json
-```
+## On honesty
 
-Core engine dependencies are zero — `pip install -e .` with no extras works
-with nothing beyond the standard library. `chronos-forecasting` (PyTorch)
-and the `openai` SDK are optional extras (`.[chronos]`, `.[openai]`) so the
-heavy dependencies stay opt-in; see the docstrings in
-`forecasting/chronos2.py` and `models/openai_provider.py` before activating
-either.
-
-Copy `.env.example` to `.env` before activating the OpenAI provider —
-nothing else in the repository needs environment variables.
-
-## The forecasting baseline, and why it's not a placeholder
-
-The default forecaster is seasonal-naive with a closed-form prediction
-interval (Hyndman & Athanasopoulos, *Forecasting: Principles and Practice*,
-3rd ed., §5.5), not a stand-in for Chronos-2. It needs no fitting, its
-uncertainty has a derivation instead of a tunable knob, and — most
-importantly — it is the baseline every more powerful model this project
-adds has to beat. `evaluation/metrics.py` includes MASE (mean absolute
-scaled error) precisely so that claim is checkable rather than assumed:
-below 1.0 means a model beat this baseline on real held-out data, above 1.0
-means it didn't, regardless of how sophisticated it is.
-
-## Extending
-
-**Add a dataset** — write a class satisfying `DataSource` (one `fetch()`
-method), add an entry to `DATASETS` in `scripts/run_pipeline.py`. Nothing
-else changes.
-
-**Swap the forecaster** — write a class satisfying `Forecaster`
-(`forecasting/base.py`), pass it to `run_pipeline()` instead of
-`SeasonalNaiveForecaster()`. `Chronos2Forecaster` in `forecasting/chronos2.py`
-is that swap, already drafted against the real `chronos-forecasting` API —
-see its docstring for the one caveat before trusting it blindly.
-
-**Add a page** — the site is a normal Next.js App Router tree; nothing
-about `/notes` or `/data` is special beyond what's already there to copy.
-
-## Testing and CI
-
-`.github/workflows/ci.yml` runs three jobs on every push: ESLint + a
-production build for `web/`, `ruff` + `pytest` for `engine/`, and a smoke
-test that runs the pipeline end-to-end on a clean checkout and validates the
-artifact shape — not a byte-diff against committed data, since the
-synthetic fixture deliberately anchors to "today" and is never identical
-two days running (see its docstring).
+Nothing here is allowed to look more certain than it is. A dashed line is
+always a projection, never an observation; a shaded band is always the
+model's stated uncertainty, checked against what actually happened
+(`interval_coverage`), not just claimed. Anything synthetic is labeled
+`illustrative` in its own data, not just in prose about it — see
+`docs/architecture.md` for what that flag is for and when it's used.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). onetil.de itself, the writing and the
-specific datasets it publishes, is not software and isn't covered by it.
+MIT — see [`LICENSE`](LICENSE). The specific datasets published here are
+not software and aren't covered by it.

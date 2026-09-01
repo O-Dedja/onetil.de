@@ -1,0 +1,51 @@
+name: Refresh data
+
+# This is the automation: on a schedule, fetch every configured
+# dataset, forecast it, and commit whatever changed — no one runs
+# scripts/run_pipeline.py by hand, ever, once this is enabled. If the
+# repo is connected to Vercel (or any host that redeploys on push),
+# the resulting commit also republishes the live site automatically,
+# closing the loop from "new data exists" to "the site shows it"
+# with zero manual steps in between.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours — generous for the slowest source (CO2, monthly) and safe for the fastest (Kp, 3-hourly)
+  workflow_dispatch: {} # lets you trigger a refresh manually from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -e ./engine
+
+      # Chronos-2 is deliberately NOT installed by default here: it
+      # pulls in torch and downloads a ~120M-parameter model on every
+      # run, which costs real CI minutes and disk for a scheduled job
+      # that fires every few hours. Uncomment to make Chronos the
+      # forecaster used in production runs — nothing else changes,
+      # per onetil_engine.pipeline.select_forecast.
+      # - run: pip install -e "./engine[chronos]"
+
+      - run: python scripts/run_pipeline.py
+
+      - name: Commit and push if the data changed
+        run: |
+          git config user.name "onetil-bot"
+          git config user.email "bot@onetil.de"
+          git add data/registry data/history
+          if git diff --cached --quiet; then
+            echo "no changes to publish"
+          else
+            git commit -m "Refresh data ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push
+          fi

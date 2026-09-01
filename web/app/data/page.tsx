@@ -11,12 +11,6 @@ export default async function DataIndex() {
     <div className={styles.wrap}>
       <header className={styles.header}>
         <p className="eyebrow">Data</p>
-        <h1 className={styles.title}>Every series, with its source and its scorecard.</h1>
-        <p className={`${styles.lede} measure`}>
-          No dataset appears here without where it came from, which model
-          forecast it, and how that model actually performed against data it
-          hadn&rsquo;t seen.
-        </p>
       </header>
 
       {series.length === 0 ? (

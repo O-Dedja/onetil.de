@@ -9,11 +9,15 @@ interface TimeSeriesChartProps {
   unit: string;
   seriesLabel: string;
   caption?: string;
+  /** Smaller, axis-free rendering for grid cards (the homepage). */
+  compact?: boolean;
 }
 
 const WIDTH = 960;
 const HEIGHT = 420;
 const MARGIN = { top: 28, right: 28, bottom: 36, left: 56 };
+const COMPACT_HEIGHT = 220;
+const COMPACT_MARGIN = { top: 12, right: 12, bottom: 12, left: 12 };
 
 /**
  * Renders observed history as a solid line and any forecast as a
@@ -28,10 +32,14 @@ export function TimeSeriesChart({
   unit,
   seriesLabel,
   caption,
+  compact = false,
 }: TimeSeriesChartProps) {
   if (observations.length === 0) {
     return <p className={styles.empty}>No observations yet for {seriesLabel}.</p>;
   }
+
+  const height = compact ? COMPACT_HEIGHT : HEIGHT;
+  const margin = compact ? COMPACT_MARGIN : MARGIN;
 
   const obsDates = observations.map((d) => new Date(d.date));
   const fDates = forecast.map((d) => new Date(d.date));
@@ -46,11 +54,11 @@ export function TimeSeriesChart({
 
   const x = scaleTime()
     .domain([allDates[0], allDates[allDates.length - 1]])
-    .range([MARGIN.left, WIDTH - MARGIN.right]);
+    .range([margin.left, WIDTH - margin.right]);
 
   const y = scaleLinear()
     .domain([valueExtent[0] - pad, valueExtent[1] + pad])
-    .range([HEIGHT - MARGIN.bottom, MARGIN.top]);
+    .range([height - margin.bottom, margin.top]);
 
   const observedLine = d3line<ObservationPoint>()
     .x((d) => x(new Date(d.date)))
@@ -84,8 +92,8 @@ export function TimeSeriesChart({
         .curve(curveMonotoneX)(forecastSeries)
     : null;
 
-  const yTicks = y.ticks(4);
-  const xTicks = x.ticks(Math.min(6, allDates.length));
+  const yTicks = compact ? [] : y.ticks(4);
+  const xTicks = compact ? [] : x.ticks(Math.min(6, allDates.length));
   const originX = x(obsDates[obsDates.length - 1]);
   const hasForecast = forecast.length > 0;
 
@@ -95,7 +103,7 @@ export function TimeSeriesChart({
   return (
     <figure className={styles.figure}>
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        viewBox={`0 0 ${WIDTH} ${height}`}
         role="img"
         aria-labelledby="chart-title chart-desc"
         className={styles.svg}
@@ -112,13 +120,13 @@ export function TimeSeriesChart({
         {yTicks.map((t) => (
           <g key={t}>
             <line
-              x1={MARGIN.left}
-              x2={WIDTH - MARGIN.right}
+              x1={margin.left}
+              x2={WIDTH - margin.right}
               y1={y(t)}
               y2={y(t)}
               className={styles.gridline}
             />
-            <text x={MARGIN.left - 10} y={y(t)} className={styles.axisLabel} textAnchor="end" dominantBaseline="middle">
+            <text x={margin.left - 10} y={y(t)} className={styles.axisLabel} textAnchor="end" dominantBaseline="middle">
               {numFmt.format(t)}
             </text>
           </g>
@@ -129,7 +137,7 @@ export function TimeSeriesChart({
           <text
             key={i}
             x={x(t)}
-            y={HEIGHT - MARGIN.bottom + 20}
+            y={height - margin.bottom + 20}
             className={styles.axisLabel}
             textAnchor="middle"
           >
@@ -143,13 +151,15 @@ export function TimeSeriesChart({
             <line
               x1={originX}
               x2={originX}
-              y1={MARGIN.top}
-              y2={HEIGHT - MARGIN.bottom}
+              y1={margin.top}
+              y2={height - margin.bottom}
               className={styles.originLine}
             />
-            <text x={originX + 6} y={MARGIN.top + 12} className={styles.originLabel}>
-              forecast →
-            </text>
+            {!compact && (
+              <text x={originX + 6} y={margin.top + 12} className={styles.originLabel}>
+                forecast →
+              </text>
+            )}
           </>
         )}
 
@@ -157,13 +167,15 @@ export function TimeSeriesChart({
         {forecastLine && <path d={forecastLine} className={styles.forecastLine} />}
         <path d={observedLine ?? undefined} className={styles.observedLine} />
 
-        <line
-          x1={MARGIN.left}
-          x2={WIDTH - MARGIN.right}
-          y1={HEIGHT - MARGIN.bottom}
-          y2={HEIGHT - MARGIN.bottom}
-          className={styles.axisLine}
-        />
+        {!compact && (
+          <line
+            x1={margin.left}
+            x2={WIDTH - margin.right}
+            y1={height - margin.bottom}
+            y2={height - margin.bottom}
+            className={styles.axisLine}
+          />
+        )}
       </svg>
 
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
