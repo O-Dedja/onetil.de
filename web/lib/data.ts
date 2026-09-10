@@ -1,14 +1,11 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import type { SeriesArtifact } from "./types";
 
-/**
- * `data/registry` lives at the repo root, not inside `web/`, because
- * it is written by the Python engine and read by the site — putting
- * it under either side would misstate who owns it. See
- * docs/architecture.md for the full data flow.
- */
-const REGISTRY_DIR = path.join(process.cwd(), "..", "data", "registry");
+const REGISTRY_DIR = process.env.DATA_REGISTRY_DIR || 
+  (process.cwd().endsWith("web") 
+    ? path.join(process.cwd(), "..", "data", "registry") 
+    : path.join(process.cwd(), "data", "registry"));
 
 export async function listSeries(): Promise<SeriesArtifact[]> {
   let files: string[];

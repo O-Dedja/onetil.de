@@ -12,7 +12,7 @@ dependencies = []
 # models/openai_provider.py.
 chronos = ["chronos-forecasting>=2.1.0", "pandas>=2.0"]
 openai = ["openai>=1.0"]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff>=0.8"]
 
 [build-system]
 requires = ["setuptools>=68"]

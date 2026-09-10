@@ -1,17 +1,144 @@
+.chartWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: relative;
+}
+
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: var(--line-width) solid var(--line);
+}
+
+.rangeGroup {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--paper-raised);
+  padding: 3px;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+}
+
+.rangeBtn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+  user-select: none;
+}
+
+.rangeBtn:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  .rangeBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.activeRangeBtn {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  font-weight: 500;
+}
+
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.toggleBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+}
+
+.toggleBtnActive {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.bandSample {
+  width: 12px;
+  height: 10px;
+  background: rgba(var(--accent-rgb), 0.35);
+  border: 1px solid var(--accent);
+  border-radius: 1px;
+}
+
+.iconBtn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.iconBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+  background: var(--paper);
+}
+
 .figure {
   margin: 0;
   width: 100%;
+  position: relative;
+}
+
+.svgContainer {
+  position: relative;
+  width: 100%;
+  cursor: crosshair;
 }
 
 .svg {
   width: 100%;
   height: auto;
   overflow: visible;
+  display: block;
 }
 
 .gridline {
   stroke: var(--line);
   stroke-width: 1;
+  stroke-dasharray: 2 4;
 }
 
 .axisLine {
@@ -21,33 +148,38 @@
 
 .axisLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   fill: var(--ink-muted);
+  user-select: none;
 }
 
 .observedLine {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .forecastLine {
   fill: none;
   stroke: var(--accent);
   stroke-width: 2;
-  stroke-dasharray: 2 4;
+  stroke-dasharray: 3 4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .band {
-  fill: rgba(var(--accent-rgb), 0.13);
+  fill: rgba(var(--accent-rgb), 0.16);
   stroke: none;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .originLine {
   stroke: var(--line);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
 }
 
 .originLabel {
@@ -55,7 +187,146 @@
   font-size: 11px;
   fill: var(--ink-muted);
   text-transform: uppercase;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+.selectionRect {
+  fill: rgba(var(--accent-rgb), 0.18);
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.trackerGroup {
+  pointer-events: none;
+}
+
+.crosshair {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.trackerDotObserved {
+  fill: var(--paper-raised);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.trackerDotForecast {
+  fill: var(--paper-raised);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+/* ── Precision Floating Tooltip ─────────────────────── */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 60;
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  min-width: 180px;
+  max-width: 260px;
+  transition: transform 60ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.tooltipHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: var(--line-width) solid var(--line);
+  padding-bottom: 4px;
+}
+
+.tooltipDate {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.tooltipBadgeObserved {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tooltipBadgeForecast {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(var(--accent-rgb), 0.18);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tooltipBody {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tooltipVal {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tooltipUnit {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-left: 5px;
+}
+
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.tooltipLabel {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.tooltipValForecast {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tooltipInterval {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: var(--line-width) dashed var(--line);
+}
+
+.tooltipCi {
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .caption {
@@ -69,4 +340,20 @@
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: var(--step--1);
+  padding: var(--space-5);
+  border: var(--line-width) dashed var(--line);
+}
+
+@media (max-width: 640px) {
+  .controlsBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rangeGroup {
+    overflow-x: auto;
+    width: 100%;
+  }
+  .actionGroup {
+    justify-content: flex-end;
+  }
 }

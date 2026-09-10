@@ -1,0 +1,28 @@
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--paper-raised);
+  border: var(--line-width) solid var(--line);
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-standard);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-height: 28px;
+}
+
+.toggleBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-muted);
+  background: var(--paper);
+}
+
+.label {
+  display: inline-block;
+  line-height: 1;
+}

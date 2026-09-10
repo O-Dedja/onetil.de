@@ -1,0 +1,149 @@
+{
+  "id": "geomagnetic-kp-index",
+  "title": "Geomagnetic activity (Kp index)",
+  "summary": "Daily mean planetary Kp \u2014 how disturbed Earth's magnetic field is by the solar wind.",
+  "provenance": {
+    "source": "NOAA Space Weather Prediction Center",
+    "datasetName": "Planetary Kp geomagnetic index, daily mean",
+    "retrievedAt": "2026-09-05T20:01:12Z",
+    "frequency": "daily",
+    "units": "Kp (0-9 scale)",
+    "geography": "global (planetary index)",
+    "sourceUrl": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "transformation": "eight 3-hourly readings per day averaged to a daily mean",
+    "missingValueTreatment": "days with no readings simply do not appear (no interpolation)"
+  },
+  "observations": [
+    {
+      "date": "2026-08-29",
+      "value": 3.083
+    },
+    {
+      "date": "2026-08-30",
+      "value": 2.876
+    },
+    {
+      "date": "2026-08-31",
+      "value": 2.416
+    },
+    {
+      "date": "2026-09-01",
+      "value": 1.751
+    },
+    {
+      "date": "2026-09-02",
+      "value": 1.501
+    },
+    {
+      "date": "2026-09-03",
+      "value": 1.459
+    },
+    {
+      "date": "2026-09-04",
+      "value": 0.958
+    },
+    {
+      "date": "2026-09-05",
+      "value": 1.722
+    }
+  ],
+  "illustrative": false,
+  "forecastMeta": {
+    "model": "naive-drift",
+    "modelVersion": "1.0.0",
+    "forecastHorizon": 14,
+    "quantileLevels": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+  },
+  "forecast": [
+    {
+      "date": "2026-09-06",
+      "median": 1.5276,
+      "lower": 0.8823,
+      "upper": 2.1729
+    },
+    {
+      "date": "2026-09-07",
+      "median": 1.3331,
+      "lower": 0.3652,
+      "upper": 2.3011
+    },
+    {
+      "date": "2026-09-08",
+      "median": 1.1387,
+      "lower": -0.1109,
+      "upper": 2.3883
+    },
+    {
+      "date": "2026-09-09",
+      "median": 0.9443,
+      "lower": -0.569,
+      "upper": 2.4576
+    },
+    {
+      "date": "2026-09-10",
+      "median": 0.7499,
+      "lower": -1.0173,
+      "upper": 2.517
+    },
+    {
+      "date": "2026-09-11",
+      "median": 0.5554,
+      "lower": -1.4595,
+      "upper": 2.5703
+    },
+    {
+      "date": "2026-09-12",
+      "median": 0.361,
+      "lower": -1.8975,
+      "upper": 2.6195
+    },
+    {
+      "date": "2026-09-13",
+      "median": 0.1666,
+      "lower": -2.3326,
+      "upper": 2.6657
+    },
+    {
+      "date": "2026-09-14",
+      "median": -0.0279,
+      "lower": -2.7655,
+      "upper": 2.7098
+    },
+    {
+      "date": "2026-09-15",
+      "median": -0.2223,
+      "lower": -3.1969,
+      "upper": 2.7523
+    },
+    {
+      "date": "2026-09-16",
+      "median": -0.4167,
+      "lower": -3.6269,
+      "upper": 2.7935
+    },
+    {
+      "date": "2026-09-17",
+      "median": -0.6111,
+      "lower": -4.056,
+      "upper": 2.8337
+    },
+    {
+      "date": "2026-09-18",
+      "median": -0.8056,
+      "lower": -4.4842,
+      "upper": 2.8731
+    },
+    {
+      "date": "2026-09-19",
+      "median": -1.0,
+      "lower": -4.9118,
+      "upper": 2.9118
+    }
+  ],
+  "evaluation": []
+}

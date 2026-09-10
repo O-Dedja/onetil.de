@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 const LINKS = [
@@ -11,19 +12,29 @@ export function Nav() {
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.wordmark} aria-label="onetil.de — home">
-          <Mark />
-          <span>onetil</span>
-        </Link>
-        <nav aria-label="Primary">
-          <ul className={styles.links}>
-            {LINKS.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className={styles.brandGroup}>
+          <Link href="/" className={styles.wordmark} aria-label="onetil.de — home">
+            <Mark />
+            <span>onetil</span>
+          </Link>
+          <div className={styles.telemetry} title="Continuous automated forecasting pipeline">
+            <span className={styles.livePulse} />
+            <span className={styles.telemetryText}>Automated · 4 Live Feeds</span>
+          </div>
+        </div>
+
+        <div className={styles.rightGroup}>
+          <nav aria-label="Primary">
+            <ul className={styles.links}>
+              {LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
@@ -44,9 +55,21 @@ function Mark() {
       fill="none"
       aria-hidden="true"
     >
-      <path d="M1 13 L7 9 L11 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M11 11 L17 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="0.5 3" />
-      <circle cx="11" cy="11" r="1.4" fill="currentColor" />
+      <path
+        d="M1 13 L7 9 L11 11"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11 11 L17 5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeDasharray="1.5 3"
+      />
+      <circle cx="11" cy="11" r="1.5" fill="currentColor" />
     </svg>
   );
 }

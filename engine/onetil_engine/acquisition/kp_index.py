@@ -48,15 +48,19 @@ class KpIndexSource:
         with urllib.request.urlopen(req, timeout=30) as response:
             rows = json.loads(response.read().decode("utf-8"))
 
-        header, *data_rows = rows
-        time_idx = header.index("time_tag")
-        kp_idx = next(i for i, name in enumerate(header) if "kp" in name.lower())
-
         daily_values: dict[str, list[float]] = defaultdict(list)
-        for row in data_rows:
-            day = str(row[time_idx])[:10]  # "YYYY-MM-DD ..." -> date part
+        if rows and isinstance(rows[0], dict):
+            data_rows = ((row.get("time_tag"), row.get("Kp")) for row in rows)
+        else:
+            header, *legacy_rows = rows
+            time_idx = header.index("time_tag")
+            kp_idx = next(i for i, name in enumerate(header) if "kp" in name.lower())
+            data_rows = ((row[time_idx], row[kp_idx]) for row in legacy_rows)
+
+        for timestamp, kp in data_rows:
+            day = str(timestamp)[:10]  # "YYYY-MM-DD ..." -> date part
             try:
-                daily_values[day].append(float(row[kp_idx]))
+                daily_values[day].append(float(kp))
             except (TypeError, ValueError):
                 continue
 

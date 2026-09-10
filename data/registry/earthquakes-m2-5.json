@@ -1,0 +1,262 @@
+{
+  "id": "earthquakes-m2-5",
+  "title": "Global earthquakes, M2.5+",
+  "summary": "How many magnitude-2.5-or-larger earthquakes happen per day, worldwide.",
+  "provenance": {
+    "source": "USGS Earthquake Hazards Program",
+    "datasetName": "Daily count of M2.5+ earthquakes worldwide",
+    "retrievedAt": "2026-09-05T20:01:12Z",
+    "frequency": "daily",
+    "units": "events / day",
+    "geography": "global",
+    "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
+    "transformation": "event timestamps aggregated to a daily count, magnitude >= 2.5",
+    "missingValueTreatment": "none needed \u2014 every day in range gets an explicit count, including zero"
+  },
+  "observations": [
+    {
+      "date": "2026-08-06",
+      "value": 8.0
+    },
+    {
+      "date": "2026-08-07",
+      "value": 72.0
+    },
+    {
+      "date": "2026-08-08",
+      "value": 134.0
+    },
+    {
+      "date": "2026-08-09",
+      "value": 86.0
+    },
+    {
+      "date": "2026-08-10",
+      "value": 77.0
+    },
+    {
+      "date": "2026-08-11",
+      "value": 75.0
+    },
+    {
+      "date": "2026-08-12",
+      "value": 66.0
+    },
+    {
+      "date": "2026-08-13",
+      "value": 60.0
+    },
+    {
+      "date": "2026-08-14",
+      "value": 83.0
+    },
+    {
+      "date": "2026-08-15",
+      "value": 126.0
+    },
+    {
+      "date": "2026-08-16",
+      "value": 95.0
+    },
+    {
+      "date": "2026-08-17",
+      "value": 76.0
+    },
+    {
+      "date": "2026-08-18",
+      "value": 97.0
+    },
+    {
+      "date": "2026-08-19",
+      "value": 85.0
+    },
+    {
+      "date": "2026-08-20",
+      "value": 84.0
+    },
+    {
+      "date": "2026-08-21",
+      "value": 69.0
+    },
+    {
+      "date": "2026-08-22",
+      "value": 53.0
+    },
+    {
+      "date": "2026-08-23",
+      "value": 74.0
+    },
+    {
+      "date": "2026-08-24",
+      "value": 70.0
+    },
+    {
+      "date": "2026-08-25",
+      "value": 81.0
+    },
+    {
+      "date": "2026-08-26",
+      "value": 66.0
+    },
+    {
+      "date": "2026-08-27",
+      "value": 47.0
+    },
+    {
+      "date": "2026-08-28",
+      "value": 63.0
+    },
+    {
+      "date": "2026-08-29",
+      "value": 63.0
+    },
+    {
+      "date": "2026-08-30",
+      "value": 46.0
+    },
+    {
+      "date": "2026-08-31",
+      "value": 32.0
+    },
+    {
+      "date": "2026-09-01",
+      "value": 64.0
+    },
+    {
+      "date": "2026-09-02",
+      "value": 78.0
+    },
+    {
+      "date": "2026-09-03",
+      "value": 111.0
+    },
+    {
+      "date": "2026-09-04",
+      "value": 91.0
+    },
+    {
+      "date": "2026-09-05",
+      "value": 33.0
+    }
+  ],
+  "illustrative": false,
+  "forecastMeta": {
+    "model": "naive-drift",
+    "modelVersion": "1.0.0",
+    "forecastHorizon": 14,
+    "quantileLevels": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+  },
+  "forecast": [
+    {
+      "date": "2026-09-06",
+      "median": 33.8333,
+      "lower": -2.9899,
+      "upper": 70.6566
+    },
+    {
+      "date": "2026-09-07",
+      "median": 34.6667,
+      "lower": -18.2425,
+      "upper": 87.5758
+    },
+    {
+      "date": "2026-09-08",
+      "median": 35.5,
+      "lower": -30.305,
+      "upper": 101.305
+    },
+    {
+      "date": "2026-09-09",
+      "median": 36.3333,
+      "lower": -40.7944,
+      "upper": 113.4611
+    },
+    {
+      "date": "2026-09-10",
+      "median": 37.1667,
+      "lower": -50.3237,
+      "upper": 124.657
+    },
+    {
+      "date": "2026-09-11",
+      "median": 38.0,
+      "lower": -59.2004,
+      "upper": 135.2004
+    },
+    {
+      "date": "2026-09-12",
+      "median": 38.8333,
+      "lower": -67.6032,
+      "upper": 145.2699
+    },
+    {
+      "date": "2026-09-13",
+      "median": 39.6667,
+      "lower": -75.6462,
+      "upper": 154.9795
+    },
+    {
+      "date": "2026-09-14",
+      "median": 40.5,
+      "lower": -83.4066,
+      "upper": 164.4066
+    },
+    {
+      "date": "2026-09-15",
+      "median": 41.3333,
+      "lower": -90.9396,
+      "upper": 173.6063
+    },
+    {
+      "date": "2026-09-16",
+      "median": 42.1667,
+      "lower": -98.2858,
+      "upper": 182.6191
+    },
+    {
+      "date": "2026-09-17",
+      "median": 43.0,
+      "lower": -105.476,
+      "upper": 191.476
+    },
+    {
+      "date": "2026-09-18",
+      "median": 43.8333,
+      "lower": -112.5343,
+      "upper": 200.201
+    },
+    {
+      "date": "2026-09-19",
+      "median": 44.6667,
+      "lower": -119.4797,
+      "upper": 208.8131
+    }
+  ],
+  "evaluation": [
+    {
+      "metric": "MAE",
+      "value": 30.1574,
+      "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
+    },
+    {
+      "metric": "RMSE",
+      "value": 36.83,
+      "description": "Root mean squared error over the same holdout."
+    },
+    {
+      "metric": "MASE",
+      "value": 1.337,
+      "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
+    },
+    {
+      "metric": "coverage",
+      "value": 1.0,
+      "description": "Share of held-out points inside the interval; nominal target is 80%."
+    }
+  ]
+}
