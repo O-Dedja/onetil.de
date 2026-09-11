@@ -5,7 +5,7 @@
   "provenance": {
     "source": "NOAA Space Weather Prediction Center",
     "datasetName": "Planetary Kp geomagnetic index, daily mean",
-    "retrievedAt": "2026-09-10T18:11:17Z",
+    "retrievedAt": "2026-09-11T00:26:03Z",
     "frequency": "daily",
     "units": "Kp (0-9 scale)",
     "geography": "global (planetary index)",
@@ -64,7 +64,7 @@
     },
     {
       "date": "2026-09-10",
-      "value": 2.222
+      "value": 2.125
     }
   ],
   "illustrative": false,
@@ -82,87 +82,87 @@
   "forecast": [
     {
       "date": "2026-09-11",
-      "median": 2.1502,
-      "lower": 1.0425,
-      "upper": 3.258
+      "median": 2.0452,
+      "lower": 0.9333,
+      "upper": 3.1571
     },
     {
       "date": "2026-09-12",
-      "median": 2.0785,
-      "lower": 0.4527,
-      "upper": 3.7043
+      "median": 1.9653,
+      "lower": 0.3335,
+      "upper": 3.5972
     },
     {
       "date": "2026-09-13",
-      "median": 2.0067,
-      "lower": -0.0543,
-      "upper": 4.0678
+      "median": 1.8855,
+      "lower": -0.1832,
+      "upper": 3.9542
     },
     {
       "date": "2026-09-14",
-      "median": 1.935,
-      "lower": -0.5229,
-      "upper": 4.3929
+      "median": 1.8057,
+      "lower": -0.6614,
+      "upper": 4.2728
     },
     {
       "date": "2026-09-15",
-      "median": 1.8632,
-      "lower": -0.9694,
-      "upper": 4.6959
+      "median": 1.7258,
+      "lower": -1.1174,
+      "upper": 4.569
     },
     {
       "date": "2026-09-16",
-      "median": 1.7915,
-      "lower": -1.4014,
-      "upper": 4.9844
+      "median": 1.646,
+      "lower": -1.5589,
+      "upper": 4.8509
     },
     {
       "date": "2026-09-17",
-      "median": 1.7197,
-      "lower": -1.8235,
-      "upper": 5.263
+      "median": 1.5662,
+      "lower": -1.9903,
+      "upper": 5.1227
     },
     {
       "date": "2026-09-18",
-      "median": 1.648,
-      "lower": -2.2383,
-      "upper": 5.5343
+      "median": 1.4863,
+      "lower": -2.4145,
+      "upper": 5.3872
     },
     {
       "date": "2026-09-19",
-      "median": 1.5762,
-      "lower": -2.6476,
-      "upper": 5.8001
+      "median": 1.4065,
+      "lower": -2.8331,
+      "upper": 5.6461
     },
     {
       "date": "2026-09-20",
-      "median": 1.5045,
-      "lower": -3.0526,
-      "upper": 6.0616
+      "median": 1.3267,
+      "lower": -3.2475,
+      "upper": 5.9008
     },
     {
       "date": "2026-09-21",
-      "median": 1.4327,
-      "lower": -3.4542,
-      "upper": 6.3197
+      "median": 1.2468,
+      "lower": -3.6584,
+      "upper": 6.1521
     },
     {
       "date": "2026-09-22",
-      "median": 1.361,
-      "lower": -3.8531,
-      "upper": 6.5751
+      "median": 1.167,
+      "lower": -4.0665,
+      "upper": 6.4005
     },
     {
       "date": "2026-09-23",
-      "median": 1.2892,
-      "lower": -4.2496,
-      "upper": 6.8281
+      "median": 1.0872,
+      "lower": -4.4724,
+      "upper": 6.6467
     },
     {
       "date": "2026-09-24",
-      "median": 1.2175,
-      "lower": -4.6443,
-      "upper": 7.0793
+      "median": 1.0073,
+      "lower": -4.8764,
+      "upper": 6.891
     }
   ],
   "evaluation": []
