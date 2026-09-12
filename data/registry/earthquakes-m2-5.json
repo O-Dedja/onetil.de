@@ -5,7 +5,7 @@
   "provenance": {
     "source": "USGS Earthquake Hazards Program",
     "datasetName": "Daily count of M2.5+ earthquakes worldwide",
-    "retrievedAt": "2026-09-12T06:14:32Z",
+    "retrievedAt": "2026-09-12T12:12:40Z",
     "frequency": "daily",
     "units": "events / day",
     "geography": "global",
@@ -44,7 +44,7 @@
     },
     {
       "date": "2026-08-13",
-      "value": 52.0
+      "value": 36.0
     },
     {
       "date": "2026-08-14",
@@ -112,7 +112,7 @@
     },
     {
       "date": "2026-08-30",
-      "value": 48.0
+      "value": 50.0
     },
     {
       "date": "2026-08-31",
@@ -164,7 +164,7 @@
     },
     {
       "date": "2026-09-12",
-      "value": 13.0
+      "value": 34.0
     }
   ],
   "illustrative": false,
@@ -182,103 +182,103 @@
   "forecast": [
     {
       "date": "2026-09-13",
-      "median": 13.1351,
-      "lower": -24.3956,
-      "upper": 50.6659
+      "median": 34.7027,
+      "lower": -3.9458,
+      "upper": 73.3512
     },
     {
       "date": "2026-09-14",
-      "median": 13.2703,
-      "lower": -40.5,
-      "upper": 67.0406
+      "median": 35.4054,
+      "lower": -19.9664,
+      "upper": 90.7772
     },
     {
       "date": "2026-09-15",
-      "median": 13.4054,
-      "lower": -53.2885,
-      "upper": 80.0993
+      "median": 36.1081,
+      "lower": -32.5721,
+      "upper": 104.7884
     },
     {
       "date": "2026-09-16",
-      "median": 13.5405,
-      "lower": -64.4276,
-      "upper": 91.5087
+      "median": 36.8108,
+      "lower": -43.4795,
+      "upper": 117.1011
     },
     {
       "date": "2026-09-17",
-      "median": 13.6757,
-      "lower": -74.552,
-      "upper": 101.9034
+      "median": 37.5135,
+      "lower": -53.3419,
+      "upper": 128.369
     },
     {
       "date": "2026-09-18",
-      "median": 13.8108,
-      "lower": -83.9816,
-      "upper": 111.6032
+      "median": 38.2162,
+      "lower": -62.4888,
+      "upper": 138.9212
     },
     {
       "date": "2026-09-19",
-      "median": 13.9459,
-      "lower": -92.9031,
-      "upper": 120.795
+      "median": 38.9189,
+      "lower": -71.1125,
+      "upper": 148.9503
     },
     {
       "date": "2026-09-20",
-      "median": 14.0811,
-      "lower": -101.4361,
-      "upper": 129.5982
+      "median": 39.6216,
+      "lower": -79.3361,
+      "upper": 158.5793
     },
     {
       "date": "2026-09-21",
-      "median": 14.2162,
-      "lower": -109.6621,
-      "upper": 138.0946
+      "median": 40.3243,
+      "lower": -87.2436,
+      "upper": 167.8922
     },
     {
       "date": "2026-09-22",
-      "median": 14.3514,
-      "lower": -117.6396,
-      "upper": 146.3423
+      "median": 41.027,
+      "lower": -94.8951,
+      "upper": 176.9492
     },
     {
       "date": "2026-09-23",
-      "median": 14.4865,
-      "lower": -125.4117,
-      "upper": 154.3847
+      "median": 41.7297,
+      "lower": -102.3352,
+      "upper": 185.7947
     },
     {
       "date": "2026-09-24",
-      "median": 14.6216,
-      "lower": -133.0115,
-      "upper": 162.2548
+      "median": 42.4324,
+      "lower": -109.5978,
+      "upper": 194.4627
     },
     {
       "date": "2026-09-25",
-      "median": 14.7568,
-      "lower": -140.4648,
-      "upper": 169.9783
+      "median": 43.1351,
+      "lower": -116.7095,
+      "upper": 202.9797
     },
     {
       "date": "2026-09-26",
-      "median": 14.8919,
-      "lower": -147.7919,
-      "upper": 177.5757
+      "median": 43.8378,
+      "lower": -123.6913,
+      "upper": 211.367
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 27.9833,
+      "value": 26.2333,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 36.1495,
+      "value": 34.7222,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 1.1394,
+      "value": 1.0152,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
