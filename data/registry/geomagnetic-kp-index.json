@@ -5,7 +5,7 @@
   "provenance": {
     "source": "NOAA Space Weather Prediction Center",
     "datasetName": "Planetary Kp geomagnetic index, daily mean",
-    "retrievedAt": "2026-09-13T00:28:35Z",
+    "retrievedAt": "2026-09-13T06:18:50Z",
     "frequency": "daily",
     "units": "Kp (0-9 scale)",
     "geography": "global (planetary index)",
@@ -73,6 +73,10 @@
     {
       "date": "2026-09-12",
       "value": 1.79
+    },
+    {
+      "date": "2026-09-13",
+      "value": 2.665
     }
   ],
   "illustrative": false,
@@ -89,109 +93,109 @@
   },
   "forecast": [
     {
-      "date": "2026-09-13",
-      "median": 1.6976,
-      "lower": 0.6796,
-      "upper": 2.7157
-    },
-    {
       "date": "2026-09-14",
-      "median": 1.6053,
-      "lower": 0.1183,
-      "upper": 3.0922
+      "median": 2.6371,
+      "lower": 1.604,
+      "upper": 3.6703
     },
     {
       "date": "2026-09-15",
-      "median": 1.5129,
-      "lower": -0.3643,
-      "upper": 3.3901
-    },
-    {
-      "date": "2026-09-16",
-      "median": 1.4206,
-      "lower": -0.8099,
-      "upper": 3.651
-    },
-    {
-      "date": "2026-09-17",
-      "median": 1.3282,
-      "lower": -1.2338,
-      "upper": 3.8903
-    },
-    {
-      "date": "2026-09-18",
-      "median": 1.2359,
-      "lower": -1.6436,
+      "median": 2.6093,
+      "lower": 1.1032,
       "upper": 4.1153
     },
     {
+      "date": "2026-09-16",
+      "median": 2.5814,
+      "lower": 0.6834,
+      "upper": 4.4794
+    },
+    {
+      "date": "2026-09-17",
+      "median": 2.5535,
+      "lower": 0.3018,
+      "upper": 4.8052
+    },
+    {
+      "date": "2026-09-18",
+      "median": 2.5257,
+      "lower": -0.0572,
+      "upper": 5.1086
+    },
+    {
       "date": "2026-09-19",
-      "median": 1.1435,
-      "lower": -2.0435,
-      "upper": 4.3305
+      "median": 2.4978,
+      "lower": -0.4015,
+      "upper": 5.3971
     },
     {
       "date": "2026-09-20",
-      "median": 1.0511,
-      "lower": -2.4361,
-      "upper": 4.5384
+      "median": 2.4699,
+      "lower": -0.7353,
+      "upper": 5.6752
     },
     {
       "date": "2026-09-21",
-      "median": 0.9588,
-      "lower": -2.8231,
-      "upper": 4.7407
+      "median": 2.4421,
+      "lower": -1.0615,
+      "upper": 5.9457
     },
     {
       "date": "2026-09-22",
-      "median": 0.8664,
-      "lower": -3.2058,
-      "upper": 4.9386
+      "median": 2.4142,
+      "lower": -1.3819,
+      "upper": 6.2103
     },
     {
       "date": "2026-09-23",
-      "median": 0.7741,
-      "lower": -3.585,
-      "upper": 5.1331
+      "median": 2.3863,
+      "lower": -1.6976,
+      "upper": 6.4702
     },
     {
       "date": "2026-09-24",
-      "median": 0.6817,
-      "lower": -3.9613,
-      "upper": 5.3247
+      "median": 2.3585,
+      "lower": -2.0096,
+      "upper": 6.7265
     },
     {
       "date": "2026-09-25",
-      "median": 0.5894,
-      "lower": -4.3353,
-      "upper": 5.514
+      "median": 2.3306,
+      "lower": -2.3186,
+      "upper": 6.9798
     },
     {
       "date": "2026-09-26",
-      "median": 0.497,
-      "lower": -4.7074,
-      "upper": 5.7014
+      "median": 2.3027,
+      "lower": -2.6251,
+      "upper": 7.2306
+    },
+    {
+      "date": "2026-09-27",
+      "median": 2.2749,
+      "lower": -2.9295,
+      "upper": 7.4792
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 1.876,
+      "value": 3.2182,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 2.4178,
+      "value": 3.8141,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 5.6252,
+      "value": 7.2481,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
       "metric": "coverage",
-      "value": 0.4167,
+      "value": 0.1667,
       "description": "Share of held-out points inside the interval; nominal target is 80%."
     }
   ]
