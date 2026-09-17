@@ -5,7 +5,7 @@
   "provenance": {
     "source": "USGS Earthquake Hazards Program",
     "datasetName": "Daily count of M2.5+ earthquakes worldwide",
-    "retrievedAt": "2026-09-17T12:14:46Z",
+    "retrievedAt": "2026-09-17T18:12:20Z",
     "frequency": "daily",
     "units": "events / day",
     "geography": "global",
@@ -64,7 +64,7 @@
     },
     {
       "date": "2026-08-18",
-      "value": 61.0
+      "value": 32.0
     },
     {
       "date": "2026-08-19",
@@ -72,15 +72,15 @@
     },
     {
       "date": "2026-08-20",
-      "value": 91.0
+      "value": 95.0
     },
     {
       "date": "2026-08-21",
-      "value": 81.0
+      "value": 83.0
     },
     {
       "date": "2026-08-22",
-      "value": 66.0
+      "value": 71.0
     },
     {
       "date": "2026-08-23",
@@ -92,11 +92,11 @@
     },
     {
       "date": "2026-08-25",
-      "value": 87.0
+      "value": 89.0
     },
     {
       "date": "2026-08-26",
-      "value": 85.0
+      "value": 90.0
     },
     {
       "date": "2026-08-27",
@@ -144,7 +144,7 @@
     },
     {
       "date": "2026-09-07",
-      "value": 57.0
+      "value": 59.0
     },
     {
       "date": "2026-09-08",
@@ -168,7 +168,7 @@
     },
     {
       "date": "2026-09-13",
-      "value": 42.0
+      "value": 44.0
     },
     {
       "date": "2026-09-14",
@@ -176,7 +176,7 @@
     },
     {
       "date": "2026-09-15",
-      "value": 43.0
+      "value": 44.0
     },
     {
       "date": "2026-09-16",
@@ -184,7 +184,7 @@
     },
     {
       "date": "2026-09-17",
-      "value": 16.0
+      "value": 25.0
     }
   ],
   "illustrative": false,
@@ -202,103 +202,103 @@
   "forecast": [
     {
       "date": "2026-09-18",
-      "median": 16.1905,
-      "lower": -20.9024,
-      "upper": 53.2833
+      "median": 25.4048,
+      "lower": -12.3205,
+      "upper": 63.13
     },
     {
       "date": "2026-09-19",
-      "median": 16.381,
-      "lower": -36.6827,
-      "upper": 69.4446
+      "median": 25.8095,
+      "lower": -28.1588,
+      "upper": 79.7778
     },
     {
       "date": "2026-09-20",
-      "median": 16.5714,
-      "lower": -49.1524,
-      "upper": 82.2952
+      "median": 26.2143,
+      "lower": -40.63,
+      "upper": 93.0586
     },
     {
       "date": "2026-09-21",
-      "median": 16.7619,
-      "lower": -59.968,
-      "upper": 93.4918
+      "median": 26.619,
+      "lower": -51.419,
+      "upper": 104.6571
     },
     {
       "date": "2026-09-22",
-      "median": 16.9524,
-      "lower": -69.7617,
-      "upper": 103.6665
+      "median": 27.0238,
+      "lower": -61.1686,
+      "upper": 115.2163
     },
     {
       "date": "2026-09-23",
-      "median": 17.1429,
-      "lower": -78.8529,
-      "upper": 113.1386
+      "median": 27.4286,
+      "lower": -70.2038,
+      "upper": 125.0609
     },
     {
       "date": "2026-09-24",
-      "median": 17.3333,
-      "lower": -87.4285,
-      "upper": 122.0951
+      "median": 27.8333,
+      "lower": -78.7145,
+      "upper": 134.3812
     },
     {
       "date": "2026-09-25",
-      "median": 17.5238,
-      "lower": -95.6083,
-      "upper": 130.6559
+      "median": 28.2381,
+      "lower": -86.8227,
+      "upper": 143.2989
     },
     {
       "date": "2026-09-26",
-      "median": 17.7143,
-      "lower": -103.4744,
-      "upper": 138.903
+      "median": 28.6429,
+      "lower": -94.6119,
+      "upper": 151.8977
     },
     {
       "date": "2026-09-27",
-      "median": 17.9048,
-      "lower": -111.0857,
-      "upper": 146.8952
+      "median": 29.0476,
+      "lower": -102.1419,
+      "upper": 160.2372
     },
     {
       "date": "2026-09-28",
-      "median": 18.0952,
-      "lower": -118.4857,
-      "upper": 154.6762
+      "median": 29.4524,
+      "lower": -109.4571,
+      "upper": 168.3618
     },
     {
       "date": "2026-09-29",
-      "median": 18.2857,
-      "lower": -125.708,
-      "upper": 162.2794
+      "median": 29.8571,
+      "lower": -116.5914,
+      "upper": 176.3057
     },
     {
       "date": "2026-09-30",
-      "median": 18.4762,
-      "lower": -132.7785,
-      "upper": 169.7309
+      "median": 30.2619,
+      "lower": -123.5715,
+      "upper": 184.0953
     },
     {
       "date": "2026-10-01",
-      "median": 18.6667,
-      "lower": -139.7183,
-      "upper": 177.0516
+      "median": 30.6667,
+      "lower": -130.4185,
+      "upper": 191.7518
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 34.7555,
+      "value": 33.5889,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 40.3692,
+      "value": 38.6067,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 1.3471,
+      "value": 1.3087,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
