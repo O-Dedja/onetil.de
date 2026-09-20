@@ -5,7 +5,7 @@
   "provenance": {
     "source": "NOAA Space Weather Prediction Center",
     "datasetName": "Planetary Kp geomagnetic index, daily mean",
-    "retrievedAt": "2026-09-20T06:14:57Z",
+    "retrievedAt": "2026-09-20T12:12:54Z",
     "frequency": "daily",
     "units": "Kp (0-9 scale)",
     "geography": "global (planetary index)",
@@ -104,7 +104,7 @@
     },
     {
       "date": "2026-09-20",
-      "value": 2.665
+      "value": 2.0
     }
   ],
   "illustrative": false,
@@ -122,103 +122,103 @@
   "forecast": [
     {
       "date": "2026-09-21",
-      "median": 2.646,
-      "lower": 1.7235,
-      "upper": 3.5685
+      "median": 1.9508,
+      "lower": 1.0602,
+      "upper": 2.8414
     },
     {
       "date": "2026-09-22",
-      "median": 2.627,
-      "lower": 1.2944,
-      "upper": 3.9596
+      "median": 1.9015,
+      "lower": 0.615,
+      "upper": 3.1881
     },
     {
       "date": "2026-09-23",
-      "median": 2.608,
-      "lower": 0.9422,
-      "upper": 4.2738
+      "median": 1.8523,
+      "lower": 0.2441,
+      "upper": 3.4605
     },
     {
       "date": "2026-09-24",
-      "median": 2.589,
-      "lower": 0.6274,
-      "upper": 4.5506
+      "median": 1.8031,
+      "lower": -0.0907,
+      "upper": 3.6969
     },
     {
       "date": "2026-09-25",
-      "median": 2.57,
-      "lower": 0.3351,
-      "upper": 4.8049
+      "median": 1.7539,
+      "lower": -0.4038,
+      "upper": 3.9115
     },
     {
       "date": "2026-09-26",
-      "median": 2.551,
-      "lower": 0.0579,
-      "upper": 5.0441
+      "median": 1.7046,
+      "lower": -0.7023,
+      "upper": 4.1116
     },
     {
       "date": "2026-09-27",
-      "median": 2.532,
-      "lower": -0.2085,
-      "upper": 5.2725
+      "median": 1.6554,
+      "lower": -0.9904,
+      "upper": 4.3012
     },
     {
       "date": "2026-09-28",
-      "median": 2.513,
-      "lower": -0.4668,
-      "upper": 5.4928
+      "median": 1.6062,
+      "lower": -1.2707,
+      "upper": 4.483
     },
     {
       "date": "2026-09-29",
-      "median": 2.494,
-      "lower": -0.7188,
-      "upper": 5.7068
+      "median": 1.557,
+      "lower": -1.5448,
+      "upper": 4.6587
     },
     {
       "date": "2026-09-30",
-      "median": 2.475,
-      "lower": -0.9658,
-      "upper": 5.9158
+      "median": 1.5077,
+      "lower": -1.8142,
+      "upper": 4.8296
     },
     {
       "date": "2026-10-01",
-      "median": 2.456,
-      "lower": -1.2087,
-      "upper": 6.1207
+      "median": 1.4585,
+      "lower": -2.0795,
+      "upper": 4.9965
     },
     {
       "date": "2026-10-02",
-      "median": 2.437,
-      "lower": -1.4482,
-      "upper": 6.3222
+      "median": 1.4093,
+      "lower": -2.3417,
+      "upper": 5.1602
     },
     {
       "date": "2026-10-03",
-      "median": 2.418,
-      "lower": -1.6849,
-      "upper": 6.5209
+      "median": 1.36,
+      "lower": -2.6011,
+      "upper": 5.3211
     },
     {
       "date": "2026-10-04",
-      "median": 2.399,
-      "lower": -1.9192,
-      "upper": 6.7172
+      "median": 1.3108,
+      "lower": -2.8581,
+      "upper": 5.4798
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 2.5924,
+      "value": 2.6478,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 2.641,
+      "value": 2.6985,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 4.7856,
+      "value": 4.8879,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
