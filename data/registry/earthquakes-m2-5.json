@@ -5,7 +5,7 @@
   "provenance": {
     "source": "USGS Earthquake Hazards Program",
     "datasetName": "Daily count of M2.5+ earthquakes worldwide",
-    "retrievedAt": "2026-09-20T18:10:58Z",
+    "retrievedAt": "2026-09-21T00:28:09Z",
     "frequency": "daily",
     "units": "events / day",
     "geography": "global",
@@ -80,7 +80,7 @@
     },
     {
       "date": "2026-08-22",
-      "value": 71.0
+      "value": 70.0
     },
     {
       "date": "2026-08-23",
@@ -104,7 +104,7 @@
     },
     {
       "date": "2026-08-28",
-      "value": 66.0
+      "value": 67.0
     },
     {
       "date": "2026-08-29",
@@ -196,7 +196,7 @@
     },
     {
       "date": "2026-09-20",
-      "value": 33.0
+      "value": 47.0
     }
   ],
   "illustrative": false,
@@ -214,103 +214,103 @@
   "forecast": [
     {
       "date": "2026-09-21",
-      "median": 33.5556,
-      "lower": -2.6523,
-      "upper": 69.7635
+      "median": 47.8667,
+      "lower": 11.7431,
+      "upper": 83.9902
     },
     {
       "date": "2026-09-22",
-      "median": 34.1111,
-      "lower": -17.6482,
-      "upper": 85.8704
+      "median": 48.7333,
+      "lower": -2.9054,
+      "upper": 100.372
     },
     {
       "date": "2026-09-23",
-      "median": 34.6667,
-      "lower": -29.3961,
-      "upper": 98.7294
+      "median": 49.6,
+      "lower": -14.3135,
+      "upper": 113.5135
     },
     {
       "date": "2026-09-24",
-      "median": 35.2222,
-      "lower": -39.5177,
-      "upper": 109.9621
+      "median": 50.4667,
+      "lower": -24.0991,
+      "upper": 125.0324
     },
     {
       "date": "2026-09-25",
-      "median": 35.7778,
-      "lower": -48.6323,
-      "upper": 120.1879
+      "median": 51.3333,
+      "lower": -32.8801,
+      "upper": 135.5468
     },
     {
       "date": "2026-09-26",
-      "median": 36.3333,
-      "lower": -57.0534,
-      "upper": 129.7201
+      "median": 52.2,
+      "lower": -40.9692,
+      "upper": 145.3692
     },
     {
       "date": "2026-09-27",
-      "median": 36.8889,
-      "lower": -64.9644,
-      "upper": 138.7422
+      "median": 53.0667,
+      "lower": -48.5493,
+      "upper": 154.6827
     },
     {
       "date": "2026-09-28",
-      "median": 37.4444,
-      "lower": -72.4833,
-      "upper": 147.3722
+      "median": 53.9333,
+      "lower": -55.7383,
+      "upper": 163.605
     },
     {
       "date": "2026-09-29",
-      "median": 38.0,
-      "lower": -79.6908,
-      "upper": 155.6908
+      "median": 54.8,
+      "lower": -62.6166,
+      "upper": 172.2166
     },
     {
       "date": "2026-09-30",
-      "median": 38.5556,
-      "lower": -86.6449,
-      "upper": 163.756
+      "median": 55.6667,
+      "lower": -69.2421,
+      "upper": 180.5754
     },
     {
       "date": "2026-10-01",
-      "median": 39.1111,
-      "lower": -93.3886,
-      "upper": 171.6108
+      "median": 56.5333,
+      "lower": -75.6576,
+      "upper": 188.7243
     },
     {
       "date": "2026-10-02",
-      "median": 39.6667,
-      "lower": -99.9549,
-      "upper": 179.2882
+      "median": 57.4,
+      "lower": -81.8963,
+      "upper": 196.6963
     },
     {
       "date": "2026-10-03",
-      "median": 40.2222,
-      "lower": -106.3697,
-      "upper": 186.8142
+      "median": 58.2667,
+      "lower": -87.9838,
+      "upper": 204.5171
     },
     {
       "date": "2026-10-04",
-      "median": 40.7778,
-      "lower": -112.6537,
-      "upper": 194.2093
+      "median": 59.1333,
+      "lower": -93.9407,
+      "upper": 212.2074
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 12.0505,
+      "value": 10.8839,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 14.373,
+      "value": 12.7876,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 0.5002,
+      "value": 0.4506,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
