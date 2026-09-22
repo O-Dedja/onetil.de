@@ -20,6 +20,10 @@ def add_months(d: date, n: int) -> date:
     return date(year, month, 1)
 
 
+def add_years(d: date, n: int) -> date:
+    return date(d.year + n, d.month, d.day)
+
+
 def to_iso(d: date) -> str:
     return d.isoformat()
 
@@ -41,4 +45,6 @@ def add_periods(d: date, frequency: str, n: int) -> date:
         return d + timedelta(weeks=n)
     if frequency in _MONTHLY_STEP:
         return add_months(d, _MONTHLY_STEP[frequency] * n)
+    if frequency == "annual":
+        return add_years(d, n)
     raise NotImplementedError(f"add_periods does not yet support frequency={frequency!r}")

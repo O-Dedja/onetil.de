@@ -26,7 +26,7 @@ pip install -e ".[openai]"    # openai SDK
 - `contracts.py` — the data contract, mirrored by hand in
   `../web/lib/types.ts`.
 - `acquisition/` — `DataSource` protocol; four live sources
-  (`sunspots.py`, `co2.py`, `earthquakes.py`, `kp_index.py`) plus
+  (`sunspots.py`, `co2.py`, `nile.py`, `electricity.py`) plus
   `synthetic_fixture.py`, kept only as a fast/deterministic test
   double (see docs/architecture.md).
 - `history.py` — accumulates rolling-window sources across runs.

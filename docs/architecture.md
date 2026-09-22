@@ -31,10 +31,9 @@ to check the prompt against just means guessing.
 ## Why history accumulation instead of always refetching everything
 
 SILSO (sunspots) and NOAA's Mauna Loa file return their entire
-history on every request. USGS's earthquake feed and NOAA SWPC's Kp
-index do not — they're rolling windows (roughly the last 30 days).
-Forecasting either honestly needs more history than one fetch of a
-rolling-window source ever contains, so `onetil_engine/history.py`
+history on every request. Sources that expose only a rolling window do
+not, so forecasting them honestly needs more history than one fetch
+ever contains. `onetil_engine/history.py`
 persists each dataset's raw observations to `data/history/<id>.csv`
 and merges newly fetched points into it by date, new values winning
 on overlap (a source finalizing a provisional reading should be
@@ -44,17 +43,6 @@ Full-history sources pass through the same merge unchanged — folding
 a complete series into itself is a no-op — so every `DataSource`
 takes the same path through the pipeline regardless of which kind it
 is. One code path, not a special case for "sources that need this."
-
-## Why earthquakes become a daily count, not a series of magnitudes
-
-An earthquake feed is irregular events, not a value at every period.
-Forecasting "how big will the next one be, and when" is a
-fundamentally different and much harder problem than forecasting
-"how many M2.5+ events happen per day" — this project does the
-second, explicitly, rather than quietly substituting it for the
-first. `processing/aggregate.daily_event_counts` gives every day in
-range an explicit count, including zero: "nothing happened" is a
-real observation here, not a gap to fill in later.
 
 ## Why Chronos-2 is a fallback list, not a single hardcoded choice
 
@@ -79,8 +67,8 @@ a number, not an assumption.
 
 `SeasonalNaiveForecaster` needs a fixed season length — sensible for
 CO2's clear annual cycle (m=12), meaningless for sunspots (an ~11-year
-cycle, not a fixed period), earthquake counts, or the Kp index (no
-strong fixed periodicity in any of them). `NaiveDriftForecaster`
+cycle, not a fixed period), or snapshot signals (no fixed periodicity).
+`NaiveDriftForecaster`
 (a straight line through the first and last observation, Hyndman &
 Athanasopoulos §5.2) is the general-purpose fallback for exactly
 those cases. Getting its interval right required subtracting the
@@ -98,10 +86,8 @@ NOAA's GML either aren't reachable at all or actively decline
 automated fetches from this tooling specifically (gml.noaa.gov's
 robots.txt does; a normal HTTP client, which is what
 `scripts/run_pipeline.py` actually is, is not bound by that the way a
-crawler is). USGS's earthquake feed *was* reachable and fetched live
-while building `acquisition/earthquakes.py` — its format is confirmed,
-not just documented. The other three adapters (sunspots, CO2, Kp) are
-written against each source's own published format documentation,
+crawler is). The adapters are written against each source's own
+published format documentation,
 and exercised locally by unit tests that mock the HTTP call with a
 realistic sample of that documented shape (`tests/test_acquisition_*.py`)
 — real coverage of the parsing logic, honest about not being a live

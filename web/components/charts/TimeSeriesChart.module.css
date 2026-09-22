@@ -63,6 +63,59 @@
   gap: var(--space-2);
 }
 
+.modelControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.modelControl select {
+  max-width: 180px;
+  padding: 4px 24px 4px 8px;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.modelControl input {
+  width: 112px;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+
+.horizonValue {
+  min-width: 4.5rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.originHint {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.forecastStatus,
+.forecastError {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.forecastError {
+  color: var(--warning);
+  white-space: normal;
+  max-width: 260px;
+}
+
 .toggleBtn {
   display: inline-flex;
   align-items: center;
@@ -122,10 +175,70 @@
   position: relative;
 }
 
+.loadingNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--space-2);
+  padding: 8px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-left: 3px solid var(--accent);
+  background: rgba(var(--accent-rgb), 0.07);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  animation: forecastNoticeIn var(--duration-base) var(--ease-standard) both;
+}
+
+.loadingNotice small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+}
+
+.loadingDot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.3);
+  animation: forecastPulse 1.2s ease-out infinite;
+}
+
+.chartLoadingVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--paper);
+  opacity: 0.42;
+  pointer-events: all;
+  cursor: progress;
+  animation: forecastVeilIn var(--duration-fast) var(--ease-standard) both;
+}
+
+@keyframes forecastNoticeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes forecastPulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.32); }
+  70% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+
+@keyframes forecastVeilIn {
+  from { opacity: 0; }
+  to { opacity: 0.42; }
+}
+
 .svgContainer {
   position: relative;
   width: 100%;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .svg {
@@ -180,6 +293,18 @@
   stroke: var(--line);
   stroke-width: 1.2;
   stroke-dasharray: 4 4;
+}
+
+.originHandle {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 24;
+  cursor: ew-resize;
+  pointer-events: all;
+}
+
+.originHandle:hover {
+  fill: rgba(var(--accent-rgb), 0.08);
 }
 
 .originLabel {
@@ -355,5 +480,30 @@
   }
   .actionGroup {
     justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .modelControl {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .modelControl select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .modelControl input {
+    width: 72px;
+  }
+
+  .originHint {
+    width: 100%;
+  }
+
+  .forecastStatus,
+  .forecastError {
+    width: 100%;
+    white-space: normal;
   }
 }

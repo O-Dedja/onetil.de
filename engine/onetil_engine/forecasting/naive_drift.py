@@ -22,8 +22,8 @@ used here in preference to the slightly looser √(h(1+h/T)) given in
 some secondary summaries of the same method.
 
 This is `seasonal_naive.py`'s counterpart for series with no fixed
-season length — sunspots (an ~11-year cycle, not a fixed period),
-earthquake counts, and the Kp index all use this by default. See
+season length — sunspots (an ~11-year cycle, not a fixed period) and
+other irregular series use this by default. See
 `pipeline.select_forecaster` for how a dataset picks one over the
 other.
 """

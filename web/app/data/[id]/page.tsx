@@ -38,11 +38,6 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
         <div className={styles.titleRow}>
           <h1 className={styles.title}>{series.title}</h1>
           {series.illustrative && <span className={styles.badge}>illustrative</span>}
-          {forecastMeta && (
-            <span className={styles.modelChip}>
-              Model: {forecastMeta.model}
-            </span>
-          )}
         </div>
         <p className={`${styles.summary} measure`}>{series.summary}</p>
       </header>
@@ -54,6 +49,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           forecast={series.forecast}
           unit={provenance.units}
           seriesLabel={series.title}
+          frequency={provenance.frequency}
         />
       </section>
 

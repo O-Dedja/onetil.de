@@ -84,7 +84,7 @@ class Chronos2Forecaster:
         lower_level, upper_level = min(quantile_levels), max(quantile_levels)
         return [
             ForecastPoint(
-                date=str(row["timestamp"]),
+                date=str(row["timestamp"])[:10],
                 median=float(row.get("0.5", row.get("mean"))),
                 lower=float(row[str(lower_level)]),
                 upper=float(row[str(upper_level)]),

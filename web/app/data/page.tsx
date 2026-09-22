@@ -9,9 +9,9 @@ export const metadata = {
 
 const CATEGORY_MAP: Record<string, string> = {
   "sunspots": "Solar & Space",
-  "geomagnetic-kp-index": "Solar & Space",
   "co2-mauna-loa": "Atmosphere & Climate",
-  "earthquakes-m2-5": "Geophysics",
+  "nile-water-level": "Rivers & Climate",
+  "germany-electricity-demand": "Energy & Climate",
 };
 
 export default async function DataIndex() {

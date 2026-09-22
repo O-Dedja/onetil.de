@@ -23,8 +23,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 
 from onetil_engine.acquisition.co2 import Co2Source
-from onetil_engine.acquisition.earthquakes import EarthquakeCountSource
-from onetil_engine.acquisition.kp_index import KpIndexSource
+from onetil_engine.acquisition.electricity import GermanyElectricityDemandSource
+from onetil_engine.acquisition.nile import NileWaterLevelSource
 from onetil_engine.acquisition.sunspots import SunspotSource
 from onetil_engine.forecasting.chronos2 import Chronos2Forecaster
 from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
@@ -56,20 +56,20 @@ DATASETS = [
         horizon=12,
     ),
     dict(
-        source=EarthquakeCountSource(),
-        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
-        title="Global earthquakes, M2.5+",
-        summary="How many magnitude-2.5-or-larger earthquakes happen per day, worldwide.",
-        mase_season_length=1,
-        horizon=14,
+        source=NileWaterLevelSource(),
+        forecaster_candidates=[Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
+        title="Nile water level",
+        summary="A long, irregular record of monthly Nile water levels, preserved after the source stopped updating.",
+        mase_season_length=12,
+        horizon=12,
     ),
     dict(
-        source=KpIndexSource(),
-        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
-        title="Geomagnetic activity (Kp index)",
-        summary="Daily mean planetary Kp — how disturbed Earth's magnetic field is by the solar wind.",
-        mase_season_length=1,
-        horizon=14,
+        source=GermanyElectricityDemandSource(),
+        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="annual")],
+        title="Germany monthly electricity demand",
+        summary="Monthly electricity demand in Germany, a long-run record of how much power the country uses.",
+        mase_season_length=12,
+        horizon=12,
     ),
 ]
 

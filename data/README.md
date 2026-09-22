@@ -9,10 +9,10 @@ Two directories, both written only by `engine/onetil_engine/pipeline.py`
   any time by rerunning the pipeline.
 
 - **history/** — one CSV per dataset that has a rolling-window source
-  (earthquakes, Kp — see their acquisition modules). Accumulates
+  (see the acquisition modules). Accumulates
   across runs so the published series can grow even though any
   single fetch only returns a recent slice. Full-history sources
-  (sunspots, CO2) still pass through this unchanged; see
+  (sunspots, CO2, and Nile) still pass through this unchanged; see
   `onetil_engine.history` and docs/architecture.md.
 
 Both are tracked in git on purpose — they're published data, not a

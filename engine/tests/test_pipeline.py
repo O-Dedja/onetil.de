@@ -52,7 +52,7 @@ def test_pipeline_reproducible_with_same_seed(tmp_path: Path):
 
 
 def test_pipeline_accumulates_history_across_runs(tmp_path: Path):
-    """A rolling-window source (like the real earthquake/Kp feeds)
+    """A rolling-window source
     should have its published series grow across repeated pipeline
     runs, not shrink back to whatever one fetch happens to return."""
     history_dir = tmp_path / "history"

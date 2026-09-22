@@ -46,3 +46,14 @@ def test_empty_input():
     filled, note = fill_calendar_gaps([])
     assert filled == []
     assert "no observations" in note
+
+
+def test_fills_annual_gap():
+    obs = [
+        ObservationPoint(date="2020-01-01", value=1.0),
+        ObservationPoint(date="2022-01-01", value=3.0),
+    ]
+    filled, note = fill_calendar_gaps(obs, "annual")
+    assert [o.date for o in filled] == ["2020-01-01", "2021-01-01", "2022-01-01"]
+    assert filled[1].value == 1.0
+    assert "1 missing annual" in note

@@ -14,7 +14,7 @@ from datetime import date
 from onetil_engine.contracts import ObservationPoint
 from onetil_engine.processing.dates import add_periods, to_iso
 
-_SUPPORTED = {"daily", "weekly", "monthly", "quarterly"}
+_SUPPORTED = {"daily", "weekly", "monthly", "quarterly", "annual"}
 
 
 def fill_calendar_gaps(

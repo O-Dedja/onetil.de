@@ -97,22 +97,27 @@ def run_pipeline(
     if provenance.missing_value_treatment is None:
         provenance = replace(provenance, missing_value_treatment=fill_note)
 
-    evaluation = _backtest(
-        observations, forecaster_candidates, backtest_holdout, mase_season_length, QUANTILE_LEVELS
+    evaluation = (
+        _backtest(observations, forecaster_candidates, backtest_holdout, mase_season_length, QUANTILE_LEVELS)
+        if forecaster_candidates
+        else []
     )
 
-    forecast, used = select_forecast(forecaster_candidates, observations, horizon, QUANTILE_LEVELS)
-    forecast_meta = ForecastMeta(
-        model=used.name,
-        model_version=used.version,
-        forecast_horizon=horizon,
-        quantile_levels=list(QUANTILE_LEVELS),
-        evaluation_methodology=(
-            f"{backtest_holdout}-point holdout backtest: the model is fit on every point "
-            "before the holdout and scored against the actual held-out values, never against "
-            "its own future forecast."
-        ),
-    )
+    forecast_meta = None
+    forecast = []
+    if forecaster_candidates:
+        forecast, used = select_forecast(forecaster_candidates, observations, horizon, QUANTILE_LEVELS)
+        forecast_meta = ForecastMeta(
+            model=used.name,
+            model_version=used.version,
+            forecast_horizon=horizon,
+            quantile_levels=list(QUANTILE_LEVELS),
+            evaluation_methodology=(
+                f"{backtest_holdout}-point holdout backtest: the model is fit on every point "
+                "before the holdout and scored against the actual held-out values, never against "
+                "its own future forecast."
+            ),
+        )
 
     artifact = SeriesArtifact(
         id=source.id,

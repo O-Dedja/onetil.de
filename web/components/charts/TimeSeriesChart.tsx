@@ -13,6 +13,7 @@ interface TimeSeriesChartProps {
   forecast?: ForecastPoint[];
   unit: string;
   seriesLabel: string;
+  frequency: string;
   caption?: string;
   /** Smaller, axis-free rendering for grid cards (the homepage). */
   compact?: boolean;
@@ -25,12 +26,24 @@ const COMPACT_HEIGHT = 220;
 const COMPACT_MARGIN = { top: 12, right: 12, bottom: 12, left: 12 };
 
 type RangePreset = "1M" | "6M" | "1Y" | "5Y" | "Max" | "Forecast";
+type ForecastMethod = "chronos-2" | "autoets" | "autoarima" | "seasonal-naive" | "naive-drift";
+
+const FORECAST_METHODS: { value: ForecastMethod; label: string }[] = [
+  { value: "chronos-2", label: "Chronos-2" },
+  { value: "autoets", label: "AutoETS" },
+  { value: "autoarima", label: "AutoARIMA" },
+  { value: "seasonal-naive", label: "Seasonal naive" },
+  { value: "naive-drift", label: "Naive drift" },
+];
+
+const SEASONAL_FREQUENCIES = new Set(["monthly", "quarterly", "weekly"]);
 
 export function TimeSeriesChart({
   observations,
   forecast = [],
   unit,
   seriesLabel,
+  frequency,
   caption,
   compact = false,
 }: TimeSeriesChartProps) {
@@ -41,9 +54,16 @@ export function TimeSeriesChart({
   const [activeRange, setActiveRange] = useState<RangePreset>("Max");
   const [customRange, setCustomRange] = useState<{ start: Date; end: Date } | null>(null);
   const [showConfidenceBand, setShowConfidenceBand] = useState<boolean>(true);
+  const [forecastMethod, setForecastMethod] = useState<ForecastMethod>("chronos-2");
+  const [forecastOriginIndex, setForecastOriginIndex] = useState(observations.length - 1);
+  const [forecastHorizon, setForecastHorizon] = useState(forecast.length || 12);
+  const [selectedForecast, setSelectedForecast] = useState<ForecastPoint[]>([]);
+  const [isForecastLoading, setIsForecastLoading] = useState(false);
+  const [forecastError, setForecastError] = useState<string | null>(null);
 
   // Brush / Drag selection state
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [dragMode, setDragMode] = useState<"origin" | "zoom" | null>(null);
   const [dragStartX, setDragStartX] = useState<number | null>(null);
   const [dragCurrentX, setDragCurrentX] = useState<number | null>(null);
 
@@ -64,8 +84,42 @@ export function TimeSeriesChart({
   const minObsDate = allObsDates[0];
   const maxObsDate = allObsDates[allObsDates.length - 1];
 
-  const allForecastDates = useMemo(() => forecast.map((d) => new Date(d.date)), [forecast]);
-  const maxForecastDate = allForecastDates.length > 0 ? allForecastDates[allForecastDates.length - 1] : maxObsDate;
+  const selectedObservations = useMemo(
+    () => observations.slice(0, forecastOriginIndex + 1),
+    [observations, forecastOriginIndex]
+  );
+
+  useEffect(() => {
+    if (selectedObservations.length < 3) return;
+
+    const controller = new AbortController();
+    setIsForecastLoading(true);
+    setForecastError(null);
+    fetch("/api/forecast", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: forecastMethod, frequency, horizon: forecastHorizon, observations: selectedObservations }),
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const payload = await response.json() as { forecast?: ForecastPoint[]; error?: string };
+        if (!response.ok || !payload.forecast) throw new Error(payload.error || "Forecast request failed");
+        setSelectedForecast(payload.forecast);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setSelectedForecast([]);
+        setForecastError(error instanceof Error ? error.message : "Forecast request failed");
+      })
+      .finally(() => setIsForecastLoading(false));
+
+    return () => controller.abort();
+  }, [forecastHorizon, forecastMethod, forecastOriginIndex, frequency, selectedObservations]);
+
+  const forecastEndDate = selectedForecast.length > 0
+    ? new Date(selectedForecast[selectedForecast.length - 1].date)
+    : maxObsDate;
+  const maxForecastDate = forecastEndDate > maxObsDate ? forecastEndDate : maxObsDate;
 
   // Determine active view date range
   const { viewStartDate, viewEndDate } = useMemo(() => {
@@ -108,21 +162,22 @@ export function TimeSeriesChart({
 
   // Downsample observations within current view window for 60fps performance
   const displayObservations = useMemo(() => {
+    const sourceObservations = observations;
     if (compact) {
-      return downsampleLTTB(observations, 160);
+      return downsampleLTTB(sourceObservations, 160);
     }
     // High-performance downsampling for overview, full fidelity for zoomed windows
-    return sliceAndDownsample(observations, viewStartDate, viewEndDate, 1200);
-  }, [observations, viewStartDate, viewEndDate, compact]);
+    return sliceAndDownsample(sourceObservations, viewStartDate, viewEndDate, 1200);
+  }, [compact, observations, viewStartDate, viewEndDate]);
 
   // Filter forecast points within view
   const displayForecast = useMemo(() => {
-    if (forecast.length === 0) return [];
-    return forecast.filter((f) => {
+    if (selectedForecast.length === 0) return [];
+    return selectedForecast.filter((f) => {
       const d = new Date(f.date);
       return d >= viewStartDate && d <= viewEndDate;
     });
-  }, [forecast, viewStartDate, viewEndDate]);
+  }, [selectedForecast, viewStartDate, viewEndDate]);
 
   // Combined dates and values for scales
   const activeObsDates = useMemo(
@@ -175,14 +230,14 @@ export function TimeSeriesChart({
   // Bridge point to cleanly connect observation to forecast line
   const bridgePoint: ForecastPoint | null = useMemo(() => {
     if (displayObservations.length === 0 || displayForecast.length === 0) return null;
-    const lastObs = displayObservations[displayObservations.length - 1];
+    const lastObs = selectedObservations[selectedObservations.length - 1];
     return {
       date: lastObs.date,
       median: lastObs.value,
       lower: lastObs.value,
       upper: lastObs.value,
     };
-  }, [displayObservations, displayForecast]);
+  }, [displayForecast, displayObservations.length, selectedObservations]);
 
   const forecastSeries = useMemo(() => {
     return bridgePoint ? [bridgePoint, ...displayForecast] : displayForecast;
@@ -213,12 +268,25 @@ export function TimeSeriesChart({
   }, [compact, xScale, displayObservations, displayForecast]);
 
   const originX = useMemo(() => {
-    if (activeObsDates.length === 0) return null;
-    const lastDate = activeObsDates[activeObsDates.length - 1];
-    return xScale(lastDate);
-  }, [activeObsDates, xScale]);
+    const origin = new Date(observations[forecastOriginIndex]?.date ?? maxObsDate);
+    return xScale(origin);
+  }, [forecastOriginIndex, maxObsDate, observations, xScale]);
 
   const hasForecast = displayForecast.length > 0;
+
+  const backtestScore = useMemo(() => {
+    if (forecastOriginIndex >= observations.length - 1 || selectedForecast.length === 0) return null;
+    const actualByDate = new Map(observations.map((point) => [point.date, point.value]));
+    const compared = selectedForecast
+      .map((point) => ({ point, actual: actualByDate.get(point.date) }))
+      .filter((entry): entry is { point: ForecastPoint; actual: number } => entry.actual !== undefined);
+    if (compared.length === 0) return null;
+    const errors = compared.map(({ point, actual }) => actual - point.median);
+    const mae = errors.reduce((sum, error) => sum + Math.abs(error), 0) / errors.length;
+    const rmse = Math.sqrt(errors.reduce((sum, error) => sum + error * error, 0) / errors.length);
+    const coverage = compared.filter(({ point, actual }) => actual >= point.lower && actual <= point.upper).length / compared.length;
+    return { count: compared.length, mae, rmse, coverage };
+  }, [forecastOriginIndex, observations, selectedForecast]);
 
   // Formatters
   const dateFmt = useMemo(
@@ -245,7 +313,7 @@ export function TimeSeriesChart({
       const clientX = e.clientX - rect.left;
       const scaleXCoord = (clientX / rect.width) * WIDTH;
 
-      // Handle drag selection
+      // Drag the forecast origin line to select the training endpoint.
       if (isDragging) {
         setDragCurrentX(Math.max(margin.left, Math.min(WIDTH - margin.right, scaleXCoord)));
         return;
@@ -320,11 +388,12 @@ export function TimeSeriesChart({
 
       if (scaleXCoord >= margin.left && scaleXCoord <= WIDTH - margin.right) {
         setIsDragging(true);
+        setDragMode(Math.abs(scaleXCoord - originX) <= 28 ? "origin" : "zoom");
         setDragStartX(scaleXCoord);
         setDragCurrentX(scaleXCoord);
       }
     },
-    [compact, margin]
+    [compact, margin, originX]
   );
 
   const handlePointerUp = useCallback(() => {
@@ -332,8 +401,19 @@ export function TimeSeriesChart({
       const startX = Math.min(dragStartX, dragCurrentX);
       const endX = Math.max(dragStartX, dragCurrentX);
 
-      // Only zoom if the drag distance was at least 15px
-      if (endX - startX > 15) {
+      if (dragMode === "origin") {
+        const selectedDate = xScale.invert(dragCurrentX);
+        let nearestIndex = 0;
+        let nearestDistance = Infinity;
+        observations.forEach((point, index) => {
+          const distance = Math.abs(new Date(point.date).getTime() - selectedDate.getTime());
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearestIndex = index;
+          }
+        });
+        setForecastOriginIndex(Math.max(1, Math.min(observations.length - 1, nearestIndex)));
+      } else if (dragMode === "zoom" && endX - startX > 15) {
         const newStart = xScale.invert(startX);
         const newEnd = xScale.invert(endX);
         setCustomRange({ start: newStart, end: newEnd });
@@ -341,13 +421,17 @@ export function TimeSeriesChart({
       }
     }
     setIsDragging(false);
+    setDragMode(null);
     setDragStartX(null);
     setDragCurrentX(null);
-  }, [isDragging, dragStartX, dragCurrentX, xScale]);
+  }, [dragMode, dragStartX, dragCurrentX, isDragging, observations, originX, xScale]);
 
   const resetZoom = useCallback(() => {
     setCustomRange(null);
     setActiveRange("Max");
+    setForecastOriginIndex(observations.length - 1);
+    setForecastMethod("chronos-2");
+    setForecastHorizon(forecast.length || 12);
     setHoverIndex(null);
     setHoverCoords(null);
   }, []);
@@ -468,7 +552,47 @@ export function TimeSeriesChart({
           </div>
 
           <div className={styles.actionGroup}>
-            {forecast.length > 0 && (
+            <label className={styles.modelControl}>
+              <span>Forecast</span>
+              <select
+                value={forecastMethod}
+                onChange={(event) => setForecastMethod(event.target.value as ForecastMethod)}
+                aria-label="Forecasting technique"
+              >
+                {FORECAST_METHODS.map((method) => (
+                  <option
+                    key={method.value}
+                    value={method.value}
+                    disabled={method.value === "seasonal-naive" && !SEASONAL_FREQUENCIES.has(frequency)}
+                  >
+                    {method.label}{method.value === "seasonal-naive" && !SEASONAL_FREQUENCIES.has(frequency) ? " (not available for daily data)" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={styles.modelControl}>
+              <span>Horizon</span>
+              <output className={styles.horizonValue}>{forecastHorizon} steps</output>
+              <input
+                type="range"
+                min="1"
+                max="120"
+                value={forecastHorizon}
+                onChange={(event) => setForecastHorizon(Math.max(1, Math.min(120, Number(event.target.value) || 1)))}
+                aria-label="Forecast horizon"
+              />
+            </label>
+            <span className={styles.originHint}>Drag origin line to retrain</span>
+
+            {isForecastLoading && <span className={styles.forecastStatus}>Running model...</span>}
+            {forecastError && <span className={styles.forecastError}>{forecastError}</span>}
+            {backtestScore && (
+              <span className={styles.forecastStatus}>
+                Compared {backtestScore.count} actual points · MAE {numFmt.format(backtestScore.mae)} · RMSE {numFmt.format(backtestScore.rmse)} · coverage {Math.round(backtestScore.coverage * 100)}%
+              </span>
+            )}
+
+            {selectedForecast.length > 0 && (
               <button
                 type="button"
                 className={`${styles.toggleBtn} ${showConfidenceBand ? styles.toggleBtnActive : ""}`}
@@ -504,7 +628,17 @@ export function TimeSeriesChart({
 
       {/* SVG Canvas */}
       <figure className={styles.figure}>
+        {isForecastLoading && !compact && (
+          <div className={styles.loadingNotice} role="status" aria-live="polite">
+            <span className={styles.loadingDot} aria-hidden="true" />
+            <span>
+              Updating forecast
+              <small>Re-fitting {forecastMethod} to the selected history</small>
+            </span>
+          </div>
+        )}
         <div className={styles.svgContainer}>
+          {isForecastLoading && !compact && <div className={styles.chartLoadingVeil} aria-hidden="true" />}
           <svg
             ref={svgRef}
             viewBox={`0 0 ${WIDTH} ${height}`}
@@ -562,6 +696,16 @@ export function TimeSeriesChart({
             {/* Forecast origin line */}
             {hasForecast && originX !== null && originX >= margin.left && originX <= WIDTH - margin.right && (
               <>
+                {!compact && (
+                  <line
+                    x1={originX}
+                    x2={originX}
+                    y1={margin.top}
+                    y2={height - margin.bottom}
+                    className={styles.originHandle}
+                    aria-label="Drag forecast origin"
+                  />
+                )}
                 <line
                   x1={originX}
                   x2={originX}
@@ -598,7 +742,7 @@ export function TimeSeriesChart({
             )}
 
             {/* Drag-to-zoom selection overlay */}
-            {isDragging && dragStartX !== null && dragCurrentX !== null && (
+            {isDragging && dragMode === "zoom" && dragStartX !== null && dragCurrentX !== null && (
               <rect
                 x={Math.min(dragStartX, dragCurrentX)}
                 y={margin.top}
@@ -693,7 +837,7 @@ export function TimeSeriesChart({
         {/* Screen Reader & Text Browser Accessible Summary */}
         <AccessibleDataSummary
           observations={observations}
-          forecast={forecast}
+          forecast={selectedForecast}
           unit={unit}
           seriesLabel={seriesLabel}
         />

@@ -1,8 +1,8 @@
 """
 Aggregate irregular events into a fixed-frequency count series.
 
-Earthquakes (and any future event-based source — volcanic seismicity,
-CME arrivals) show up as irregular timestamps, not a value at every
+Event-based sources (volcanic seismicity, CME arrivals) show up as
+irregular timestamps, not a value at every
 period. Forecasting "when is the next event" or "how big will it be"
 is a different, harder problem than forecasting "how many events per
 day" — this project does the second, honestly, rather than quietly

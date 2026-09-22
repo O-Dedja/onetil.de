@@ -1,0 +1,678 @@
+{
+  "id": "germany-electricity-demand",
+  "title": "Germany monthly electricity demand",
+  "summary": "Monthly electricity demand in Germany, a long-run record of how much power the country uses.",
+  "provenance": {
+    "source": "Our World in Data, adapted from Ember and other providers",
+    "datasetName": "Monthly electricity demand in Germany",
+    "retrievedAt": "2026-09-22T19:10:24Z",
+    "frequency": "monthly",
+    "units": "terawatt-hours (TWh)",
+    "geography": "Germany",
+    "sourceUrl": "https://ourworldindata.org/grapher/electricity-mix.csv?v=1&csvType=full&useColumnShortNames=false&frequency=monthly&metric=demand&source=total",
+    "transformation": "filtered OWID's monthly total electricity-demand series to Germany",
+    "missingValueTreatment": "rows with missing or non-numeric demand are dropped"
+  },
+  "observations": [
+    {
+      "date": "2015-01-01",
+      "value": 51.87
+    },
+    {
+      "date": "2015-02-01",
+      "value": 45.83
+    },
+    {
+      "date": "2015-03-01",
+      "value": 47.19
+    },
+    {
+      "date": "2015-04-01",
+      "value": 42.55
+    },
+    {
+      "date": "2015-05-01",
+      "value": 42.12
+    },
+    {
+      "date": "2015-06-01",
+      "value": 41.74
+    },
+    {
+      "date": "2015-07-01",
+      "value": 45.15
+    },
+    {
+      "date": "2015-08-01",
+      "value": 42.96
+    },
+    {
+      "date": "2015-09-01",
+      "value": 43.82
+    },
+    {
+      "date": "2015-10-01",
+      "value": 48.85
+    },
+    {
+      "date": "2015-11-01",
+      "value": 50.6
+    },
+    {
+      "date": "2015-12-01",
+      "value": 49.27
+    },
+    {
+      "date": "2016-01-01",
+      "value": 50.28
+    },
+    {
+      "date": "2016-02-01",
+      "value": 46.76
+    },
+    {
+      "date": "2016-03-01",
+      "value": 46.07
+    },
+    {
+      "date": "2016-04-01",
+      "value": 43.0
+    },
+    {
+      "date": "2016-05-01",
+      "value": 42.35
+    },
+    {
+      "date": "2016-06-01",
+      "value": 41.77
+    },
+    {
+      "date": "2016-07-01",
+      "value": 42.89
+    },
+    {
+      "date": "2016-08-01",
+      "value": 43.83
+    },
+    {
+      "date": "2016-09-01",
+      "value": 44.1
+    },
+    {
+      "date": "2016-10-01",
+      "value": 47.52
+    },
+    {
+      "date": "2016-11-01",
+      "value": 49.49
+    },
+    {
+      "date": "2016-12-01",
+      "value": 51.34
+    },
+    {
+      "date": "2017-01-01",
+      "value": 54.0
+    },
+    {
+      "date": "2017-02-01",
+      "value": 46.46
+    },
+    {
+      "date": "2017-03-01",
+      "value": 48.2
+    },
+    {
+      "date": "2017-04-01",
+      "value": 44.08
+    },
+    {
+      "date": "2017-05-01",
+      "value": 44.68
+    },
+    {
+      "date": "2017-06-01",
+      "value": 42.64
+    },
+    {
+      "date": "2017-07-01",
+      "value": 43.86
+    },
+    {
+      "date": "2017-08-01",
+      "value": 41.8
+    },
+    {
+      "date": "2017-09-01",
+      "value": 42.25
+    },
+    {
+      "date": "2017-10-01",
+      "value": 45.55
+    },
+    {
+      "date": "2017-11-01",
+      "value": 48.15
+    },
+    {
+      "date": "2017-12-01",
+      "value": 48.65
+    },
+    {
+      "date": "2018-01-01",
+      "value": 49.25
+    },
+    {
+      "date": "2018-02-01",
+      "value": 46.43
+    },
+    {
+      "date": "2018-03-01",
+      "value": 48.9
+    },
+    {
+      "date": "2018-04-01",
+      "value": 42.64
+    },
+    {
+      "date": "2018-05-01",
+      "value": 43.0
+    },
+    {
+      "date": "2018-06-01",
+      "value": 42.69
+    },
+    {
+      "date": "2018-07-01",
+      "value": 44.64
+    },
+    {
+      "date": "2018-08-01",
+      "value": 44.13
+    },
+    {
+      "date": "2018-09-01",
+      "value": 42.7
+    },
+    {
+      "date": "2018-10-01",
+      "value": 46.05
+    },
+    {
+      "date": "2018-11-01",
+      "value": 47.4
+    },
+    {
+      "date": "2018-12-01",
+      "value": 47.24
+    },
+    {
+      "date": "2019-01-01",
+      "value": 49.89
+    },
+    {
+      "date": "2019-02-01",
+      "value": 44.2
+    },
+    {
+      "date": "2019-03-01",
+      "value": 46.72
+    },
+    {
+      "date": "2019-04-01",
+      "value": 42.75
+    },
+    {
+      "date": "2019-05-01",
+      "value": 43.81
+    },
+    {
+      "date": "2019-06-01",
+      "value": 41.49
+    },
+    {
+      "date": "2019-07-01",
+      "value": 44.18
+    },
+    {
+      "date": "2019-08-01",
+      "value": 43.24
+    },
+    {
+      "date": "2019-09-01",
+      "value": 42.83
+    },
+    {
+      "date": "2019-10-01",
+      "value": 45.82
+    },
+    {
+      "date": "2019-11-01",
+      "value": 45.48
+    },
+    {
+      "date": "2019-12-01",
+      "value": 44.8
+    },
+    {
+      "date": "2020-01-01",
+      "value": 49.11
+    },
+    {
+      "date": "2020-02-01",
+      "value": 47.79
+    },
+    {
+      "date": "2020-03-01",
+      "value": 48.65
+    },
+    {
+      "date": "2020-04-01",
+      "value": 42.02
+    },
+    {
+      "date": "2020-05-01",
+      "value": 40.14
+    },
+    {
+      "date": "2020-06-01",
+      "value": 38.75
+    },
+    {
+      "date": "2020-07-01",
+      "value": 39.61
+    },
+    {
+      "date": "2020-08-01",
+      "value": 39.03
+    },
+    {
+      "date": "2020-09-01",
+      "value": 40.85
+    },
+    {
+      "date": "2020-10-01",
+      "value": 44.72
+    },
+    {
+      "date": "2020-11-01",
+      "value": 45.29
+    },
+    {
+      "date": "2020-12-01",
+      "value": 45.02
+    },
+    {
+      "date": "2021-01-01",
+      "value": 47.16
+    },
+    {
+      "date": "2021-02-01",
+      "value": 44.0
+    },
+    {
+      "date": "2021-03-01",
+      "value": 47.61
+    },
+    {
+      "date": "2021-04-01",
+      "value": 43.59
+    },
+    {
+      "date": "2021-05-01",
+      "value": 43.08
+    },
+    {
+      "date": "2021-06-01",
+      "value": 42.34
+    },
+    {
+      "date": "2021-07-01",
+      "value": 43.01
+    },
+    {
+      "date": "2021-08-01",
+      "value": 41.87
+    },
+    {
+      "date": "2021-09-01",
+      "value": 42.18
+    },
+    {
+      "date": "2021-10-01",
+      "value": 45.57
+    },
+    {
+      "date": "2021-11-01",
+      "value": 46.39
+    },
+    {
+      "date": "2021-12-01",
+      "value": 46.62
+    },
+    {
+      "date": "2022-01-01",
+      "value": 48.42
+    },
+    {
+      "date": "2022-02-01",
+      "value": 44.99
+    },
+    {
+      "date": "2022-03-01",
+      "value": 46.37
+    },
+    {
+      "date": "2022-04-01",
+      "value": 43.44
+    },
+    {
+      "date": "2022-05-01",
+      "value": 42.59
+    },
+    {
+      "date": "2022-06-01",
+      "value": 40.87
+    },
+    {
+      "date": "2022-07-01",
+      "value": 42.04
+    },
+    {
+      "date": "2022-08-01",
+      "value": 41.2
+    },
+    {
+      "date": "2022-09-01",
+      "value": 40.06
+    },
+    {
+      "date": "2022-10-01",
+      "value": 41.46
+    },
+    {
+      "date": "2022-11-01",
+      "value": 42.55
+    },
+    {
+      "date": "2022-12-01",
+      "value": 42.78
+    },
+    {
+      "date": "2023-01-01",
+      "value": 44.76
+    },
+    {
+      "date": "2023-02-01",
+      "value": 41.7
+    },
+    {
+      "date": "2023-03-01",
+      "value": 44.19
+    },
+    {
+      "date": "2023-04-01",
+      "value": 39.9
+    },
+    {
+      "date": "2023-05-01",
+      "value": 39.29
+    },
+    {
+      "date": "2023-06-01",
+      "value": 37.99
+    },
+    {
+      "date": "2023-07-01",
+      "value": 38.72
+    },
+    {
+      "date": "2023-08-01",
+      "value": 39.08
+    },
+    {
+      "date": "2023-09-01",
+      "value": 38.11
+    },
+    {
+      "date": "2023-10-01",
+      "value": 40.7
+    },
+    {
+      "date": "2023-11-01",
+      "value": 42.5
+    },
+    {
+      "date": "2023-12-01",
+      "value": 41.99
+    },
+    {
+      "date": "2024-01-01",
+      "value": 45.87
+    },
+    {
+      "date": "2024-02-01",
+      "value": 41.97
+    },
+    {
+      "date": "2024-03-01",
+      "value": 42.16
+    },
+    {
+      "date": "2024-04-01",
+      "value": 40.3
+    },
+    {
+      "date": "2024-05-01",
+      "value": 38.82
+    },
+    {
+      "date": "2024-06-01",
+      "value": 38.35
+    },
+    {
+      "date": "2024-07-01",
+      "value": 39.66
+    },
+    {
+      "date": "2024-08-01",
+      "value": 38.93
+    },
+    {
+      "date": "2024-09-01",
+      "value": 39.06
+    },
+    {
+      "date": "2024-10-01",
+      "value": 41.18
+    },
+    {
+      "date": "2024-11-01",
+      "value": 42.41
+    },
+    {
+      "date": "2024-12-01",
+      "value": 42.85
+    },
+    {
+      "date": "2025-01-01",
+      "value": 45.2
+    },
+    {
+      "date": "2025-02-01",
+      "value": 41.36
+    },
+    {
+      "date": "2025-03-01",
+      "value": 42.35
+    },
+    {
+      "date": "2025-04-01",
+      "value": 38.96
+    },
+    {
+      "date": "2025-05-01",
+      "value": 39.23
+    },
+    {
+      "date": "2025-06-01",
+      "value": 38.58
+    },
+    {
+      "date": "2025-07-01",
+      "value": 40.01
+    },
+    {
+      "date": "2025-08-01",
+      "value": 38.3
+    },
+    {
+      "date": "2025-09-01",
+      "value": 38.83
+    },
+    {
+      "date": "2025-10-01",
+      "value": 41.7
+    },
+    {
+      "date": "2025-11-01",
+      "value": 42.67
+    },
+    {
+      "date": "2025-12-01",
+      "value": 41.54
+    },
+    {
+      "date": "2026-01-01",
+      "value": 46.73
+    },
+    {
+      "date": "2026-02-01",
+      "value": 41.69
+    },
+    {
+      "date": "2026-03-01",
+      "value": 41.58
+    },
+    {
+      "date": "2026-04-01",
+      "value": 38.83
+    },
+    {
+      "date": "2026-05-01",
+      "value": 39.01
+    },
+    {
+      "date": "2026-06-01",
+      "value": 40.26
+    }
+  ],
+  "illustrative": false,
+  "forecastMeta": {
+    "model": "chronos-2",
+    "modelVersion": "unverified",
+    "forecastHorizon": 12,
+    "quantileLevels": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+  },
+  "forecast": [
+    {
+      "date": "2026-07-01",
+      "median": 39.85406494140625,
+      "lower": 38.856693267822266,
+      "upper": 41.50189971923828
+    },
+    {
+      "date": "2026-08-01",
+      "median": 39.3938102722168,
+      "lower": 38.32754898071289,
+      "upper": 41.04633712768555
+    },
+    {
+      "date": "2026-09-01",
+      "median": 39.27412414550781,
+      "lower": 38.13362121582031,
+      "upper": 41.03172302246094
+    },
+    {
+      "date": "2026-10-01",
+      "median": 41.30012512207031,
+      "lower": 39.838497161865234,
+      "upper": 43.25700759887695
+    },
+    {
+      "date": "2026-11-01",
+      "median": 42.26902770996094,
+      "lower": 40.6029052734375,
+      "upper": 44.35527801513672
+    },
+    {
+      "date": "2026-12-01",
+      "median": 42.16065216064453,
+      "lower": 40.43762969970703,
+      "upper": 44.39469909667969
+    },
+    {
+      "date": "2027-01-01",
+      "median": 44.80110549926758,
+      "lower": 43.01333999633789,
+      "upper": 47.26338577270508
+    },
+    {
+      "date": "2027-02-01",
+      "median": 40.989967346191406,
+      "lower": 39.258670806884766,
+      "upper": 43.44062423706055
+    },
+    {
+      "date": "2027-03-01",
+      "median": 42.16630935668945,
+      "lower": 40.41272735595703,
+      "upper": 44.4725227355957
+    },
+    {
+      "date": "2027-04-01",
+      "median": 39.32548904418945,
+      "lower": 37.81324005126953,
+      "upper": 41.58152770996094
+    },
+    {
+      "date": "2027-05-01",
+      "median": 39.26051712036133,
+      "lower": 37.83622741699219,
+      "upper": 41.441314697265625
+    },
+    {
+      "date": "2027-06-01",
+      "median": 38.6328010559082,
+      "lower": 37.24607849121094,
+      "upper": 40.5460319519043
+    }
+  ],
+  "evaluation": [
+    {
+      "metric": "MAE",
+      "value": 0.8224,
+      "description": "Mean absolute error over the last 12 held-out points (chronos-2)."
+    },
+    {
+      "metric": "RMSE",
+      "value": 1.107,
+      "description": "Root mean squared error over the same holdout."
+    },
+    {
+      "metric": "MASE",
+      "value": 0.5391,
+      "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
+    },
+    {
+      "metric": "coverage",
+      "value": 0.8333,
+      "description": "Share of held-out points inside the interval; nominal target is 80%."
+    }
+  ]
+}

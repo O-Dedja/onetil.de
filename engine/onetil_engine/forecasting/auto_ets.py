@@ -30,7 +30,10 @@ class AutoETSForecaster:
 
     @property
     def season_length(self) -> int:
-        return season_length_for(self.frequency)
+        try:
+            return season_length_for(self.frequency)
+        except NotImplementedError:
+            return 1
 
     def forecast(
         self,

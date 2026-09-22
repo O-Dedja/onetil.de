@@ -29,16 +29,16 @@ export default async function Home() {
         </h1>
 
         <p className={`${styles.heroLead} measure`}>
-          A mathematical notebook and public data instrument. Real, continuously updating
-          phenomena—solar activity, atmospheric carbon, earthquakes, and geomagnetic storms—fetched,
-          forecast, and scored automatically without hand-typing or false certainty.
+          A public notebook for watching measured systems change. It keeps the observations,
+          the forecasts, and the misses together: solar activity, atmospheric carbon, river levels,
+           and electricity demand, all from their original sources.
         </p>
 
         {/* Epistemic Pillars Bar */}
         <div className={styles.pillarsBar}>
           <div className={styles.pillar}>
             <span className={styles.pillarVal}>4</span>
-            <span className={styles.pillarDesc}>Live Feeds</span>
+            <span className={styles.pillarDesc}>Data Series</span>
           </div>
           <div className={styles.pillarDivider} />
           <div className={styles.pillar}>

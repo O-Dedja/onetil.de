@@ -10,10 +10,9 @@ year;month;day;decimal_year;SN_value;std_dev;n_stations;definitive_flag
 A value of -1 in the SN_value column means "no observation that day"
 (not zero sunspots) and is dropped rather than treated as a reading.
 
-Full history in one file (1818-present), so unlike the earthquake
-and Kp sources this one does not need `onetil_engine.history` to
-accumulate anything across runs — every fetch already returns
-everything.
+Full history in one file (1818-present), so this source does not need
+`onetil_engine.history` to accumulate anything across runs — every fetch
+already returns everything.
 
 UNVERIFIED: this sandbox has no route to sidc.be to confirm the
 parse against a live response (see docs/architecture.md, "On

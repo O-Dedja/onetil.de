@@ -3,9 +3,9 @@
 A mathematical notebook, a forecasting laboratory, a philosophical cabinet,
 and a public data instrument.
 
-Real, continuously updating phenomena — sunspots, atmospheric CO2, global
-earthquakes, geomagnetic activity — fetched, forecast, and scored
-automatically. No dataset is hand-typed or synthetic; anything shown as
+Measured phenomena — sunspots, atmospheric CO2, the Nile's water level, and
+a monthly Germany electricity-demand series — fetched, forecast, and scored
+from its original source. No dataset is hand-typed or synthetic; anything shown as
 "illustrative" says so explicitly in its own provenance.
 
 ```
@@ -45,17 +45,16 @@ onetil/
 |---|---|---|
 | Daily sunspot number | [SILSO](https://www.sidc.be/SILSO/), Royal Observatory of Belgium | daily |
 | Atmospheric CO2 (Mauna Loa) | [NOAA GML](https://gml.noaa.gov/ccgg/trends/) | monthly |
-| Global earthquakes, M2.5+ | [USGS](https://earthquake.usgs.gov/earthquakes/feed/) | daily count |
-| Geomagnetic Kp index | [NOAA SWPC](https://www.swpc.noaa.gov/) | daily mean |
+| Nile water level | [TU Berlin ML repository](https://mldata-static.ml.tu-berlin.de/repository/data/download/csv/nile-water-level/index.html) | monthly, historical |
+| Germany monthly electricity demand | [Our World in Data](https://ourworldindata.org/grapher/electricity-mix?metric=Demand&source=total&frequency=monthly) | monthly |
 
 Add another: write a class with a `fetch() -> RawSeries` method
 (`acquisition/base.py`), add one entry to `DATASETS` in
 `scripts/run_pipeline.py`. Nothing else changes — the pipeline, the
 homepage grid, `/data`, and the sitemap all pick it up automatically.
 
-Sunspots and CO2 return their full history on every fetch. Earthquakes and
-Kp only expose a rolling window (USGS's feed is 30 days; SWPC's is
-similar), so `onetil_engine.history` merges each run's fetch into
+Sunspots, CO2, the Nile source, and electricity demand return their available
+history on every fetch. `onetil_engine.history` merges each run's fetch into
 `data/history/<id>.csv` — the published series grows across runs even
 though no single fetch ever returns more than a slice of it.
 
@@ -70,12 +69,12 @@ forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="dai
 
 `pipeline.select_forecast` tries each in turn and uses the first that
 doesn't raise `ImportError`. Install `chronos-forecasting`
-(`pip install -e "engine[chronos]"`) and every dataset starts using it —
+(`pip install -e "engine[chronos]"`) and every forecastable dataset starts using it —
 no code changes, here or anywhere else. Until then, the baseline runs:
 seasonal-naive with a closed-form interval (Hyndman & Athanasopoulos) for
 CO2's clear annual cycle, naive-with-drift for everything without a fixed
-season (sunspots' cycle is ~11 years, not a fixed period; earthquakes and
-Kp have none). Both baselines are real, tested, always-available methods,
+season (sunspots' cycle is ~11 years, not a fixed period). Both baselines
+are real, tested, always-available methods,
 not placeholders — see their docstrings for the derivations, and
 `evaluation/metrics.py`'s MASE for how "beats the baseline" gets checked
 rather than assumed.

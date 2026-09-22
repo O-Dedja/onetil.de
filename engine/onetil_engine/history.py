@@ -1,6 +1,6 @@
 """
 Accumulated raw history for datasets whose live source only exposes
-a recent window — a 30-day earthquake feed, a rolling Kp readout.
+a recent window, such as a rolling external feed.
 
 Persisted to data/history/<id>.csv and merged by date on every run,
 so a published series can grow across runs even though no single
@@ -37,8 +37,7 @@ def save_history(path: Path, observations: list[ObservationPoint]) -> None:
 
 def merge(existing: list[ObservationPoint], new: list[ObservationPoint]) -> list[ObservationPoint]:
     """New values win on overlapping dates: a source finalizing a
-    provisional reading (SILSO's definitive/provisional flag, a
-    revised earthquake magnitude) should be reflected, not shadowed
+    provisional reading should be reflected, not shadowed
     by whatever was recorded first."""
     merged = {o.date: o.value for o in existing}
     merged.update({o.date: o.value for o in new})
