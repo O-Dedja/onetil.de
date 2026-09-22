@@ -5,7 +5,7 @@
   "provenance": {
     "source": "USGS Earthquake Hazards Program",
     "datasetName": "Daily count of M2.5+ earthquakes worldwide",
-    "retrievedAt": "2026-09-22T06:17:10Z",
+    "retrievedAt": "2026-09-22T12:14:00Z",
     "frequency": "daily",
     "units": "events / day",
     "geography": "global",
@@ -84,7 +84,7 @@
     },
     {
       "date": "2026-08-23",
-      "value": 61.0
+      "value": 37.0
     },
     {
       "date": "2026-08-24",
@@ -120,7 +120,7 @@
     },
     {
       "date": "2026-09-01",
-      "value": 70.0
+      "value": 71.0
     },
     {
       "date": "2026-09-02",
@@ -204,7 +204,7 @@
     },
     {
       "date": "2026-09-22",
-      "value": 6.0
+      "value": 17.0
     }
   ],
   "illustrative": false,
@@ -222,103 +222,103 @@
   "forecast": [
     {
       "date": "2026-09-23",
-      "median": 5.9574,
-      "lower": -29.2434,
-      "upper": 41.1583
+      "median": 17.1915,
+      "lower": -17.4619,
+      "upper": 51.8449
     },
     {
       "date": "2026-09-24",
-      "median": 5.9149,
-      "lower": -44.3825,
-      "upper": 56.2123
+      "median": 17.383,
+      "lower": -32.1322,
+      "upper": 66.8982
     },
     {
       "date": "2026-09-25",
-      "median": 5.8723,
-      "lower": -56.3545,
-      "upper": 68.0992
+      "median": 17.5745,
+      "lower": -43.6847,
+      "upper": 78.8337
     },
     {
       "date": "2026-09-26",
-      "median": 5.8298,
-      "lower": -66.7386,
-      "upper": 78.3981
+      "median": 17.766,
+      "lower": -53.6739,
+      "upper": 89.2059
     },
     {
       "date": "2026-09-27",
-      "median": 5.7872,
-      "lower": -76.1382,
-      "upper": 87.7127
+      "median": 17.9574,
+      "lower": -62.694,
+      "upper": 98.6089
     },
     {
       "date": "2026-09-28",
-      "median": 5.7447,
-      "lower": -84.859,
-      "upper": 96.3483
+      "median": 18.1489,
+      "lower": -71.0458,
+      "upper": 107.3437
     },
     {
       "date": "2026-09-29",
-      "median": 5.7021,
-      "lower": -93.0799,
-      "upper": 104.4842
+      "median": 18.3404,
+      "lower": -78.9055,
+      "upper": 115.5864
     },
     {
       "date": "2026-09-30",
-      "median": 5.6596,
-      "lower": -100.9162,
-      "upper": 112.2354
+      "median": 18.5319,
+      "lower": -86.3866,
+      "upper": 123.4504
     },
     {
       "date": "2026-10-01",
-      "median": 5.617,
-      "lower": -108.4467,
-      "upper": 119.6807
+      "median": 18.7234,
+      "lower": -93.5666,
+      "upper": 131.0134
     },
     {
       "date": "2026-10-02",
-      "median": 5.5745,
-      "lower": -115.728,
-      "upper": 126.8769
+      "median": 18.9149,
+      "lower": -100.5013,
+      "upper": 138.3311
     },
     {
       "date": "2026-10-03",
-      "median": 5.5319,
-      "lower": -122.8023,
-      "upper": 133.8661
+      "median": 19.1064,
+      "lower": -107.2322,
+      "upper": 145.445
     },
     {
       "date": "2026-10-04",
-      "median": 5.4894,
-      "lower": -129.702,
-      "upper": 140.6807
+      "median": 19.2979,
+      "lower": -113.7912,
+      "upper": 152.3869
     },
     {
       "date": "2026-10-05",
-      "median": 5.4468,
-      "lower": -136.4522,
-      "upper": 147.3459
+      "median": 19.4894,
+      "lower": -120.2031,
+      "upper": 159.1818
     },
     {
       "date": "2026-10-06",
-      "median": 5.4043,
-      "lower": -143.0734,
-      "upper": 153.8819
+      "median": 19.6809,
+      "lower": -126.4879,
+      "upper": 165.8496
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 18.4738,
+      "value": 17.5571,
       "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 24.121,
+      "value": 21.7377,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 0.8343,
+      "value": 0.7929,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
