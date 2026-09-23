@@ -19,12 +19,5 @@
   },
   "cache": {
     "enabled": false
-  },
-  "services": [
-    {
-      "binding": "RESPONSE_STORE",
-      "service": "web-response-store",
-      "entrypoint": "ResponseStoreService"
-    }
-  ]
+  }
 }
