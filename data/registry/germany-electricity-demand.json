@@ -5,7 +5,7 @@
   "provenance": {
     "source": "Our World in Data, adapted from Ember and other providers",
     "datasetName": "Monthly electricity demand in Germany",
-    "retrievedAt": "2026-09-22T19:10:24Z",
+    "retrievedAt": "2026-09-24T00:25:03Z",
     "frequency": "monthly",
     "units": "terawatt-hours (TWh)",
     "geography": "Germany",
@@ -569,8 +569,8 @@
   ],
   "illustrative": false,
   "forecastMeta": {
-    "model": "chronos-2",
-    "modelVersion": "unverified",
+    "model": "naive-drift",
+    "modelVersion": "1.0.0",
     "forecastHorizon": 12,
     "quantileLevels": [
       0.1,
@@ -581,97 +581,97 @@
   },
   "forecast": [
     {
-      "date": "2026-07-01",
-      "median": 39.85406494140625,
-      "lower": 38.856693267822266,
-      "upper": 41.50189971923828
-    },
-    {
-      "date": "2026-08-01",
-      "median": 39.3938102722168,
-      "lower": 38.32754898071289,
-      "upper": 41.04633712768555
-    },
-    {
-      "date": "2026-09-01",
-      "median": 39.27412414550781,
-      "lower": 38.13362121582031,
-      "upper": 41.03172302246094
-    },
-    {
-      "date": "2026-10-01",
-      "median": 41.30012512207031,
-      "lower": 39.838497161865234,
-      "upper": 43.25700759887695
-    },
-    {
-      "date": "2026-11-01",
-      "median": 42.26902770996094,
-      "lower": 40.6029052734375,
-      "upper": 44.35527801513672
-    },
-    {
-      "date": "2026-12-01",
-      "median": 42.16065216064453,
-      "lower": 40.43762969970703,
-      "upper": 44.39469909667969
-    },
-    {
-      "date": "2027-01-01",
-      "median": 44.80110549926758,
-      "lower": 43.01333999633789,
-      "upper": 47.26338577270508
-    },
-    {
-      "date": "2027-02-01",
-      "median": 40.989967346191406,
-      "lower": 39.258670806884766,
-      "upper": 43.44062423706055
-    },
-    {
-      "date": "2027-03-01",
-      "median": 42.16630935668945,
-      "lower": 40.41272735595703,
-      "upper": 44.4725227355957
-    },
-    {
-      "date": "2027-04-01",
-      "median": 39.32548904418945,
-      "lower": 37.81324005126953,
-      "upper": 41.58152770996094
-    },
-    {
-      "date": "2027-05-01",
-      "median": 39.26051712036133,
-      "lower": 37.83622741699219,
-      "upper": 41.441314697265625
-    },
-    {
       "date": "2027-06-01",
-      "median": 38.6328010559082,
-      "lower": 37.24607849121094,
-      "upper": 40.5460319519043
+      "median": 40.1753,
+      "lower": 37.0278,
+      "upper": 43.3227
+    },
+    {
+      "date": "2028-06-01",
+      "median": 40.0905,
+      "lower": 35.6233,
+      "upper": 44.5577
+    },
+    {
+      "date": "2029-06-01",
+      "median": 40.0058,
+      "lower": 34.5149,
+      "upper": 45.4966
+    },
+    {
+      "date": "2030-06-01",
+      "median": 39.921,
+      "lower": 33.5581,
+      "upper": 46.2839
+    },
+    {
+      "date": "2031-06-01",
+      "median": 39.8363,
+      "lower": 32.6972,
+      "upper": 46.9754
+    },
+    {
+      "date": "2032-06-01",
+      "median": 39.7515,
+      "lower": 31.9035,
+      "upper": 47.5995
+    },
+    {
+      "date": "2033-06-01",
+      "median": 39.6668,
+      "lower": 31.1604,
+      "upper": 48.1732
+    },
+    {
+      "date": "2034-06-01",
+      "median": 39.582,
+      "lower": 30.4568,
+      "upper": 48.7073
+    },
+    {
+      "date": "2035-06-01",
+      "median": 39.4973,
+      "lower": 29.7852,
+      "upper": 49.2094
+    },
+    {
+      "date": "2036-06-01",
+      "median": 39.4126,
+      "lower": 29.1401,
+      "upper": 49.685
+    },
+    {
+      "date": "2037-06-01",
+      "median": 39.3278,
+      "lower": 28.5174,
+      "upper": 50.1382
+    },
+    {
+      "date": "2038-06-01",
+      "median": 39.2431,
+      "lower": 27.9139,
+      "upper": 50.5723
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 0.8224,
-      "description": "Mean absolute error over the last 12 held-out points (chronos-2)."
+      "value": 3.0515,
+      "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 1.107,
+      "value": 3.7973,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 0.5391,
+      "value": 2.0002,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
       "metric": "coverage",
-      "value": 0.8333,
+      "value": 0.9167,
       "description": "Share of held-out points inside the interval; nominal target is 80%."
     }
   ]
