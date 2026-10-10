@@ -5,7 +5,7 @@
   "provenance": {
     "source": "NOAA Global Monitoring Laboratory",
     "datasetName": "Mauna Loa monthly mean atmospheric CO2",
-    "retrievedAt": "2026-10-10T00:28:36Z",
+    "retrievedAt": "2026-10-10T06:16:22Z",
     "frequency": "monthly",
     "units": "ppm (dry-air mole fraction)",
     "geography": "Mauna Loa Observatory, Hawaii",
@@ -3301,6 +3301,10 @@
     {
       "date": "2026-08-01",
       "value": 427.55
+    },
+    {
+      "date": "2026-09-01",
+      "value": 426.07
     }
   ],
   "illustrative": false,
@@ -3317,92 +3321,92 @@
   },
   "forecast": [
     {
-      "date": "2026-09-01",
-      "median": 424.37,
-      "lower": 420.9839,
-      "upper": 427.7561
-    },
-    {
       "date": "2026-10-01",
       "median": 424.87,
-      "lower": 421.4839,
-      "upper": 428.2561
+      "lower": 421.4842,
+      "upper": 428.2558
     },
     {
       "date": "2026-11-01",
       "median": 426.46,
-      "lower": 423.0739,
-      "upper": 429.8461
+      "lower": 423.0742,
+      "upper": 429.8458
     },
     {
       "date": "2026-12-01",
       "median": 427.49,
-      "lower": 424.1039,
-      "upper": 430.8761
+      "lower": 424.1042,
+      "upper": 430.8758
     },
     {
       "date": "2027-01-01",
       "median": 428.62,
-      "lower": 425.2339,
-      "upper": 432.0061
+      "lower": 425.2342,
+      "upper": 432.0058
     },
     {
       "date": "2027-02-01",
       "median": 429.35,
-      "lower": 425.9639,
-      "upper": 432.7361
+      "lower": 425.9642,
+      "upper": 432.7358
     },
     {
       "date": "2027-03-01",
       "median": 430.15,
-      "lower": 426.7639,
-      "upper": 433.5361
+      "lower": 426.7642,
+      "upper": 433.5358
     },
     {
       "date": "2027-04-01",
       "median": 431.12,
-      "lower": 427.7339,
-      "upper": 434.5061
+      "lower": 427.7342,
+      "upper": 434.5058
     },
     {
       "date": "2027-05-01",
       "median": 432.34,
-      "lower": 428.9539,
-      "upper": 435.7261
+      "lower": 428.9542,
+      "upper": 435.7258
     },
     {
       "date": "2027-06-01",
       "median": 431.43,
-      "lower": 428.0439,
-      "upper": 434.8161
+      "lower": 428.0442,
+      "upper": 434.8158
     },
     {
       "date": "2027-07-01",
       "median": 429.13,
-      "lower": 425.7439,
-      "upper": 432.5161
+      "lower": 425.7442,
+      "upper": 432.5158
     },
     {
       "date": "2027-08-01",
       "median": 427.55,
-      "lower": 424.1639,
-      "upper": 430.9361
+      "lower": 424.1642,
+      "upper": 430.9358
+    },
+    {
+      "date": "2027-09-01",
+      "median": 426.07,
+      "lower": 422.6842,
+      "upper": 429.4558
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 2.0183,
+      "value": 1.965,
       "description": "Mean absolute error over the last 12 held-out points (seasonal-naive)."
     },
     {
       "metric": "RMSE",
-      "value": 2.0528,
+      "value": 1.9996,
       "description": "Root mean squared error over the same holdout."
     },
     {
       "metric": "MASE",
-      "value": 1.2052,
+      "value": 1.1728,
       "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
     },
     {
