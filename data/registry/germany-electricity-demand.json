@@ -5,7 +5,7 @@
   "provenance": {
     "source": "Our World in Data, adapted from Ember and other providers",
     "datasetName": "Monthly electricity demand in Germany",
-    "retrievedAt": "2026-10-16T06:16:24Z",
+    "retrievedAt": "2026-10-16T12:14:11Z",
     "frequency": "monthly",
     "units": "terawatt-hours (TWh)",
     "geography": "Germany",
