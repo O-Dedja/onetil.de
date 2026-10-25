@@ -266,3 +266,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+.resultCount { margin: calc(-1 * var(--space-4)) 0 0; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); }
+.cardSummary { color: var(--ink-muted); font-size: 0.9rem; margin: 0; max-width: 58ch; }
+.card { box-shadow: none; min-width: 0; }
+.card:hover { transform: none; box-shadow: none; border-color: var(--ink-muted); }
+.cardTitle { font-style: normal; }
+.readingValue { font-size: 0.9rem; font-weight: 500; overflow-wrap: anywhere; }
+.catPill { min-height: 36px; }
+.searchBox { min-height: 36px; }
+.inspectBtn { padding-right: 0; }
+@media (max-width: 600px) {
+  .card { padding: var(--space-4); }
+  .cardFooter { flex-wrap: wrap; gap: var(--space-2); }
+  .searchBox { width: 100%; min-width: 0; }
+  .filterToolbar { align-items: stretch; }
+}

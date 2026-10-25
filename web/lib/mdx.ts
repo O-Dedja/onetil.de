@@ -1,17 +1,9 @@
-import { readFile, readdir } from "node:fs/promises";
-import path from "node:path";
-import matter from "gray-matter";
-import { evaluate } from "@mdx-js/mdx";
-import * as runtime from "react/jsx-runtime";
-import remarkMath from "remark-math";
-import rehypeKatex from "rehype-katex";
 import type { ComponentType } from "react";
-
-const NOTES_DIR = path.join(process.cwd(), "content", "notes");
+import { notes as compiledNotes } from "@/.generated/notes/index.js";
 
 export interface NoteFrontmatter {
   title: string;
-  date: string; // ISO 8601
+  date: string;
   summary: string;
   tags?: string[];
 }
@@ -20,42 +12,29 @@ export interface NoteMeta extends NoteFrontmatter {
   slug: string;
 }
 
-/**
- * Compiling MDX by hand with `@mdx-js/mdx#evaluate` instead of adding
- * `next-mdx-remote` as a dependency: it's the same six lines that
- * library wraps, and owning them means understanding exactly what
- * runs on every note this site will ever publish.
- */
+interface CompiledNote {
+  slug: string;
+  frontmatter: NoteFrontmatter;
+  Content: ComponentType;
+}
+
+// Only repository-authored notes are compiled. Looking up a slug in this list
+// avoids reading arbitrary paths, and works in runtimes without a filesystem.
+const notes = compiledNotes as CompiledNote[];
+
 export async function getNote(
   slug: string
 ): Promise<{ frontmatter: NoteFrontmatter; Content: ComponentType }> {
-  const raw = await readFile(path.join(NOTES_DIR, `${slug}.mdx`), "utf-8");
-  const { data, content } = matter(raw);
-
-  const { default: Content } = await evaluate(content, {
-    ...runtime,
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
-  } as Parameters<typeof evaluate>[1]);
-
-  return { frontmatter: data as NoteFrontmatter, Content: Content as ComponentType };
+  const note = notes.find(note => note.slug === slug);
+  if (!note) throw new Error("Note not found");
+  return { frontmatter: note.frontmatter, Content: note.Content };
 }
 
 export async function listNotes(): Promise<NoteMeta[]> {
-  const files = await readdir(NOTES_DIR);
-  const notes = await Promise.all(
-    files
-      .filter((file) => file.endsWith(".mdx"))
-      .map(async (file) => {
-        const raw = await readFile(path.join(NOTES_DIR, file), "utf-8");
-        const { data } = matter(raw);
-        return { slug: file.replace(/\.mdx$/, ""), ...(data as NoteFrontmatter) };
-      })
-  );
-  return notes.sort((a, b) => (a.date < b.date ? 1 : -1));
+  return notes.map(({ slug, frontmatter }) => ({ slug, ...frontmatter }))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function listNoteSlugs(): Promise<string[]> {
-  const files = await readdir(NOTES_DIR);
-  return files.filter((file) => file.endsWith(".mdx")).map((file) => file.replace(/\.mdx$/, ""));
+  return notes.map(note => note.slug);
 }

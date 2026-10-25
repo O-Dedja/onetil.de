@@ -16,17 +16,25 @@ forecast → uncertainty → evaluation → visualization → interpretation
 `engine/onetil_engine/pipeline.py` implements:
 
 ```
-fetch → merge into accumulated history → fill calendar gaps →
-backtest-evaluate → forecast → persist
+fetch → validate → merge raw history → prepare model input →
+forecast + fixed-origin holdout evaluation → persist published artifact
 ```
 
-"Validate" and "time-series representation" collapse into the
-acquisition boundary: `DataSource.fetch()` already returns data in
-the shape `SeriesArtifact` expects. "Interpretation" — turning a
-forecast into a written sentence via an LLM — still isn't
-implemented; `models/openai_provider.py` is an adapter nothing calls
-yet, because writing the calling code before there's a real reader
-to check the prompt against just means guessing.
+Acquisition adapters return dated observations and provenance. The pipeline
+then rejects empty responses, duplicate or invalid dates, and nonfinite
+values before replacing published data. It checks forecast ordering, horizon,
+finite values, and uncrossed quantiles as well. Failed source/model operations
+leave the previous published artifact available.
+
+Raw observations and regular model inputs are separate. Calendar gaps may be
+forward-filled for a model that requires a regular series; those fills never
+become published observations. Evaluation excludes filled dates from the
+held-out truth, and provenance states the treatment. The serialized artifact
+is written through a temporary file so readers do not see partial JSON.
+
+"Interpretation" — turning a forecast into a written sentence via an LLM —
+still isn't implemented; `models/openai_provider.py` remains an optional
+adapter rather than a source of unsupported conclusions.
 
 ## Why history accumulation instead of always refetching everything
 
@@ -39,15 +47,24 @@ and merges newly fetched points into it by date, new values winning
 on overlap (a source finalizing a provisional reading should be
 reflected, not shadowed by what was recorded first).
 
-Full-history sources pass through the same merge unchanged — folding
-a complete series into itself is a no-op — so every `DataSource`
-takes the same path through the pipeline regardless of which kind it
-is. One code path, not a special case for "sources that need this."
+The five active adapters are sunspots, CO2, Germany electricity demand,
+planetary Kp, and reported M2.5+ earthquakes. New Kp and earthquake adapters
+exclude incomplete UTC days; old retained daily summaries explicitly disclose
+that their original intraday completeness cannot be reconstructed.
+
+The Nile record is an immutable annual archive, AD 622–1284. It is not a
+monthly live feed and has no current forecast. Scheduled refreshes retain
+it; `--include-archives` explicitly refetches historical sources. See
+[data audit](data-audit.md) for the chronology correction and the distinction
+between source retrieval and offline recomputation of derived outputs.
+
+Full-history sources take the same merge path as rolling feeds. Overlapping
+source readings can be revised without losing the longer accumulated record.
 
 ## Why Chronos-2 is a fallback list, not a single hardcoded choice
 
-Every dataset in `scripts/run_pipeline.py` lists its forecasters in
-preference order:
+Forecastable datasets in `scripts/run_pipeline.py` list their configured
+forecasters in preference order, for example:
 
 ```python
 forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")]
@@ -57,17 +74,22 @@ forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="dai
 that doesn't raise `ImportError`. This is what makes "forecast with
 Chronos-2, with no code change required when it becomes available"
 literally true rather than aspirational: install the `chronos` extra
-anywhere this runs, and every dataset switches over on its own. The
-statistical baseline is never a placeholder for Chronos — it's real,
-tested, and it's what `evaluation/metrics.py`'s MASE checks a
-fancier model against, so "Chronos is worth its complexity here" is
-a number, not an assumption.
+anywhere this runs, and datasets with a configured Chronos candidate can
+use it. Kp and earthquake candidates remain statistical baselines; the Nile
+has none. Selection falls back only on missing optional dependencies, not on
+arbitrary model failures. The same selected model is used for the published
+forecast and its holdout evaluation.
+
+A baseline is a real model, not a placeholder for a larger one. MASE scales
+holdout error by an in-sample seasonal-naive error scale; it does not by itself
+prove a larger model beats a competing forecast on the same holdout.
 
 ## Why two statistical baselines, not one
 
 `SeasonalNaiveForecaster` needs a fixed season length — sensible for
-CO2's clear annual cycle (m=12), meaningless for sunspots (an ~11-year
-cycle, not a fixed period), or snapshot signals (no fixed periodicity).
+CO2 and electricity's annual cycle in monthly data (m=12), meaningless
+for sunspots (an ~11-year cycle, not a fixed period), or snapshot signals
+(no fixed periodicity).
 `NaiveDriftForecaster`
 (a straight line through the first and last observation, Hyndman &
 Athanasopoulos §5.2) is the general-purpose fallback for exactly
@@ -78,43 +100,63 @@ purely for having a slope, mistaking trend for uncertainty. See the
 hand-verified test in `tests/test_naive_drift.py` for the failure
 mode this guards against.
 
-## On endpoints verified by research rather than execution
+## Network evidence and source independence
 
-This sandbox can reach package registries (npm, PyPI, GitHub) but not
-most of the open-data APIs this project publishes from — SILSO and
-NOAA's GML either aren't reachable at all or actively decline
-automated fetches from this tooling specifically (gml.noaa.gov's
-robots.txt does; a normal HTTP client, which is what
-`scripts/run_pipeline.py` actually is, is not bound by that the way a
-crawler is). The adapters are written against each source's own
-published format documentation,
-and exercised locally by unit tests that mock the HTTP call with a
-realistic sample of that documented shape (`tests/test_acquisition_*.py`)
-— real coverage of the parsing logic, honest about not being a live
-network test. The first scheduled run of `refresh-data.yml`, on
-GitHub's infrastructure with no such restriction, is this project's
-actual first live-network proof for the other three.
+Acquisition parsing is covered by deterministic mocked-HTTP tests. Those tests
+do not establish live access to an upstream service. The development environment
+can access package registries, but observed proxy restrictions can block public
+source endpoints and the custom domain. A proxy 403 is connectivity evidence,
+not proof of a source outage or a production-site defect. Live refresh and
+custom-domain verification remain separate from local validation.
 
-## Why there's now a scheduler, and why it's this one
+The website renders the checked-in artifacts without contacting any live
+source or running a model during a request. A transient source failure therefore
+does not remove the last published series. Source retrieval time, the last
+observation, and the forecast vintage remain visible as separate dates.
 
-`.github/workflows/refresh-data.yml` runs `scripts/run_pipeline.py`
-on a cron schedule and commits whatever changed. This is the whole
-automation layer — no queue, no bespoke orchestrator, no database.
-With four datasets on one schedule, GitHub Actions' own cron is
-already more infrastructure than the problem needs; a real scheduler
-(Airflow, Dagster) would earn its keep once different datasets need
-different cadences, retries, or failure alerting that a single
-`if git diff --cached --quiet` can't express. `select_forecast`'s
-per-dataset candidate list and `run_pipeline.py`'s per-source
-try/except (one bad source logs and continues, not fails the run)
-are already the seams a real scheduler would hang retries and
-alerting off, so adopting one later shouldn't require rewriting
-either.
+## Scheduling and publication
 
-`ci.yml` (PR gating) and `refresh-data.yml` (the actual automation)
-are deliberately separate workflows: the first must be fast and
-network-free to be a fair merge gate, the second is allowed to be
-slow and occasionally fail on someone else's API being down.
+`.github/workflows/refresh-data.yml` runs `scripts/run_pipeline.py` every six
+hours. There is no queue, bespoke orchestrator, or database. Five active
+adapters on one schedule fit GitHub Actions; different per-source cadences,
+retries, or failure alerting could justify a dedicated scheduler later.
+
+The runner isolates datasets: a failed source logs an error and processing
+continues, but the command exits nonzero if any source failed. The workflow
+commits independently successful registry/history changes before reporting
+the failure. Prior artifacts for failed datasets remain available.
+
+`ci.yml` validates engine and web changes on pushes to `master` and pull
+requests. Source refresh remains separate because it can fail on upstream
+availability. Website changes require a build and deployment: the running
+Worker does not read a mutable Git checkout.
+
+The supported deployment target is the existing Cloudflare Worker, using the
+pinned Vinext toolchain. Next.js is also retained as a development server and
+an independent production build check. `npm run deploy` builds and uploads
+the generated Worker configuration; it does not install an unpinned framework.
+
+The optional `Deploy web` workflow validates both builds and a local Worker
+before uploading. It listens explicitly to `Refresh data` completion because
+commits made with `GITHUB_TOKEN` do not trigger another Actions push workflow.
+It can publish successful partial refreshes while preserving the failed
+refresh status. Deployment is disabled until repository configuration enables
+it and supplies the existing Cloudflare account binding and scoped secret.
+See [deployment](deployment.md) for settings and the alternative connected
+Workers Builds integration; choose one automatic deployment owner.
+
+## Bundled data instead of request-time filesystem access
+
+`web/lib/data.ts` imports the published registry JSON at build time. The
+Worker needs neither checkout files nor Python. Dataset routes and the read-only
+forecast API expose the same artifact, including its recorded model and
+scores; the removed request-time Python endpoint cannot run inside Workers.
+
+Adding a dataset requires its acquisition registration and a build-time JSON
+import, plus presentation metadata. A data refresh is visible after the next
+website deployment. The home grid receives small chart previews rather than
+serializing centuries of full-resolution readings into every card; dataset
+downloads retain the original resolution.
 
 ## Why the data contract isn't generated (yet)
 
@@ -145,21 +187,39 @@ so `npm install` is the only network dependency the type system ever
 has. Three weights each of Libre Caslon Text, IBM Plex Sans, and IBM
 Plex Mono are the entire type system; see `web/app/layout.tsx`.
 
-## MDX compiled by hand instead of next-mdx-remote
+## Notes compiled at build time
 
-`web/lib/mdx.ts` calls `@mdx-js/mdx`'s `evaluate()` directly. It's
-the same handful of lines that library wraps, and writing them out
-means there's no black box between a file in `content/notes/` and
-the page it renders as.
+`web/scripts/build-notes.mjs` compiles repository-authored MDX into ordinary
+ESM modules under ignored `web/.generated/notes/`. It validates frontmatter,
+preserves mathematical typesetting with KaTeX and accessible MathML, and emits
+a slug manifest used by `web/lib/mdx.ts`. Unknown slugs never become arbitrary
+filesystem paths.
+
+Development, build, and type-check npm scripts run the generator first.
+A running development session needs the generator rerun or a restart after
+editing notes. Compilation stays outside request handling: the deployed
+Worker reads no MDX files and performs no dynamic code evaluation. The source
+note remains the only authored copy.
 
 ## Evaluation: why coverage is a first-class metric, not a footnote
 
-`interval_coverage` is the only metric here that checks this
-project's central claim — that uncertainty is shown honestly —
-against held-out data instead of taking the forecaster's word for
-it. A model can post an excellent MAE and still misrepresent its own
-uncertainty; the two are measured independently on purpose, and both
-are shown on every dataset page.
+The engine evaluates the selected model on one fixed-origin holdout over the
+final configured calendar periods (normally 12). It fits preceding model-input
+history, forecasts that holdout once, and scores only dates with actual source
+observations. It is not a rolling-origin study. A short or unusable history
+can leave evaluation absent rather than manufacture a score.
+
+`interval_coverage` checks stated uncertainty against held-out observations.
+A model can post an excellent MAE and still have poor coverage; both are shown
+independently. A nominal 80% interval is a model claim, not a measured coverage
+rate. One small holdout cannot establish long-run calibration, and coverage
+alone cannot measure interval sharpness or prove future skill.
+
+Baseline intervals use model assumptions; they are not empirical quantiles
+estimated from future observations. Gaussian bands can cross physical bounds.
+The site shows that limitation rather than clipping bounds and implying the
+same nominal coverage. Solid observations, dashed projections, source dates,
+and evaluation descriptions make those distinctions visible.
 
 ## Versioning
 

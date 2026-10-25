@@ -17,10 +17,6 @@ export function Nav() {
             <Mark />
             <span>onetil</span>
           </Link>
-          <div className={styles.telemetry} title="Continuous automated forecasting pipeline">
-            <span className={styles.livePulse} />
-            <span className={styles.telemetryText}>Automated · 4 Live Feeds</span>
-          </div>
         </div>
 
         <div className={styles.rightGroup}>

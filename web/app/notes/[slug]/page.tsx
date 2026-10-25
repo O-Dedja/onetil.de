@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getNote, listNoteSlugs } from "@/lib/mdx";
 import styles from "./page.module.css";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = await listNoteSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -36,13 +38,14 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         ← All notes
       </Link>
       <header className={styles.header}>
-        <p className={`${styles.date} font-mono`}>
+        <time dateTime={frontmatter.date} className={`${styles.date} font-mono`}>
           {new Date(frontmatter.date).toLocaleDateString("en", {
             year: "numeric",
             month: "long",
             day: "2-digit",
+            timeZone: "UTC",
           })}
-        </p>
+        </time>
         <h1 className={styles.title}>{frontmatter.title}</h1>
         {frontmatter.tags && (
           <ul className={styles.tags}>

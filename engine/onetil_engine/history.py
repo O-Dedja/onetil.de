@@ -28,11 +28,13 @@ def load_history(path: Path) -> list[ObservationPoint]:
 
 def save_history(path: Path, observations: list[ObservationPoint]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["date", "value"])
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["date", "value"], lineterminator="\n")
         writer.writeheader()
         for o in observations:
             writer.writerow({"date": o.date, "value": o.value})
+    temporary.replace(path)
 
 
 def merge(existing: list[ObservationPoint], new: list[ObservationPoint]) -> list[ObservationPoint]:

@@ -8,10 +8,10 @@ from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
 from onetil_engine.forecasting.seasonal_naive import SeasonalNaiveForecaster
 
 __all__ = [
-    "Forecaster",
-    "AutoETSForecaster",
     "AutoARIMAForecaster",
+    "AutoETSForecaster",
     "Chronos2Forecaster",
+    "Forecaster",
     "NaiveDriftForecaster",
     "SeasonalNaiveForecaster",
 ]

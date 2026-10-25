@@ -1,26 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import styles from "./ThemeToggle.module.css";
 
 type ThemeMode = "system" | "light" | "dark";
 
-export function ThemeToggle() {
-  const [theme, setTheme] = useState<ThemeMode>("system");
-  const [mounted, setMounted] = useState(false);
+function readTheme(): ThemeMode {
+  const value = document.documentElement.getAttribute("data-theme");
+  return value === "light" || value === "dark" ? value : "system";
+}
 
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("onetil-theme") as ThemeMode | null;
-    if (saved) {
-      setTheme(saved);
-      if (saved === "system") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", saved);
-      }
-    }
-  }, []);
+function subscribe(callback: () => void) {
+  window.addEventListener("onetil-theme-change", callback);
+  return () => window.removeEventListener("onetil-theme-change", callback);
+}
+
+export function ThemeToggle() {
+  const theme = useSyncExternalStore(subscribe, readTheme, () => "system" as ThemeMode);
 
   const cycleTheme = () => {
     let next: ThemeMode = "light";
@@ -28,19 +24,15 @@ export function ThemeToggle() {
     else if (theme === "dark") next = "light";
     else if (theme === "light") next = "system";
 
-    setTheme(next);
-    localStorage.setItem("onetil-theme", next);
+    try { localStorage.setItem("onetil-theme", next); } catch { /* Private storage can be unavailable. */ }
 
     if (next === "system") {
       document.documentElement.removeAttribute("data-theme");
     } else {
       document.documentElement.setAttribute("data-theme", next);
     }
+    window.dispatchEvent(new Event("onetil-theme-change"));
   };
-
-  if (!mounted) {
-    return <button className={styles.toggleBtn} aria-label="Theme toggle" />;
-  }
 
   return (
     <button

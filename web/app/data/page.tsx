@@ -1,17 +1,11 @@
 import Link from "next/link";
 import { listSeries } from "@/lib/data";
+import { categoryFor, formatValue } from "@/lib/presentation";
 import styles from "./page.module.css";
 
 export const metadata = {
   title: "Data Registry",
-  description: "Live empirical datasets, forecast models, and backtest scores.",
-};
-
-const CATEGORY_MAP: Record<string, string> = {
-  "sunspots": "Solar & Space",
-  "co2-mauna-loa": "Atmosphere & Climate",
-  "nile-water-level": "Rivers & Climate",
-  "germany-electricity-demand": "Energy & Climate",
+  description: "Published observations, forecast models, and held-out scores.",
 };
 
 export default async function DataIndex() {
@@ -21,22 +15,22 @@ export default async function DataIndex() {
     <div className={styles.wrap}>
       <header className={styles.header}>
         <p className="eyebrow">Registry · {series.length} Phenomena</p>
-        <h1 className={styles.title}>All Published Empirical Series</h1>
+        <h1 className={styles.title}>The observation register</h1>
         <p className={styles.lede}>
-          Every series published on <em>onetil.de</em> is acquired automatically from official
-          observatories and instrument feeds. Below is the complete catalog of active phenomena,
-          their operational cadences, and forecasting models.
+          Each series traces back to a named source. Explore the observations, the published
+          forecast, and the held-out results. Retrieval dates and historical coverage are shown
+          alongside the data; a forecast is always conditional on its observation window.
         </p>
       </header>
 
       {series.length === 0 ? (
         <p className={`${styles.empty} font-mono`}>
-          The registry is empty. Run <code>scripts/run_pipeline.py</code>.
+          The observations are temporarily unavailable. Please return shortly.
         </p>
       ) : (
         <ol className={styles.list}>
           {series.map((s) => {
-            const cat = CATEGORY_MAP[s.id] || "Science";
+            const cat = categoryFor(s.id);
             const lastObs = s.observations[s.observations.length - 1];
 
             return (
@@ -66,7 +60,7 @@ export default async function DataIndex() {
                     </div>
                     <div>
                       <dt>Latest</dt>
-                      <dd>{lastObs ? lastObs.value.toLocaleString() : "—"}</dd>
+                      <dd>{lastObs ? formatValue(lastObs.value) : "—"}</dd>
                     </div>
                   </dl>
                 </Link>

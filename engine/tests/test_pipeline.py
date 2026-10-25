@@ -141,3 +141,81 @@ def test_select_forecast_raises_when_every_candidate_fails():
     obs = [ObservationPoint(date="2024-01-01", value=1.0)]
     with pytest.raises(RuntimeError):
         select_forecast([BrokenForecaster()], obs, 1, (0.1, 0.9))
+
+
+def _source(points):
+    from onetil_engine.acquisition.base import RawSeries
+    from onetil_engine.contracts import ProvenanceMeta
+
+    class Source:
+        id = "test"
+
+        def fetch(self):
+            return RawSeries(
+                observations=points,
+                provenance=ProvenanceMeta(
+                    source="test", dataset_name="test", retrieved_at="2024-01-20T00:00:00Z",
+                    frequency="daily", units="units", geography="test",
+                    missing_value_treatment="source gaps omitted",
+                ),
+            )
+    return Source()
+
+
+def test_model_fills_are_never_published_or_scored_as_observations(tmp_path):
+    from onetil_engine.contracts import ObservationPoint
+    from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
+
+    points = [ObservationPoint(f"2024-01-{day:02}", float(day)) for day in (1, 2, 3, 5, 6)]
+    result = run_pipeline(
+        _source(points), [NaiveDriftForecaster()], title="test", summary="test",
+        registry_dir=tmp_path, backtest_holdout=2, horizon=2,
+    )
+    assert result.observations == points
+    assert "model input only" in result.provenance.missing_value_treatment
+    assert [point.date for point in result.forecast] == ["2024-01-07", "2024-01-08"]
+    assert {metric.metric for metric in result.evaluation} == {"MAE", "RMSE", "MASE", "coverage"}
+
+
+def test_backtest_excludes_filled_holdout_truth(tmp_path):
+    from onetil_engine.contracts import ObservationPoint
+    from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
+
+    points = [ObservationPoint(f"2024-01-{day:02}", float(day)) for day in (1, 2, 3, 6)]
+    result = run_pipeline(
+        _source(points), [NaiveDriftForecaster()], title="test", summary="test",
+        registry_dir=tmp_path, backtest_holdout=3,
+    )
+    mae = next(metric for metric in result.evaluation if metric.metric == "MAE")
+    assert mae.value == 0  # real Jan 6 follows the trend; Jan 4/5 are not ground truth
+    assert "1 observed holdout" in mae.description
+
+
+@pytest.mark.parametrize("points", [[], [("2024-01-01", float("nan"))], [("invalid", 1)]])
+def test_bad_response_leaves_last_good_artifact_and_history_intact(tmp_path, points):
+    from onetil_engine.contracts import ObservationPoint
+
+    output = tmp_path / "registry" / "test.json"
+    history = tmp_path / "history" / "test.csv"
+    output.parent.mkdir()
+    history.parent.mkdir()
+    output.write_text("last good artifact")
+    history.write_text("date,value\n2024-01-01,1\n")
+    with pytest.raises(ValueError):
+        run_pipeline(
+            _source([ObservationPoint(*point) for point in points]), [],
+            title="test", summary="test", registry_dir=output.parent, history_dir=history.parent,
+        )
+    assert output.read_text() == "last good artifact"
+    assert history.read_text() == "date,value\n2024-01-01,1\n"
+
+
+def test_constant_training_history_publishes_without_undefined_mase(tmp_path):
+    from onetil_engine.contracts import ObservationPoint
+    from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
+
+    result = run_pipeline(
+        _source([ObservationPoint(f"2024-01-{day:02}", 1) for day in range(1, 21)]),
+        [NaiveDriftForecaster()], title="test", summary="test", registry_dir=tmp_path,
+    )
+    assert {metric.metric for metric in result.evaluation} == {"MAE", "RMSE", "coverage"}

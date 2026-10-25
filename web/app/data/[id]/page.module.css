@@ -295,3 +295,19 @@
     gap: var(--space-5);
   }
 }
+
+.observationMeta { font: 0.78rem/1.8 var(--font-mono); color: var(--ink-muted); margin: 0; }
+.contextNote { margin: 0; padding: var(--space-3) var(--space-4); border-left: 2px solid var(--accent); color: var(--ink-muted); font-size: 0.9rem; background: var(--paper-raised); }
+.chartSection, .kpiCard, .specSection { box-shadow: none; }
+.title { font-style: normal; }
+@media (max-width: 600px) {
+  .wrap { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .chartSection { padding: var(--space-3); }
+  .title { font-size: var(--step-3); }
+  .summary { font-size: var(--step-0); }
+  .fact { grid-template-columns: 1fr; gap: var(--space-1); }
+  .kpiGrid { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .kpiHead { flex-wrap: wrap; }
+  .kpiCard { padding: var(--space-3); }
+}
+.modelNote { color: var(--ink-muted); font-size: 0.78rem; max-width: var(--measure); margin: var(--space-4) 0 0; }

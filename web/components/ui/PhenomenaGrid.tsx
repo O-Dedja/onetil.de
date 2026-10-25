@@ -4,28 +4,21 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { TimeSeriesChart } from "@/components/charts/TimeSeriesChart";
 import type { SeriesArtifact } from "@/lib/types";
+import { categoryFor, formatValue, formatDate, isHistorical } from "@/lib/presentation";
 import styles from "./PhenomenaGrid.module.css";
 
 interface PhenomenaGridProps {
   initialSeries: SeriesArtifact[];
-  lastRefreshed: string | null;
 }
 
-const CATEGORY_MAP: Record<string, string> = {
-  "sunspots": "Solar & Space",
-  "co2-mauna-loa": "Atmosphere & Climate",
-  "nile-water-level": "Rivers & Climate",
-  "germany-electricity-demand": "Energy & Climate",
-};
-
-export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridProps) {
+export function PhenomenaGrid({ initialSeries }: PhenomenaGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const categories = useMemo(() => {
     const set = new Set<string>(["All"]);
     initialSeries.forEach((s) => {
-      const cat = CATEGORY_MAP[s.id] || "General";
+      const cat = categoryFor(s.id);
       set.add(cat);
     });
     return Array.from(set);
@@ -33,7 +26,7 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
 
   const filteredSeries = useMemo(() => {
     return initialSeries.filter((s) => {
-      const cat = CATEGORY_MAP[s.id] || "General";
+      const cat = categoryFor(s.id);
       const matchesCat = selectedCategory === "All" || cat === selectedCategory;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -41,6 +34,7 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
         s.title.toLowerCase().includes(q) ||
         s.summary.toLowerCase().includes(q) ||
         s.provenance.units.toLowerCase().includes(q) ||
+        s.forecastMeta?.model.toLowerCase().includes(q) ||
         cat.toLowerCase().includes(q);
       return matchesCat && matchesSearch;
     });
@@ -50,18 +44,17 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
     <div className={styles.container}>
       {/* Search and Category Filter Toolbar */}
       <div className={styles.filterToolbar}>
-        <div className={styles.categoryPills} role="tablist" aria-label="Dataset categories">
+        <div className={styles.categoryPills} role="group" aria-label="Dataset categories">
           {categories.map((cat) => {
             const count =
               cat === "All"
                 ? initialSeries.length
-                : initialSeries.filter((s) => (CATEGORY_MAP[s.id] || "General") === cat).length;
+                : initialSeries.filter((s) => (categoryFor(s.id)) === cat).length;
             return (
               <button
                 key={cat}
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === cat}
+                aria-pressed={selectedCategory === cat}
                 className={`${styles.catPill} ${
                   selectedCategory === cat ? styles.activeCatPill : ""
                 }`}
@@ -89,7 +82,7 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
           </svg>
           <input
             type="search"
-            placeholder="Search phenomena, units, models..."
+            placeholder="Find a phenomenon…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={styles.searchInput}
@@ -98,6 +91,7 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
         </div>
       </div>
 
+      <p className={styles.resultCount} role="status">{filteredSeries.length} of {initialSeries.length} series</p>
       {/* Grid of Phenomena Cards */}
       {filteredSeries.length === 0 ? (
         <div className={styles.noResults}>
@@ -116,7 +110,7 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
       ) : (
         <div className={styles.grid}>
           {filteredSeries.map((s) => {
-            const cat = CATEGORY_MAP[s.id] || "Science";
+            const cat = categoryFor(s.id);
             const lastObs = s.observations[s.observations.length - 1];
             const hasFc = s.forecast && s.forecast.length > 0;
 
@@ -126,9 +120,9 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
                   <div className={styles.cardMetaTop}>
                     <span className={styles.categoryBadge}>{cat}</span>
                     {s.illustrative && <span className={styles.badge}>illustrative</span>}
-                    {hasFc && (
+                    {(hasFc || isHistorical(s)) && (
                       <span className={styles.modelBadge} title={`Forecast model: ${s.forecastMeta?.model}`}>
-                        {s.forecastMeta?.model ?? "Forecast Active"}
+                        {isHistorical(s) ? "Historical record" : s.forecastMeta?.model ?? "Published forecast"}
                       </span>
                     )}
                   </div>
@@ -139,30 +133,33 @@ export function PhenomenaGrid({ initialSeries, lastRefreshed }: PhenomenaGridPro
                   </h2>
                 </div>
 
+                <p className={styles.cardSummary}>{s.summary}</p>
                 <div className={styles.chartArea}>
                   <TimeSeriesChart
                     observations={s.observations}
                     forecast={s.forecast}
                     unit={s.provenance.units}
                     seriesLabel={s.title}
+                    frequency={s.provenance.frequency}
+                    forecastMeta={s.forecastMeta}
                     compact
                   />
                 </div>
 
                 <div className={styles.cardFooter}>
                   <div className={styles.readingBlock}>
-                    <span className={styles.readingLabel}>Latest Reading</span>
+                    <span className={styles.readingLabel}>Last observation</span>
                     <span className={`${styles.readingValue} font-mono`}>
-                      {lastObs ? `${lastObs.value.toLocaleString()} ${s.provenance.units}` : "—"}
+                      {lastObs ? `${formatValue(lastObs.value)} ${s.provenance.units}` : "—"}
                     </span>
                     <span className={styles.readingDate}>
-                      {lastObs ? lastObs.date : ""}
+                      {lastObs ? formatDate(lastObs.date) : ""}
                     </span>
                   </div>
 
                   <div className={styles.cardAction}>
                     <Link href={`/data/${s.id}`} className={styles.inspectBtn}>
-                      Inspect Forecast →
+                      Explore series →
                     </Link>
                   </div>
                 </div>

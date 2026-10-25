@@ -2,7 +2,7 @@
 Seasonal-naive forecasting with a closed-form prediction interval.
 
     Point forecast:  ŷ_{T+h|T} = y_{T+h-km},  k = ⌊(h-1)/m⌋ + 1
-    Interval width:  σ̂_h = σ̂ · √(k+1)
+    Interval width:  σ̂_h = σ̂ · √k
 
 where σ̂ is the RMS of the in-sample one-step seasonal residuals
 e_t = y_t − y_{t−m}. Source: Hyndman & Athanasopoulos, *Forecasting:
@@ -31,7 +31,7 @@ from onetil_engine.seasonality import season_length_for
 class SeasonalNaiveForecaster:
     frequency: str = "monthly"
     name: str = "seasonal-naive"
-    version: str = "1.0.0"
+    version: str = "1.0.1"
 
     @property
     def season_length(self) -> int:
@@ -67,7 +67,7 @@ class SeasonalNaiveForecaster:
         for h in range(1, horizon + 1):
             k = (h - 1) // m + 1
             median = values[T + h - k * m - 1]
-            sigma_h = sigma * (k + 1) ** 0.5
+            sigma_h = sigma * k ** 0.5
             points.append(
                 ForecastPoint(
                     date=to_iso(add_periods(last_date, self.frequency, h)),

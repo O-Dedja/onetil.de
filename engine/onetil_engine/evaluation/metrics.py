@@ -34,12 +34,14 @@ def mean_absolute_scaled_error(
 ) -> float:
     """MASE (Hyndman & Koehler, 2006): the forecast's MAE divided by
     the in-sample MAE of the seasonal-naive method on the training
-    data. Below 1.0 beats seasonal-naive; above 1.0, seasonal-naive
-    would have done better. `season_length=1` reduces this to the
+    data. Below 1.0 means smaller error than the in-sample seasonal-naive
+    scale; this is not a direct comparison with its held-out forecast. `season_length=1` reduces this to the
     original non-seasonal naive scale.
     """
     _check_same_length(actual, predicted)
     m = season_length
+    if m < 1:
+        raise ValueError("season_length must be positive")
     if len(training_series) <= m:
         raise ValueError("training_series must have more than season_length points")
     scale = sum(
@@ -75,5 +77,7 @@ def interval_coverage(
 
 
 def _check_same_length(a: Sequence[float], b: Sequence[float]) -> None:
+    if not a:
+        raise ValueError("metrics require at least one observation")
     if len(a) != len(b):
         raise ValueError(f"length mismatch: {len(a)} vs {len(b)}")

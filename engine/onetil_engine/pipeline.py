@@ -1,29 +1,17 @@
-"""
-Orchestrates one dataset from acquisition to a persisted artifact:
-fetch -> merge into accumulated history -> fill gaps -> backtest
--> forecast -> persist.
+"""Acquire observations, evaluate a model on held-out observations, and publish.
 
-Deliberately one function, not a class or a workflow-engine DAG —
-with a handful of datasets and one schedule, a scheduler is a
-solution in search of a problem. Reach for real orchestration (see
-docs/architecture.md, "When to add a scheduler") once there is
-enough of both to justify it.
-
-Forecaster selection is a list, tried in order, not a single
-argument: `run_pipeline` calls `.forecast()` on each candidate and
-uses the first that doesn't raise `ImportError`. In practice this
-means "use Chronos-2 if `chronos-forecasting` happens to be
-installed in whatever environment this runs in, otherwise fall back
-to the dataset's own statistical baseline" — with no branch anywhere
-that says so explicitly, and no code to change when Chronos becomes
-available. See `scripts/run_pipeline.py` for how each dataset orders
-its candidates.
+Missing calendar points may be forward-filled for model input only. They never
+become published observations or held-out ground truth. Optional forecasters
+fall back only when their dependencies are unavailable.
 """
 
 from __future__ import annotations
 
 import json
+import math
+import re
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 from onetil_engine.acquisition.base import DataSource
@@ -49,23 +37,47 @@ DEFAULT_HORIZON = 12
 BACKTEST_HOLDOUT = 12
 
 
+def validate_observations(observations: list[ObservationPoint]) -> list[ObservationPoint]:
+    """Reject unusable source responses before they replace last known good data."""
+    if not observations:
+        raise ValueError("source returned no observations")
+    for point in observations:
+        if date.fromisoformat(point.date).isoformat() != point.date:
+            raise ValueError(f"non-canonical observation date: {point.date}")
+        if not math.isfinite(point.value):
+            raise ValueError(f"non-finite observation value on {point.date}")
+    dates = [point.date for point in observations]
+    if len(set(dates)) != len(dates):
+        raise ValueError("duplicate observation dates")
+    return sorted(observations, key=lambda point: point.date)
+
+
 def select_forecast(
     candidates: list[Forecaster],
     observations: list[ObservationPoint],
     horizon: int,
     quantile_levels: tuple[float, ...],
 ) -> tuple[list[ForecastPoint], Forecaster]:
-    """Try each candidate in order; use the first that runs. An
-    unavailable optional dependency (Chronos-2's torch, say) raises
-    `ImportError` and this moves on to the next candidate rather than
-    failing the whole pipeline."""
     last_error: Exception | None = None
     for forecaster in candidates:
         try:
-            return forecaster.forecast(observations, horizon, quantile_levels), forecaster
+            result = forecaster.forecast(observations, horizon, quantile_levels)
         except ImportError as exc:
             last_error = exc
             continue
+        if len(result) != horizon:
+            raise ValueError(f"{forecaster.name} returned the wrong forecast horizon")
+        previous_date = observations[-1].date
+        for point in result:
+            date.fromisoformat(point.date)
+            if point.date <= previous_date:
+                raise ValueError(f"{forecaster.name} returned unordered forecast dates")
+            if not all(math.isfinite(v) for v in (point.lower, point.median, point.upper)):
+                raise ValueError(f"{forecaster.name} returned non-finite forecasts")
+            if not point.lower <= point.median <= point.upper:
+                raise ValueError(f"{forecaster.name} returned crossed quantiles")
+            previous_date = point.date
+        return result, forecaster
     raise RuntimeError(f"no forecaster candidate could run: {last_error}")
 
 
@@ -82,59 +94,78 @@ def run_pipeline(
     mase_season_length: int = 1,
     illustrative: bool = False,
 ) -> SeriesArtifact:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", source.id):
+        raise ValueError("dataset id must be a filename-safe slug")
+    if min(horizon, backtest_holdout, mase_season_length) < 1:
+        raise ValueError("horizon, holdout, and season length must be positive")
     raw = source.fetch()
-
-    if history_dir is not None:
-        history_path = history_dir / f"{source.id}.csv"
-        observations = merge(load_history(history_path), raw.observations)
-        save_history(history_path, observations)
-    else:
-        observations = raw.observations
-
-    observations, fill_note = fill_calendar_gaps(observations, raw.provenance.frequency)
-
-    provenance = raw.provenance
-    if provenance.missing_value_treatment is None:
-        provenance = replace(provenance, missing_value_treatment=fill_note)
-
-    evaluation = (
-        _backtest(observations, forecaster_candidates, backtest_holdout, mase_season_length, QUANTILE_LEVELS)
-        if forecaster_candidates
-        else []
+    fresh = validate_observations(raw.observations)
+    history_path = history_dir / f"{source.id}.csv" if history_dir else None
+    observations = validate_observations(
+        merge(load_history(history_path), fresh) if history_path else fresh
     )
+    model_input, fill_note = fill_calendar_gaps(observations, raw.provenance.frequency)
+    provenance = raw.provenance
+    if history_path and source.id in {"earthquakes-m2-5", "geomagnetic-kp-index"}:
+        # Earlier versions retained daily summaries without enough source
+        # detail to verify complete days. A successful new fetch cannot verify
+        # older days outside that feed's rolling coverage window.
+        retained = [point for point in observations if point.date < fresh[0].date]
+        if retained:
+            provenance = replace(
+                provenance,
+                missing_value_treatment=(
+                    (provenance.missing_value_treatment or "")
+                    + "; older accumulated daily summaries retained; complete-day coverage "
+                    "of legacy readings cannot be independently verified"
+                ),
+            )
+    if len(model_input) != len(observations):
+        provenance = replace(
+            provenance,
+            missing_value_treatment=(
+                (provenance.missing_value_treatment or "Missing source readings omitted")
+                + f"; model input only: {fill_note}. Published observations contain no filled values."
+            ),
+        )
 
+    evaluation = []
     forecast_meta = None
     forecast = []
     if forecaster_candidates:
-        forecast, used = select_forecast(forecaster_candidates, observations, horizon, QUANTILE_LEVELS)
+        forecast, used = select_forecast(forecaster_candidates, model_input, horizon, QUANTILE_LEVELS)
+        # Score the same model that produced the published forecast.
+        evaluation = _backtest(
+            model_input, [used], backtest_holdout, mase_season_length, QUANTILE_LEVELS,
+            observed_dates={point.date for point in observations},
+        )
         forecast_meta = ForecastMeta(
             model=used.name,
             model_version=used.version,
             forecast_horizon=horizon,
             quantile_levels=list(QUANTILE_LEVELS),
             evaluation_methodology=(
-                f"{backtest_holdout}-point holdout backtest: the model is fit on every point "
-                "before the holdout and scored against the actual held-out values, never against "
-                "its own future forecast."
+                f"Single fixed-origin holdout over the final {backtest_holdout} calendar periods. "
+                "Fit on preceding history and score only actual observed dates, excluding "
+                "model-input fills. This small sample does not establish long-run calibration."
+                if evaluation else "Not evaluated: insufficient observed holdout or training history."
             ),
         )
 
     artifact = SeriesArtifact(
-        id=source.id,
-        title=title,
-        summary=summary,
-        illustrative=illustrative,
-        provenance=provenance,
-        observations=observations,
-        forecast_meta=forecast_meta,
-        forecast=forecast,
-        evaluation=evaluation,
+        id=source.id, title=title, summary=summary, illustrative=illustrative,
+        provenance=provenance, observations=observations, forecast_meta=forecast_meta,
+        forecast=forecast, evaluation=evaluation,
     )
-
+    # Serialize before touching either retained output. Strict JSON cannot carry NaN/Infinity.
+    serialized = json.dumps(artifact.to_json_dict(), indent=2, allow_nan=False) + "\n"
     registry_dir.mkdir(parents=True, exist_ok=True)
-    (registry_dir / f"{source.id}.json").write_text(
-        json.dumps(artifact.to_json_dict(), indent=2) + "\n"
-    )
+    output = registry_dir / f"{source.id}.json"
+    temporary = output.with_suffix(".json.tmp")
+    temporary.write_text(serialized, encoding="utf-8")
+    temporary.replace(output)
+    if history_path:
+        save_history(history_path, observations)
     return artifact
 
 
@@ -144,41 +175,51 @@ def _backtest(
     holdout: int,
     mase_season_length: int,
     quantile_levels: tuple[float, ...],
+    *,
+    observed_dates: set[str] | None = None,
 ) -> list[EvaluationMetric]:
-    if len(observations) <= holdout + mase_season_length:
-        return []  # not enough history left to fit after holding out the backtest window
-
+    if len(observations) <= holdout + max(mase_season_length, 2):
+        return []
     train, test = observations[:-holdout], observations[-holdout:]
     backtest_forecast, used = select_forecast(forecaster_candidates, train, holdout, quantile_levels)
-
-    actual = [o.value for o in test]
-    predicted = [f.median for f in backtest_forecast]
-    lower = [f.lower for f in backtest_forecast]
-    upper = [f.upper for f in backtest_forecast]
-    training_values = [o.value for o in train]
+    pairs = [
+        (observation, forecast) for observation, forecast in zip(test, backtest_forecast)
+        if observed_dates is None or observation.date in observed_dates
+    ]
+    if not pairs:
+        return []
+    if any(actual.date != predicted.date for actual, predicted in pairs):
+        raise ValueError("backtest forecast dates do not align with the held-out calendar")
+    actual = [o.value for o, _ in pairs]
+    predicted = [f.median for _, f in pairs]
+    lower = [f.lower for _, f in pairs]
+    upper = [f.upper for _, f in pairs]
     nominal_coverage = max(quantile_levels) - min(quantile_levels)
-
-    return [
+    metrics = [
         EvaluationMetric(
-            metric="MAE",
-            value=round(mean_absolute_error(actual, predicted), 4),
-            description=f"Mean absolute error over the last {holdout} held-out points ({used.name}).",
+            metric="MAE", value=round(mean_absolute_error(actual, predicted), 4),
+            description=f"Mean absolute error on {len(pairs)} observed holdout points ({used.name}).",
         ),
         EvaluationMetric(
-            metric="RMSE",
-            value=round(root_mean_squared_error(actual, predicted), 4),
-            description="Root mean squared error over the same holdout.",
-        ),
-        EvaluationMetric(
-            metric="MASE",
-            value=round(
-                mean_absolute_scaled_error(actual, predicted, training_values, mase_season_length), 4
-            ),
-            description="Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline.",
-        ),
-        EvaluationMetric(
-            metric="coverage",
-            value=round(interval_coverage(actual, lower, upper), 4),
-            description=f"Share of held-out points inside the interval; nominal target is {nominal_coverage:.0%}.",
+            metric="RMSE", value=round(root_mean_squared_error(actual, predicted), 4),
+            description="Root mean squared error over the same observed holdout.",
         ),
     ]
+    training_values = [o.value for o in train]
+    try:
+        mase = mean_absolute_scaled_error(actual, predicted, training_values, mase_season_length)
+    except ValueError:
+        # Constant seasonal histories have no scale; undefined is not a model failure.
+        pass
+    else:
+        metrics.append(EvaluationMetric(
+            metric="MASE", value=round(mase, 4),
+            description=("Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means "
+                         "smaller error than that training scale, not a head-to-head holdout win."),
+        ))
+    metrics.append(EvaluationMetric(
+        metric="coverage", value=round(interval_coverage(actual, lower, upper), 4),
+        description=(f"Share of {len(pairs)} observed holdout points inside the interval; "
+                     f"nominal target {nominal_coverage:.0%}. One holdout cannot establish calibration."),
+    ))
+    return metrics

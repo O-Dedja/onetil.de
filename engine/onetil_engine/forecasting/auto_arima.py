@@ -1,12 +1,10 @@
 """
-Automated Autoregressive Integrated Moving Average (AutoARIMA) Forecaster.
+Experimental ARIMA-style forecasting on a small candidate grid.
 
-Determines optimal differencing order d and seasonal differencing D via variance
-reduction, followed by a stepwise search over ARMA orders (p, q) and seasonal
-orders (P, Q)_m minimizing the corrected Akaike Information Criterion (AICc).
-
-Forecast intervals expand with horizon h via the Wold decomposition psi-weights:
-    sigma_h = sigma * sqrt(1 + sum(psi_j^2 for j in 1..h-1))
+Uses heuristic differencing, separate lag-correlation AR estimates, and a
+one-pass MA adjustment. This is not a maximum-likelihood AutoARIMA solver.
+Prediction intervals are approximate Gaussian intervals; holdout coverage
+must be checked before interpreting them as calibrated probabilities.
 """
 
 from __future__ import annotations
@@ -76,6 +74,7 @@ class AutoARIMAForecaster:
 
         # 1. Determine integration order d
         d = 0
+        integration_history: list[tuple[int, list[float]]] = []
         diff_vals = list(values)
         var_0 = _variance(diff_vals)
         if var_0 > 1e-9:
@@ -85,12 +84,14 @@ class AutoARIMAForecaster:
             # Difference if lag-1 autocorrelation is substantial and variance does not explode
             if r1 > 0.4 and var_1 < var_0 * 1.5:
                 d = 1
+                integration_history.append((1, list(diff_vals)))
                 diff_vals = diff_1
                 diff_2 = _difference(diff_vals, 1)
                 var_2 = _variance(diff_2)
                 r1_diff = _autocorr_lag1(diff_vals)
                 if r1_diff > 0.5 and var_2 < var_1:
                     d = 2
+                    integration_history.append((1, list(diff_vals)))
                     diff_vals = diff_2
 
         # 2. Seasonal differencing D
@@ -99,6 +100,7 @@ class AutoARIMAForecaster:
             diff_m = _difference(diff_vals, m)
             if _variance(diff_m) < _variance(diff_vals) * 0.9:
                 D = 1
+                integration_history.append((m, list(diff_vals)))
                 diff_vals = diff_m
 
         N = len(diff_vals)
@@ -189,31 +191,15 @@ class AutoARIMAForecaster:
             hist_diff.append(pred)
             hist_resids.append(0.0)
 
-        # 5. Invert differencing
+        # Undo transformations in reverse order, using the scale at which
+        # each difference was taken. For h > lag, use reconstructed forecasts
+        # rather than recycling the final observed season forever.
         projected = list(diff_forecast)
-        if D == 1 and has_seasonality:
-            reconstructed: list[float] = []
-            for i, val in enumerate(projected):
-                prev_season_val = values[-m + (i % m)]
-                reconstructed.append(val + prev_season_val)
-            projected = reconstructed
-
-        if d == 1:
-            reconstructed = []
-            cur = values[-1]
-            for val in projected:
-                cur = cur + val
-                reconstructed.append(cur)
-            projected = reconstructed
-        elif d == 2:
-            reconstructed = []
-            cur_diff = values[-1] - values[-2]
-            cur_val = values[-1]
-            for val in projected:
-                cur_diff = cur_diff + val
-                cur_val = cur_val + cur_diff
-                reconstructed.append(cur_val)
-            projected = reconstructed
+        for lag, history in reversed(integration_history):
+            reconstructed = list(history)
+            for value in projected:
+                reconstructed.append(value + reconstructed[-lag])
+            projected = reconstructed[len(history):]
 
         # Psi-weights for expanding variance
         psi = [1.0]

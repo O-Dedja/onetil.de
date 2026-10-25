@@ -17,13 +17,16 @@ here or anywhere else. See onetil_engine/pipeline.select_forecast.
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 
 from onetil_engine.acquisition.co2 import Co2Source
+from onetil_engine.acquisition.earthquakes import EarthquakeSource
 from onetil_engine.acquisition.electricity import GermanyElectricityDemandSource
+from onetil_engine.acquisition.geomagnetic import GeomagneticKpSource
 from onetil_engine.acquisition.nile import NileWaterLevelSource
 from onetil_engine.acquisition.sunspots import SunspotSource
 from onetil_engine.forecasting.chronos2 import Chronos2Forecaster
@@ -36,48 +39,73 @@ REGISTRY_DIR = ROOT / "data" / "registry"
 HISTORY_DIR = ROOT / "data" / "history"
 
 DATASETS = [
-    dict(
-        source=SunspotSource(),
-        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
-        title="Daily sunspot number",
-        summary=(
+    {
+        "source": SunspotSource(),
+        "forecaster_candidates": [Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
+        "title": "Daily sunspot number",
+        "summary": (
             "How active the sun's surface is, day to day. The longest continuously "
             "measured series in this registry — SILSO's record runs back to 1818."
         ),
-        mase_season_length=1,
-        horizon=30,
-    ),
-    dict(
-        source=Co2Source(),
-        forecaster_candidates=[Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
-        title="Atmospheric CO2 (Mauna Loa)",
-        summary="The Keeling Curve, continued: monthly atmospheric CO2 with its clear annual cycle.",
-        mase_season_length=12,
-        horizon=12,
-    ),
-    dict(
-        source=NileWaterLevelSource(),
-        forecaster_candidates=[Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
-        title="Nile water level",
-        summary="A long, irregular record of monthly Nile water levels, preserved after the source stopped updating.",
-        mase_season_length=12,
-        horizon=12,
-    ),
-    dict(
-        source=GermanyElectricityDemandSource(),
-        forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="annual")],
-        title="Germany monthly electricity demand",
-        summary="Monthly electricity demand in Germany, a long-run record of how much power the country uses.",
-        mase_season_length=12,
-        horizon=12,
-    ),
+        "mase_season_length": 1,
+        "horizon": 30,
+    },
+    {
+        "source": Co2Source(),
+        "forecaster_candidates": [Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
+        "title": "Atmospheric CO2 (Mauna Loa)",
+        "summary": "The Keeling Curve, continued: monthly atmospheric CO2 with its clear annual cycle.",
+        "mase_season_length": 12,
+        "horizon": 12,
+    },
+    {
+        "source": NileWaterLevelSource(),
+        "forecaster_candidates": [],
+        "title": "Nile annual minimum water level",
+        "summary": "A historical record from the Roda gauge near Cairo, AD 622–1284. An archive, not a live forecast.",
+        "mase_season_length": 1,
+        "horizon": 12,
+    },
+    {
+        "source": GermanyElectricityDemandSource(),
+        "forecaster_candidates": [Chronos2Forecaster(), SeasonalNaiveForecaster(frequency="monthly")],
+        "title": "Germany monthly electricity demand",
+        "summary": "Monthly electricity demand in Germany, a long-run record of how much power the country uses.",
+        "mase_season_length": 12,
+        "horizon": 12,
+    },
+    {
+        "source": GeomagneticKpSource(),
+        "forecaster_candidates": [NaiveDriftForecaster(frequency="daily")],
+        "title": "Geomagnetic activity (Kp index)",
+        "summary": "Daily descriptive mean of eight NOAA planetary Kp readings; a quasi-logarithmic activity index.",
+        "mase_season_length": 1,
+        "horizon": 14,
+    },
+    {
+        "source": EarthquakeSource(),
+        "forecaster_candidates": [NaiveDriftForecaster(frequency="daily")],
+        "title": "Reported earthquakes, M2.5+",
+        "summary": "Daily M2.5+ events in the USGS catalogue. Global reporting completeness varies by region and magnitude.",
+        "mase_season_length": 1,
+        "horizon": 14,
+    },
 ]
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--include-archives", action="store_true",
+        help="also refetch immutable historical sources (Nile); skipped by the scheduled refresh",
+    )
+    args = parser.parse_args()
     failures = []
     for spec in DATASETS:
         source = spec["source"]
+        if source.id == "nile-water-level" and not args.include_archives:
+            print("retained nile-water-level: immutable historical archive (AD 622–1284)")
+            continue
         try:
             artifact = run_pipeline(
                 registry_dir=REGISTRY_DIR,
@@ -89,7 +117,8 @@ def main() -> None:
             failures.append(source.id)
             continue
 
-        print(f"published {artifact.id} -> data/registry/{artifact.id}.json  (model: {artifact.forecast_meta.model})")
+        model = artifact.forecast_meta.model if artifact.forecast_meta else "historical archive"
+        print(f"published {artifact.id} -> data/registry/{artifact.id}.json  (model: {model})")
         for metric in artifact.evaluation:
             print(f"  {metric.metric}: {metric.value}")
 

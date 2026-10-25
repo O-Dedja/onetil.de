@@ -1,4 +1,5 @@
 from datetime import date
+
 import pytest
 
 from onetil_engine.contracts import ObservationPoint

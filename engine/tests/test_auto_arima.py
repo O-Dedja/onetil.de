@@ -1,4 +1,5 @@
 from datetime import date
+
 import pytest
 
 from onetil_engine.contracts import ObservationPoint
@@ -47,3 +48,14 @@ def test_auto_arima_dates_and_expanding_intervals():
     width_1 = result[0].upper - result[0].lower
     width_5 = result[4].upper - result[4].lower
     assert width_5 >= width_1
+
+
+def test_seasonal_trend_reconstruction_keeps_original_scale_beyond_one_season():
+    # A deterministic trend with a repeating annual component: integration
+    # must undo seasonal differencing on the differenced scale, not raw levels.
+    pattern = [20, -10, 0, 15, -5, 10, -20, 5, 0, 10, -5, -20]
+    values = [1000 + 5 * i + pattern[i % 12] for i in range(72)]
+    observations = [ObservationPoint(d, v) for d, v in zip(_dates(72), values)]
+    result = AutoARIMAForecaster().forecast(observations, 25, (0.1, 0.9))
+    expected = [1000 + 5 * i + pattern[i % 12] for i in range(72, 97)]
+    assert [point.median for point in result] == pytest.approx(expected, abs=1)

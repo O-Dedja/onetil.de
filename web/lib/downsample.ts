@@ -1,17 +1,19 @@
-import type { ObservationPoint, ForecastPoint } from "./types";
+import type { ObservationPoint } from "./types";
 
 /**
  * Largest Triangle Three Buckets (LTTB) downsampling algorithm.
- * Preserves peaks, troughs, and overall trend characteristics
- * while reducing tens of thousands of data points to an optimal visual count.
+ * Selects representative points for a visual overview. This is lossy: use
+ * original observations for axes, inspection, evaluation, and data exports.
  */
 export function downsampleLTTB<T extends { date: string; value: number }>(
   data: T[],
   threshold: number
 ): T[] {
-  if (data.length <= threshold || threshold <= 2) {
-    return data;
-  }
+  threshold = Math.max(0, Math.floor(threshold));
+  if (data.length <= threshold) return data;
+  if (threshold === 0) return [];
+  if (threshold === 1) return [data[0]];
+  if (threshold === 2) return [data[0], data[data.length - 1]];
 
   const sampled: T[] = [];
   const bucketSize = (data.length - 2) / (threshold - 2);

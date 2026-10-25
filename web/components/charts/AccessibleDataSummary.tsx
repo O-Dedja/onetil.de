@@ -1,82 +1,42 @@
 import type { ForecastPoint, ObservationPoint } from "@/lib/types";
+import styles from "./TimeSeriesChart.module.css";
 
 interface AccessibleDataSummaryProps {
   observations: ObservationPoint[];
   forecast?: ForecastPoint[];
   unit: string;
   seriesLabel: string;
+  intervalLabel?: string;
 }
 
-export function AccessibleDataSummary({
-  observations,
-  forecast = [],
-  unit,
-  seriesLabel,
-}: AccessibleDataSummaryProps) {
-  if (observations.length === 0) return null;
-
-  const firstObs = observations[0];
-  const lastObs = observations[observations.length - 1];
-  const values = observations.map((o) => o.value);
-  const minVal = Math.min(...values);
-  const maxVal = Math.max(...values);
-
-  // Take the 10 most recent observations for preview
-  const recentObservations = observations.slice(-10);
-
+export function AccessibleDataSummary({ observations, forecast = [], unit, seriesLabel, intervalLabel = "Prediction interval" }: AccessibleDataSummaryProps) {
+  if (!observations.length) return null;
+  let min = Infinity;
+  let max = -Infinity;
+  for (const point of observations) { min = Math.min(min, point.value); max = Math.max(max, point.value); }
+  const first = observations[0];
+  const last = observations[observations.length - 1];
+  const format = (value: number) => value.toLocaleString("en", { maximumFractionDigits: 3 });
   return (
-    <div className="visually-hidden" aria-live="polite">
-      <h3>
-        Accessible Data Summary for {seriesLabel} ({unit})
-      </h3>
-      <p>
-        Series contains {observations.length.toLocaleString()} total historical
-        observations spanning from {firstObs.date} to {lastObs.date}. Minimum
-        recorded value: {minVal.toFixed(2)} {unit}; maximum recorded value:{" "}
-        {maxVal.toFixed(2)} {unit}. Most recent observation: {lastObs.value.toFixed(2)}{" "}
-        {unit} on {lastObs.date}.
-        {forecast.length > 0
-          ? ` Followed by a ${forecast.length}-step forecast ending on ${
-              forecast[forecast.length - 1].date
-            }.`
-          : " No forecast currently active."}
+    <details className={styles.dataDetails}>
+      <summary>Read the data as a table</summary>
+      <p className={styles.summary}>
+        {seriesLabel}: {observations.length.toLocaleString("en")} observations from {first.date} to {last.date}.
+        Recorded range: {format(min)} to {format(max)} {unit}.
+        The latest observation is {format(last.value)} {unit}.
+        {forecast.length ? ` The published forecast has ${forecast.length} steps, ending ${forecast[forecast.length - 1].date}.` : " No forecast is published."}
+        {" "}CSV includes the full series.
       </p>
-
-      <table>
-        <caption>
-          Recent observations (last 10 of {observations.length.toLocaleString()})
-          and forecast for {seriesLabel}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Observed ({unit})</th>
-            <th scope="col">Forecast Median</th>
-            <th scope="col">Forecast 80% CI Lower</th>
-            <th scope="col">Forecast 80% CI Upper</th>
-          </tr>
-        </thead>
-        <tbody>
-          {recentObservations.map((d) => (
-            <tr key={`obs-${d.date}`}>
-              <td>{d.date}</td>
-              <td>{d.value}</td>
-              <td>—</td>
-              <td>—</td>
-              <td>—</td>
-            </tr>
-          ))}
-          {forecast.map((d) => (
-            <tr key={`fc-${d.date}`}>
-              <td>{d.date}</td>
-              <td>—</td>
-              <td>{d.median}</td>
-              <td>{d.lower}</td>
-              <td>{d.upper}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      <div className={styles.tableScroll} role="region" aria-label={`${seriesLabel} data table`} tabIndex={0}>
+        <table className={styles.table}>
+          <caption>Last 10 observations and all published forecasts. Bounds: {intervalLabel.toLowerCase()}.</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Value ({unit})</th><th scope="col">Lower</th><th scope="col">Upper</th></tr></thead>
+          <tbody>
+            {observations.slice(-10).map(point => <tr key={`obs-${point.date}`}><th scope="row">{point.date}</th><td>Observed</td><td>{format(point.value)}</td><td>—</td><td>—</td></tr>)}
+            {forecast.map(point => <tr key={`fc-${point.date}`}><th scope="row">{point.date}</th><td>Forecast median</td><td>{format(point.median)}</td><td>{format(point.lower)}</td><td>{format(point.upper)}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
   );
 }

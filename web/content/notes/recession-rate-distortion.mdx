@@ -71,10 +71,12 @@ This site scores its own forecasts the way a recession call would need to be
 scored to avoid the problem above: never with a single hit-or-miss bit. The
 [data](/data) pages report *coverage* — the share of held-out points actually
 inside the stated interval — because collapsing "was the forecast good" to
-one bit is the same lossy operation just diagnosed. A forecast that misses
-its median but whose 80% interval covers the outcome nine times out of ten
-*is* the well-calibrated forecast; a hard right/wrong bit would call it a
-failure and reward a lucky point guess instead. Refusing the one-bit summary
+one bit is the same lossy operation just diagnosed. A forecast whose median misses an outcome can still give useful uncertainty
+information. Its nominal 80% interval should cover about eight out of ten
+comparable outcomes over repeated forecasts; nine out of ten on a small
+backtest alone cannot establish calibration. A hard right/wrong bit hides
+both interval width and repeated coverage, and can reward a lucky point
+guess instead. Refusing the one-bit summary
 here isn't a stylistic choice. It's the same discipline the NBER practices
 quietly, and the one Shannon gave a name to in 1959.
 

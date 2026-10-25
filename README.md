@@ -1,114 +1,119 @@
 # onetil.de
 
 A mathematical notebook, a forecasting laboratory, a philosophical cabinet,
-and a public data instrument.
-
-Measured phenomena — sunspots, atmospheric CO2, the Nile's water level, and
-a monthly Germany electricity-demand series — fetched, forecast, and scored
-from its original source. No dataset is hand-typed or synthetic; anything shown as
-"illustrative" says so explicitly in its own provenance.
+and a public data instrument. Original observations, conditional forecasts,
+and the evidence about their errors belong together.
 
 ```
-fetch  →  accumulate history  →  forecast  →  backtest  →  publish
+source → accumulated raw history → model input → holdout evaluation → published artifact → website
 ```
 
-That whole chain runs unattended on a schedule
-(`.github/workflows/refresh-data.yml`). Nobody runs a script by hand for
-the site to stay current.
+The site reads versioned artifacts; it never fits models in the visitor's
+browser or launches Python inside a Cloudflare Worker. The Python engine runs
+separately in GitHub Actions. A successful data refresh requires a new website
+build to reach readers. See [deployment](docs/deployment.md) for the complete
+Cloudflare setup, including the refresh-to-deployment connection.
 
-## Repository layout
+## Develop
 
-```
-onetil/
-├── web/                    Next.js + TypeScript site
-│   ├── app/                  /, /notes, /notes/[slug], /data, /data/[id], /colophon
-│   ├── components/charts/    TimeSeriesChart — server-rendered SVG, zero client JS
-│   └── lib/types.ts          the data contract
-├── engine/onetil_engine/
-│   ├── contracts.py           Python half of the same contract
-│   ├── acquisition/           one module per live source (see below)
-│   ├── forecasting/           Forecaster protocol + seasonal-naive, drift, Chronos-2
-│   ├── evaluation/metrics.py  MAE, RMSE, MASE, pinball loss, interval coverage
-│   ├── history.py             accumulates rolling-window sources across runs
-│   └── pipeline.py            fetch → history → backtest → forecast → persist
-├── data/registry/           published JSON, one file per dataset (site reads this)
-├── data/history/            accumulated raw history for rolling-window sources
-├── scripts/run_pipeline.py  the only script; the only place a dataset is registered
-└── .github/workflows/
-    ├── ci.yml                 lint + test on every push (no live network calls)
-    └── refresh-data.yml       scheduled: runs the pipeline, commits what changed
-```
-
-## Datasets, live
-
-| Dataset | Source | Frequency |
-|---|---|---|
-| Daily sunspot number | [SILSO](https://www.sidc.be/SILSO/), Royal Observatory of Belgium | daily |
-| Atmospheric CO2 (Mauna Loa) | [NOAA GML](https://gml.noaa.gov/ccgg/trends/) | monthly |
-| Nile water level | [TU Berlin ML repository](https://mldata-static.ml.tu-berlin.de/repository/data/download/csv/nile-water-level/index.html) | monthly, historical |
-| Germany monthly electricity demand | [Our World in Data](https://ourworldindata.org/grapher/electricity-mix?metric=Demand&source=total&frequency=monthly) | monthly |
-
-Add another: write a class with a `fetch() -> RawSeries` method
-(`acquisition/base.py`), add one entry to `DATASETS` in
-`scripts/run_pipeline.py`. Nothing else changes — the pipeline, the
-homepage grid, `/data`, and the sitemap all pick it up automatically.
-
-Sunspots, CO2, the Nile source, and electricity demand return their available
-history on every fetch. `onetil_engine.history` merges each run's fetch into
-`data/history/<id>.csv` — the published series grows across runs even
-though no single fetch ever returns more than a slice of it.
-
-## Forecasting
-
-Every dataset lists its forecasters in preference order — Chronos-2 first,
-a statistical baseline always last:
-
-```python
-forecaster_candidates=[Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")]
-```
-
-`pipeline.select_forecast` tries each in turn and uses the first that
-doesn't raise `ImportError`. Install `chronos-forecasting`
-(`pip install -e "engine[chronos]"`) and every forecastable dataset starts using it —
-no code changes, here or anywhere else. Until then, the baseline runs:
-seasonal-naive with a closed-form interval (Hyndman & Athanasopoulos) for
-CO2's clear annual cycle, naive-with-drift for everything without a fixed
-season (sunspots' cycle is ~11 years, not a fixed period). Both baselines
-are real, tested, always-available methods,
-not placeholders — see their docstrings for the derivations, and
-`evaluation/metrics.py`'s MASE for how "beats the baseline" gets checked
-rather than assumed.
-
-`refresh-data.yml` does not install the `chronos` extra by default —
-running PyTorch and downloading a model on every scheduled run has a real
-cost. Uncomment one line in that workflow to make Chronos the production
-forecaster; the code path is already there.
-
-## Getting started
+Node 22.12+ and Python 3.11+ (CI uses Python 3.12):
 
 ```bash
-cd web && npm install && npm run dev        # http://localhost:3000
-
-cd engine && pip install -e ".[dev]" && pytest   # 44 tests, all mocked/deterministic, no network
-
-python scripts/run_pipeline.py    # needs real internet — fetches all four live sources
+python -m venv .venv
+.venv/bin/pip install -e './engine[dev]'
+cd web
+npm ci
+npm run dev
 ```
 
-The registry starts empty in this repository. It fills in the moment the
-pipeline runs somewhere with real internet access — locally, or via the
-first scheduled GitHub Action run after this repo is pushed and the
-workflow is enabled.
+The checked-in registry provides six series without credentials or live network
+calls. MDX notes compile before development/build commands; after editing a note
+in an already running dev session, restart the server or run
+`node scripts/build-notes.mjs` from `web`.
 
-## On honesty
+```bash
+# From web/
+npm run lint
+npm test
+npm run typecheck
+npm run build                 # Next.js build and type checking
+npm run build:vinext          # Cloudflare Workers build
+npm run start:vinext          # local built Worker
+# In another terminal, test that Worker:
+TEST_BASE_URL=http://127.0.0.1:8787 npm run test:production
 
-Nothing here is allowed to look more certain than it is. A dashed line is
-always a projection, never an observation; a shaded band is always the
-model's stated uncertainty, checked against what actually happened
-(`interval_coverage`), not just claimed. Anything synthetic is labeled
-`illustrative` in its own data, not just in prose about it — see
-`docs/architecture.md` for what that flag is for and when it's used.
+# From engine/
+../.venv/bin/ruff check . ../scripts
+../.venv/bin/pytest -q
+```
+
+Run Next and Vinext build/type-generation commands sequentially: both generate
+Next-compatible route types. Deployment uses the pinned lockfile, with no
+install-latest step. No deployment credentials are needed to build or test.
+
+## Published series
+
+| Series | Source | Observation cadence |
+|---|---|---|
+| Sunspot number | SILSO, Royal Observatory of Belgium | daily |
+| Atmospheric CO2 | NOAA Global Monitoring Laboratory | monthly |
+| Germany electricity demand | Our World in Data / Ember | monthly |
+| Planetary Kp index | NOAA Space Weather Prediction Center | daily descriptive mean of complete three-hourly readings |
+| Reported M2.5+ earthquakes | USGS catalogue | daily counts over complete UTC days |
+| Nile annual minimum water level | historical Roda gauge record, AD 622–1284 | annual archive, no current forecast |
+
+Five active adapters are scheduled every six hours in
+`.github/workflows/refresh-data.yml`. The Nile is retained as a historical
+archive, and is only refetched with `--include-archives`. Source retrieval date
+and last observation date are distinct. An upstream feed can lag or fail;
+check both dates and the Actions logs before claiming the data is current.
+
+To refresh live sources manually from the repository root:
+
+```bash
+.venv/bin/python scripts/run_pipeline.py
+```
+
+This writes tracked `data/history/*.csv` and `data/registry/*.json`. Review the
+diff. Each dataset is isolated: failures preserve that dataset's prior artifact,
+other successful refreshes are committed, and the run still fails visibly.
+Deployment also listens to the refresh workflow's completion, because commits
+created with GitHub's `GITHUB_TOKEN` do not trigger another push workflow.
+
+## Forecasts and honesty
+
+Solid lines connect recorded observations. Dashed lines mark the published
+forecast, anchored at the final observation. The shaded band is the model's
+nominal 80% prediction interval; it is not a guarantee of 80% empirical coverage.
+Full downloads retain original resolution; chart lines may be downsampled.
+
+Seasonal-naive is used for CO2 and electricity, naive-with-drift for nonseasonal
+feeds. Installing the optional `engine[chronos]` extra enables Chronos candidates
+where configured; deployment does not install that heavy extra. A published
+model is evaluated on a single fixed-origin holdout of actual observed dates.
+Missing calendar points may be forward-filled for model input only, never
+published as observations or used as held-out truth. MAE, RMSE, MASE and coverage
+remain separate measurements. MASE compares holdout error to a training error
+scale, not to a competing forecast on the same holdout. One small holdout cannot
+establish long-run calibration. Gaussian baseline bands can cross physical bounds;
+the site shows that limitation instead of clipping it away.
+
+See [architecture](docs/architecture.md) for design decisions and
+[data audit](docs/data-audit.md) for corrections to the historical artifacts.
+
+## Layout
+
+- `web/`: Next App Router, React, TypeScript, D3 SVG; deployed with Vinext to Workers.
+- `web/content/notes/`: repository-authored MDX, compiled to ESM at build time.
+- `engine/onetil_engine/`: acquisition, forecasting, evaluation and data contracts.
+- `data/history/`: retained raw readings; `data/registry/`: published JSON contract.
+- `scripts/run_pipeline.py`: source registration and refresh runner.
+- `.github/workflows/`: CI, source refresh and optional validated Workers deployment.
+
+When adding a dataset later, register its adapter in the pipeline and its
+build-time JSON import in `web/lib/data.ts`; add presentation metadata in
+`web/lib/presentation.ts`. The existing routes, charts and sitemap then use it.
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE). The specific datasets published here are
-not software and aren't covered by it.
+MIT — see [LICENSE](LICENSE). Source datasets have their own terms.

@@ -4,77 +4,31 @@ import styles from "./page.module.css";
 
 export default async function Home() {
   const series = await listSeries();
-
-  const lastRefreshed = series.length
-    ? series
-        .map((s) => s.provenance.retrievedAt)
-        .sort()
-        .at(-1) ?? null
-    : null;
+  // Cards are a recent overview. Full observations remain on each dataset page
+  // and in the downloads; don't hydrate two centuries of daily data here.
+  const previews = series.map((s) => ({ ...s, observations: s.observations.slice(-1200) }));
 
   return (
     <div className={styles.wrap}>
       <header className={styles.hero}>
-        <div className={styles.heroEyebrowRow}>
-          <span className="eyebrow">Public Forecasting Instrument</span>
-          {lastRefreshed && (
-            <span className={`${styles.lastUpdate} font-mono`}>
-              Refreshed {formatTimestamp(lastRefreshed)}
-            </span>
-          )}
-        </div>
-
-        <h1 className={styles.heroTitle}>
-          Where continuous reality meets honest forecasting.
-        </h1>
-
+        <p className="eyebrow">A public notebook · Measured systems</p>
+        <h1 className={styles.heroTitle}>Observe carefully.<br />Forecast honestly.</h1>
         <p className={`${styles.heroLead} measure`}>
-          A public notebook for watching measured systems change. It keeps the observations,
-          the forecasts, and the misses together: solar activity, atmospheric carbon, river levels,
-           and electricity demand, all from their original sources.
+          A few windows onto a changing world. Original observations, modest models,
+          and the uncertainty between what we have measured and what we expect.
         </p>
-
-        {/* Epistemic Pillars Bar */}
-        <div className={styles.pillarsBar}>
-          <div className={styles.pillar}>
-            <span className={styles.pillarVal}>4</span>
-            <span className={styles.pillarDesc}>Data Series</span>
-          </div>
-          <div className={styles.pillarDivider} />
-          <div className={styles.pillar}>
-            <span className={styles.pillarVal}>100%</span>
-            <span className={styles.pillarDesc}>Empirical Data</span>
-          </div>
-          <div className={styles.pillarDivider} />
-          <div className={styles.pillar}>
-            <span className={styles.pillarVal}>Stated</span>
-            <span className={styles.pillarDesc}>Quantile Intervals</span>
-          </div>
-          <div className={styles.pillarDivider} />
-          <div className={styles.pillar}>
-            <span className={styles.pillarVal}>Scored</span>
-            <span className={styles.pillarDesc}>Empirical Backtests</span>
-          </div>
+        <div className={styles.readingGuide} aria-label="How to read the charts">
+          <span><i className={styles.observedKey} /> Observed</span>
+          <span><i className={styles.forecastKey} /> Projected</span>
+          <span><i className={styles.intervalKey} /> Uncertainty</span>
+          <span className={styles.seriesCount}>{series.length} published series · Sources and scores included</span>
         </div>
       </header>
-
       {series.length === 0 ? (
-        <div className={styles.emptyState}>
-          <p className={`${styles.empty} font-mono`}>
-            The registry is empty. Run <code>scripts/run_pipeline.py</code>, or wait for
-            the scheduled refresh—see <code>.github/workflows/refresh-data.yml</code>.
-          </p>
-        </div>
+        <p>The observations are temporarily unavailable. Please return shortly.</p>
       ) : (
-        <PhenomenaGrid initialSeries={series} lastRefreshed={lastRefreshed} />
+        <PhenomenaGrid initialSeries={previews} />
       )}
     </div>
   );
-}
-
-function formatTimestamp(iso: string): string {
-  return new Date(iso).toLocaleString("en", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
 }

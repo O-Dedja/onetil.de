@@ -48,17 +48,17 @@ export default function Colophon() {
         <ol>
           <li>
             <strong>The Python Engine (<code>onetil_engine</code>)</strong>:
-            Fetches live telemetry from public scientific instruments (SILSO, NOAA GML, USGS, NOAA SWPC),
-            accumulates rolling histories in CSV format, computes rolling-origin backtests, and runs
-            either foundation time-series forecasters (Chronos-2) or rigorous statistical baselines
-            (Seasonal-Naive with closed-form Hyndman intervals, or Naive-Drift).
+            Fetches observations from documented public sources, accumulates history in
+            CSV files, and evaluates forecasts against held-out observations. Published
+            forecasts use statistical baselines, with optional Chronos-2 support in the
+            engine. The model and evaluation method accompany each series.
           </li>
           <li>
             <strong>The Web Portal (Next.js + TypeScript)</strong>:
-            Built on modern React and D3. To maintain sub-second response times even when rendering
-            dense high-frequency datasets (such as 76,000+ daily sunspot observations spanning two centuries),
-            the client uses the Largest Triangle Three Buckets (LTTB) downsampling algorithm to preserve
-            every peak, trough, and inflection point at 60 frames per second.
+            Built with React and D3. Long series are downsampled for drawing so the page
+            remains usable across screen sizes. Downsampling approximates the visual
+            shape; it does not preserve every extremum. Full observations remain
+            available in the downloadable data.
           </li>
         </ol>
 
@@ -67,14 +67,18 @@ export default function Colophon() {
           Nothing here is allowed to look more certain than it actually is.
         </p>
         <p>
-          Solid lines mark empirical observations recorded by physical instruments. Dashed lines
-          mark model projections. Shaded bands represent empirical quantile prediction intervals.
-          Crucially, every forecast is backtested and scored for <em>interval coverage</em>—evaluating
-          whether a claimed 80% interval actually contained 80% of unseen observations.
+          Solid lines mark source observations. Dashed lines mark model projections.
+          Shaded bands show the model’s stated prediction interval, rather than a
+          guarantee of future outcomes. Backtests report <em>interval coverage</em>: the
+          share of held-out observations inside that interval. A nominal 80% target and
+          measured coverage are different quantities, and a short holdout cannot prove
+          long-run calibration.
         </p>
         <p>
-          When a model is overconfident, conservative, or underperforming a naive persistence baseline,
-          the system reports it explicitly. Epistemic humility is not a disclaimer; it is the core metric.
+          Errors, coverage, source dates, and model assumptions stay beside the forecast.
+          A favorable score on one holdout is evidence about that holdout, not proof of
+          future skill. Historical series and old forecasts retain their dates; a
+          refreshed page does not make an old observation current.
         </p>
 
         <h2>Typography & Palette</h2>

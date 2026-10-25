@@ -2,11 +2,11 @@
 Automated Exponential Smoothing (AutoETS) State Space Forecaster.
 
 Selects among Simple Exponential Smoothing, Holt's Linear Trend (with damping),
-and Holt-Winters Additive / Multiplicative Seasonality via AICc minimization.
+and Holt-Winters additive seasonality on a small parameter grid via AICc.
 
-Prediction intervals are computed using the analytical forecast variance
-derivations from Hyndman, Koehler, Ord & Snyder (2008), *Forecasting with
-Exponential Smoothing: The State Space Approach*.
+Experimental implementation: prediction intervals use approximate Gaussian
+variance formulas. They are not exact state-space intervals and must be
+validated by holdout coverage before scientific use.
 """
 
 from __future__ import annotations
@@ -51,7 +51,6 @@ class AutoETSForecaster:
 
         m = self.season_length
         has_seasonality = T >= 2 * m and m > 1
-        all_positive = all(v > 0 for v in values)
 
         best_aic = float("inf")
         best_model = "ANN"

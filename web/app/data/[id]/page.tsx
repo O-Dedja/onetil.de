@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import { TimeSeriesChart } from "@/components/charts/TimeSeriesChart";
 import { DatasetActions } from "@/components/ui/DatasetActions";
 import { getSeries, listSeries } from "@/lib/data";
+import { formatValue, formatDate, isHistorical } from "@/lib/presentation";
 import styles from "./page.module.css";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const series = await listSeries();
@@ -22,6 +25,9 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
   if (!series) notFound();
 
   const { provenance, forecastMeta, evaluation } = series;
+  const lastObservation = series.observations.at(-1);
+  const forecastEnd = series.forecast?.at(-1);
+  const historical = isHistorical(series);
 
   return (
     <article className={styles.wrap}>
@@ -40,9 +46,18 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           {series.illustrative && <span className={styles.badge}>illustrative</span>}
         </div>
         <p className={`${styles.summary} measure`}>{series.summary}</p>
+        <p className={styles.observationMeta}>
+          {lastObservation && <>Last observation <time dateTime={lastObservation.date}>{formatDate(lastObservation.date)}</time> · {formatValue(lastObservation.value)} {provenance.units}<br /></>}
+          Source retrieved <time dateTime={provenance.retrievedAt}>{formatDate(provenance.retrievedAt)}</time> · {provenance.frequency}
+        </p>
+        {historical ? (
+          <p className={styles.contextNote}>Historical record, AD 622–1284. This archive has no current forecast and describes no present-day river conditions.</p>
+        ) : forecastEnd ? (
+          <p className={styles.contextNote}>Published forecast through {formatDate(forecastEnd.date)}, fitted at the last observation date shown above. Retrieval time and observation time are distinct; a recent retrieval does not guarantee a recent measurement.</p>
+        ) : null}
       </header>
 
-      {/* Primary Plotly-grade Interactive Chart */}
+      {/* Published observations and the model fitted at their final date. */}
       <section className={styles.chartSection} aria-label="Interactive Time Series Chart">
         <TimeSeriesChart
           observations={series.observations}
@@ -50,7 +65,11 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           unit={provenance.units}
           seriesLabel={series.title}
           frequency={provenance.frequency}
+          forecastMeta={forecastMeta}
         />
+        {["sunspots", "earthquakes-m2-5", "geomagnetic-kp-index"].includes(series.id) && (
+          <p className={styles.modelNote}>This statistical baseline is unconstrained. Its interval can extend beyond physical bounds; a negative bound is model uncertainty, not a possible negative measurement.{series.id === "earthquakes-m2-5" ? " These are aggregate catalogue counts, not predictions of individual earthquakes." : ""}</p>
+        )}
       </section>
 
       {/* Backtest & Empirical Calibration Cards */}
@@ -59,7 +78,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           <div className={styles.sectionHeaderRow}>
             <h2 className={styles.sectionTitle}>Backtest & Calibration</h2>
             <span className={styles.evalMethod}>
-              {forecastMeta.evaluationMethodology ?? "Rolling-origin evaluation"}
+              {forecastMeta.evaluationMethodology ?? "Held-out evaluation"}
             </span>
           </div>
 
@@ -79,7 +98,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
                           maseBeats ? styles.badgeSuccess : styles.badgeWarning
                         }
                       >
-                        {maseBeats ? "Beats Baseline" : "Lags Baseline"}
+                        {maseBeats ? "Below scale" : "At or above scale"}
                       </span>
                     )}
                     {isCoverage && (
@@ -89,7 +108,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
                     )}
                   </div>
                   <div className={`${styles.kpiValue} font-mono`}>
-                    {isCoverage ? `${Math.round(m.value * 100)}%` : m.value}
+                    {isCoverage ? `${Math.round(m.value * 100)}%` : formatValue(m.value)}
                   </div>
                   {m.description && (
                     <p className={styles.kpiDesc}>{m.description}</p>
@@ -143,7 +162,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
 
         {forecastMeta && (
           <section className={styles.specSection}>
-            <h2 className={styles.sectionTitle}>Forecasting Architecture</h2>
+            <h2 className={styles.sectionTitle}>Forecast specification</h2>
             <dl className={`${styles.factList} font-mono`}>
               <Fact label="Model" value={forecastMeta.model} />
               <Fact label="Version" value={forecastMeta.modelVersion} />
@@ -187,29 +206,23 @@ function CalibrationNote({
   const coverage = evaluation.find((m) => m.metric === "coverage")?.value;
   if (coverage === undefined) return null;
 
+  if (quantileLevels.length < 2 || !Number.isFinite(coverage)) return null;
   const nominal = Math.max(...quantileLevels) - Math.min(...quantileLevels);
-  const diff = coverage - nominal;
   const pct = (x: number) => `${Math.round(x * 100)}%`;
-
-  let reading: string;
-  let statusClass = styles.calibNeutral;
-  if (Math.abs(diff) <= 0.1) {
-    reading = `close to its nominal ${pct(nominal)} target — reasonably well calibrated on this empirical backtest.`;
-    statusClass = styles.calibSuccess;
-  } else if (diff > 0) {
-    reading = `wider than its nominal ${pct(nominal)} target — conservative, erring toward honesty about what it doesn't know rather than false precision.`;
-    statusClass = styles.calibNeutral;
-  } else {
-    reading = `narrower than its nominal ${pct(nominal)} target — overconfident on this empirical backtest; treat the interval as a floor, not a guarantee.`;
-    statusClass = styles.calibWarning;
-  }
+  const difference = Math.round((coverage - nominal) * 100);
+  const reading = difference === 0
+    ? "equal to the nominal target on this holdout"
+    : `${Math.abs(difference)} percentage points ${difference < 0 ? "below" : "above"} the nominal target`;
+  const statusClass = coverage < nominal - 0.1 ? styles.calibWarning : styles.calibNeutral;
 
   return (
     <div className={`${styles.calibration} ${statusClass}`}>
       <span className={styles.calibIcon}>ℹ</span>
       <p className={styles.calibText}>
         This prediction interval covered <strong>{pct(coverage)}</strong> of held-out
-        points ({reading})
+        points against a nominal <strong>{pct(nominal)}</strong> target: {reading}.
+        This single holdout is limited evidence, not a guarantee of future calibration.
+        MASE compares error to an in-sample naive error scale; it is not a head-to-head forecast test.
       </p>
     </div>
   );

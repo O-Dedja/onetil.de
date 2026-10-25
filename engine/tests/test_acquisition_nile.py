@@ -4,9 +4,9 @@ from onetil_engine.acquisition.nile import NileWaterLevelSource
 
 
 @patch("onetil_engine.acquisition.nile.urllib.request.urlopen")
-def test_parses_indexed_monthly_values(mock_urlopen):
+def test_parses_documented_annual_years(mock_urlopen):
     response = MagicMock()
-    response.read.return_value = b"1,100\n2,125.5\ninvalid,row\n"
+    response.read.return_value = b"622,1157\n623,1088\ninvalid,row\n"
     response.__enter__.return_value = response
     response.__exit__.return_value = False
     mock_urlopen.return_value = response
@@ -14,7 +14,7 @@ def test_parses_indexed_monthly_values(mock_urlopen):
     raw = NileWaterLevelSource().fetch()
 
     assert [(point.date, point.value) for point in raw.observations] == [
-        ("1900-01-01", 100.0),
-        ("1900-02-01", 125.5),
+        ("0622-01-01", 1157.0),
+        ("0623-01-01", 1088.0),
     ]
-    assert raw.provenance.frequency == "monthly"
+    assert raw.provenance.frequency == "annual"

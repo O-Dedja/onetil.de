@@ -9,7 +9,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master, main]
   pull_request:
 
 jobs:
@@ -27,8 +27,20 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx eslint .
+      - run: npm run lint
+      - run: npm test
       - run: npm run build
+      - run: npm run build:vinext
+      - name: Smoke test the Workers build
+        run: |
+          npm run start:vinext -- --ip 127.0.0.1 --port 8787 > /tmp/onetil-worker.log 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8787/api/forecast?id=sunspots > /dev/null; then break; fi
+            sleep 1
+          done
+          TEST_BASE_URL=http://127.0.0.1:8787 npm run test:production
 
   engine:
     name: engine (lint + test)

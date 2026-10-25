@@ -39,3 +39,6 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 .pnpm-debug.log*
+
+# Build-time compiled content (source remains in web/content/notes).
+/web/.generated/

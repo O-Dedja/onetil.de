@@ -58,7 +58,7 @@ export interface SeriesArtifact {
   /** Set on fixtures that stand in for a live source — see docs/architecture.md */
   illustrative?: boolean;
   provenance: ProvenanceMeta;
-  forecastMeta?: ForecastMeta;
+  forecastMeta?: ForecastMeta | null;
   observations: ObservationPoint[];
   forecast?: ForecastPoint[];
   evaluation?: EvaluationMetric[];

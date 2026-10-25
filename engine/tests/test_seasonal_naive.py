@@ -26,7 +26,7 @@ def test_point_forecast_repeats_seasonal_pattern_with_zero_noise():
 
 
 def test_interval_width_matches_hyndman_scaling():
-    """sigma_h = sigma * sqrt(k+1), k = floor((h-1)/m) + 1 (FPP3 sec. 5.5)."""
+    """sigma_h = sigma * sqrt(k), k = floor((h-1)/m) + 1 (FPP3 sec. 5.5)."""
     residual = 3.0
     values = [100.0] * 12 + [100.0 + residual] * 12
     obs = [ObservationPoint(date=d, value=v) for d, v in zip(_dates(24), values)]
@@ -36,13 +36,13 @@ def test_interval_width_matches_hyndman_scaling():
     z_lo, z_hi = NormalDist().inv_cdf(0.1), NormalDist().inv_cdf(0.9)
 
     h1 = result[0]  # k=1
-    sigma_h1 = sigma * (2**0.5)
+    sigma_h1 = sigma
     assert h1.median == pytest.approx(103.0)
     assert h1.lower == pytest.approx(103.0 + z_lo * sigma_h1)
     assert h1.upper == pytest.approx(103.0 + z_hi * sigma_h1)
 
     h13 = result[12]  # k=2, same median as h1 (cyclical), wider interval
-    sigma_h13 = sigma * (3**0.5)
+    sigma_h13 = sigma * (2**0.5)
     assert h13.median == pytest.approx(103.0)
     assert h13.lower == pytest.approx(103.0 + z_lo * sigma_h13)
     assert h13.upper == pytest.approx(103.0 + z_hi * sigma_h13)
