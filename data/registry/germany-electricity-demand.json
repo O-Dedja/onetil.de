@@ -569,110 +569,110 @@
   ],
   "illustrative": false,
   "forecastMeta": {
-    "model": "naive-drift",
-    "modelVersion": "1.0.0",
+    "model": "seasonal-naive",
+    "modelVersion": "1.0.1",
     "forecastHorizon": 12,
     "quantileLevels": [
       0.1,
       0.5,
       0.9
     ],
-    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+    "evaluationMethodology": "Single fixed-origin holdout over the final 12 calendar periods. Fit on preceding history and score only actual observed dates, excluding model-input fills. This small sample does not establish long-run calibration."
   },
   "forecast": [
     {
+      "date": "2026-07-01",
+      "median": 40.01,
+      "lower": 37.6229,
+      "upper": 42.3971
+    },
+    {
+      "date": "2026-08-01",
+      "median": 38.3,
+      "lower": 35.9129,
+      "upper": 40.6871
+    },
+    {
+      "date": "2026-09-01",
+      "median": 38.83,
+      "lower": 36.4429,
+      "upper": 41.2171
+    },
+    {
+      "date": "2026-10-01",
+      "median": 41.7,
+      "lower": 39.3129,
+      "upper": 44.0871
+    },
+    {
+      "date": "2026-11-01",
+      "median": 42.67,
+      "lower": 40.2829,
+      "upper": 45.0571
+    },
+    {
+      "date": "2026-12-01",
+      "median": 41.54,
+      "lower": 39.1529,
+      "upper": 43.9271
+    },
+    {
+      "date": "2027-01-01",
+      "median": 46.73,
+      "lower": 44.3429,
+      "upper": 49.1171
+    },
+    {
+      "date": "2027-02-01",
+      "median": 41.69,
+      "lower": 39.3029,
+      "upper": 44.0771
+    },
+    {
+      "date": "2027-03-01",
+      "median": 41.58,
+      "lower": 39.1929,
+      "upper": 43.9671
+    },
+    {
+      "date": "2027-04-01",
+      "median": 38.83,
+      "lower": 36.4429,
+      "upper": 41.2171
+    },
+    {
+      "date": "2027-05-01",
+      "median": 39.01,
+      "lower": 36.6229,
+      "upper": 41.3971
+    },
+    {
       "date": "2027-06-01",
-      "median": 40.1753,
-      "lower": 37.0278,
-      "upper": 43.3227
-    },
-    {
-      "date": "2028-06-01",
-      "median": 40.0905,
-      "lower": 35.6233,
-      "upper": 44.5577
-    },
-    {
-      "date": "2029-06-01",
-      "median": 40.0058,
-      "lower": 34.5149,
-      "upper": 45.4966
-    },
-    {
-      "date": "2030-06-01",
-      "median": 39.921,
-      "lower": 33.5581,
-      "upper": 46.2839
-    },
-    {
-      "date": "2031-06-01",
-      "median": 39.8363,
-      "lower": 32.6972,
-      "upper": 46.9754
-    },
-    {
-      "date": "2032-06-01",
-      "median": 39.7515,
-      "lower": 31.9035,
-      "upper": 47.5995
-    },
-    {
-      "date": "2033-06-01",
-      "median": 39.6668,
-      "lower": 31.1604,
-      "upper": 48.1732
-    },
-    {
-      "date": "2034-06-01",
-      "median": 39.582,
-      "lower": 30.4568,
-      "upper": 48.7073
-    },
-    {
-      "date": "2035-06-01",
-      "median": 39.4973,
-      "lower": 29.7852,
-      "upper": 49.2094
-    },
-    {
-      "date": "2036-06-01",
-      "median": 39.4126,
-      "lower": 29.1401,
-      "upper": 49.685
-    },
-    {
-      "date": "2037-06-01",
-      "median": 39.3278,
-      "lower": 28.5174,
-      "upper": 50.1382
-    },
-    {
-      "date": "2038-06-01",
-      "median": 39.2431,
-      "lower": 27.9139,
-      "upper": 50.5723
+      "median": 40.26,
+      "lower": 37.8729,
+      "upper": 42.6471
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 3.0515,
-      "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
+      "value": 0.6633,
+      "description": "Mean absolute error on 12 observed holdout points (seasonal-naive)."
     },
     {
       "metric": "RMSE",
-      "value": 3.7973,
-      "description": "Root mean squared error over the same holdout."
+      "value": 0.8444,
+      "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 2.0002,
-      "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
+      "value": 0.4348,
+      "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 0.9167,
-      "description": "Share of held-out points inside the interval; nominal target is 80%."
+      "value": 1.0,
+      "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
 }

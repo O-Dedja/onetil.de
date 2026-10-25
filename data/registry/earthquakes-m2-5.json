@@ -1,23 +1,19 @@
 {
   "id": "earthquakes-m2-5",
-  "title": "Global earthquakes, M2.5+",
-  "summary": "How many magnitude-2.5-or-larger earthquakes happen per day, worldwide.",
+  "title": "Reported earthquakes, M2.5+",
+  "summary": "Daily M2.5+ events in the USGS catalogue. Global reporting completeness varies by region and magnitude.",
   "provenance": {
     "source": "USGS Earthquake Hazards Program",
-    "datasetName": "Daily count of M2.5+ earthquakes worldwide",
+    "datasetName": "Daily reported M2.5+ earthquakes in the USGS catalogue",
     "retrievedAt": "2026-09-22T18:12:51Z",
     "frequency": "daily",
     "units": "events / day",
     "geography": "global",
     "sourceUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
-    "transformation": "event timestamps aggregated to a daily count, magnitude >= 2.5",
-    "missingValueTreatment": "none needed \u2014 every day in range gets an explicit count, including zero"
+    "transformation": "event timestamps aggregated to a daily count, magnitude >= 2.5; not a uniform global census: reporting completeness varies by region and magnitude",
+    "missingValueTreatment": "Legacy rolling-feed snapshot: first boundary day and retrieval day omitted because coverage may be partial. Full daily completeness of retained legacy values cannot be independently verified. No new source fetch."
   },
   "observations": [
-    {
-      "date": "2026-08-06",
-      "value": 8.0
-    },
     {
       "date": "2026-08-07",
       "value": 72.0
@@ -201,10 +197,6 @@
     {
       "date": "2026-09-21",
       "value": 51.0
-    },
-    {
-      "date": "2026-09-22",
-      "value": 27.0
     }
   ],
   "illustrative": false,
@@ -217,114 +209,114 @@
       0.5,
       0.9
     ],
-    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+    "evaluationMethodology": "Single fixed-origin holdout over the final 12 calendar periods. Fit on preceding history and score only actual observed dates, excluding model-input fills. This small sample does not establish long-run calibration."
   },
   "forecast": [
     {
+      "date": "2026-09-22",
+      "median": 50.5333,
+      "lower": 17.421,
+      "upper": 83.6456
+    },
+    {
       "date": "2026-09-23",
-      "median": 27.4043,
-      "lower": -7.4987,
-      "upper": 62.3072
+      "median": 50.0667,
+      "lower": 2.7325,
+      "upper": 97.4008
     },
     {
       "date": "2026-09-24",
-      "median": 27.8085,
-      "lower": -22.0633,
-      "upper": 77.6803
+      "median": 49.6,
+      "lower": -8.9857,
+      "upper": 108.1857
     },
     {
       "date": "2026-09-25",
-      "median": 28.2128,
-      "lower": -33.4876,
-      "upper": 89.9131
+      "median": 49.1333,
+      "lower": -19.2167,
+      "upper": 117.4834
     },
     {
       "date": "2026-09-26",
-      "median": 28.617,
-      "lower": -43.3373,
-      "upper": 100.5714
+      "median": 48.6667,
+      "lower": -28.5268,
+      "upper": 125.8601
     },
     {
       "date": "2026-09-27",
-      "median": 29.0213,
-      "lower": -52.211,
-      "upper": 110.2536
+      "median": 48.2,
+      "lower": -37.2026,
+      "upper": 133.6026
     },
     {
       "date": "2026-09-28",
-      "median": 29.4255,
-      "lower": -60.4115,
-      "upper": 119.2626
+      "median": 47.7333,
+      "lower": -45.412,
+      "upper": 140.8787
     },
     {
       "date": "2026-09-29",
-      "median": 29.8298,
-      "lower": -68.1165,
-      "upper": 127.7761
+      "median": 47.2667,
+      "lower": -53.2628,
+      "upper": 147.7962
     },
     {
       "date": "2026-09-30",
-      "median": 30.234,
-      "lower": -75.44,
-      "upper": 135.9081
+      "median": 46.8,
+      "lower": -60.8289,
+      "upper": 154.4289
     },
     {
       "date": "2026-10-01",
-      "median": 30.6383,
-      "lower": -82.4603,
-      "upper": 143.7369
+      "median": 46.3333,
+      "lower": -68.1631,
+      "upper": 160.8298
     },
     {
       "date": "2026-10-02",
-      "median": 31.0426,
-      "lower": -89.2336,
-      "upper": 151.3187
+      "median": 45.8667,
+      "lower": -75.305,
+      "upper": 167.0383
     },
     {
       "date": "2026-10-03",
-      "median": 31.4468,
-      "lower": -95.8016,
-      "upper": 158.6952
+      "median": 45.4,
+      "lower": -82.2846,
+      "upper": 173.0846
     },
     {
       "date": "2026-10-04",
-      "median": 31.8511,
-      "lower": -102.1964,
-      "upper": 165.8986
+      "median": 44.9333,
+      "lower": -89.1258,
+      "upper": 178.9924
     },
     {
       "date": "2026-10-05",
-      "median": 32.2553,
-      "lower": -108.4431,
-      "upper": 172.9538
-    },
-    {
-      "date": "2026-10-06",
-      "median": 32.6596,
-      "lower": -114.5618,
-      "upper": 179.881
+      "median": 44.4667,
+      "lower": -95.8472,
+      "upper": 184.7805
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 15.7167,
-      "description": "Mean absolute error over the last 12 held-out points (naive-drift)."
+      "value": 6.9394,
+      "description": "Mean absolute error on 12 observed holdout points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 18.7614,
-      "description": "Root mean squared error over the same holdout."
+      "value": 8.864,
+      "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 0.7034,
-      "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
+      "value": 0.3203,
+      "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
       "value": 1.0,
-      "description": "Share of held-out points inside the interval; nominal target is 80%."
+      "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
 }

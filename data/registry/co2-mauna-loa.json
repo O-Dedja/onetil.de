@@ -3310,109 +3310,109 @@
   "illustrative": false,
   "forecastMeta": {
     "model": "seasonal-naive",
-    "modelVersion": "1.0.0",
+    "modelVersion": "1.0.1",
     "forecastHorizon": 12,
     "quantileLevels": [
       0.1,
       0.5,
       0.9
     ],
-    "evaluationMethodology": "12-point holdout backtest: the model is fit on every point before the holdout and scored against the actual held-out values, never against its own future forecast."
+    "evaluationMethodology": "Single fixed-origin holdout over the final 12 calendar periods. Fit on preceding history and score only actual observed dates, excluding model-input fills. This small sample does not establish long-run calibration."
   },
   "forecast": [
     {
       "date": "2026-10-01",
       "median": 424.87,
-      "lower": 421.4842,
-      "upper": 428.2558
+      "lower": 422.4759,
+      "upper": 427.2641
     },
     {
       "date": "2026-11-01",
       "median": 426.46,
-      "lower": 423.0742,
-      "upper": 429.8458
+      "lower": 424.0659,
+      "upper": 428.8541
     },
     {
       "date": "2026-12-01",
       "median": 427.49,
-      "lower": 424.1042,
-      "upper": 430.8758
+      "lower": 425.0959,
+      "upper": 429.8841
     },
     {
       "date": "2027-01-01",
       "median": 428.62,
-      "lower": 425.2342,
-      "upper": 432.0058
+      "lower": 426.2259,
+      "upper": 431.0141
     },
     {
       "date": "2027-02-01",
       "median": 429.35,
-      "lower": 425.9642,
-      "upper": 432.7358
+      "lower": 426.9559,
+      "upper": 431.7441
     },
     {
       "date": "2027-03-01",
       "median": 430.15,
-      "lower": 426.7642,
-      "upper": 433.5358
+      "lower": 427.7559,
+      "upper": 432.5441
     },
     {
       "date": "2027-04-01",
       "median": 431.12,
-      "lower": 427.7342,
-      "upper": 434.5058
+      "lower": 428.7259,
+      "upper": 433.5141
     },
     {
       "date": "2027-05-01",
       "median": 432.34,
-      "lower": 428.9542,
-      "upper": 435.7258
+      "lower": 429.9459,
+      "upper": 434.7341
     },
     {
       "date": "2027-06-01",
       "median": 431.43,
-      "lower": 428.0442,
-      "upper": 434.8158
+      "lower": 429.0359,
+      "upper": 433.8241
     },
     {
       "date": "2027-07-01",
       "median": 429.13,
-      "lower": 425.7442,
-      "upper": 432.5158
+      "lower": 426.7359,
+      "upper": 431.5241
     },
     {
       "date": "2027-08-01",
       "median": 427.55,
-      "lower": 424.1642,
-      "upper": 430.9358
+      "lower": 425.1559,
+      "upper": 429.9441
     },
     {
       "date": "2027-09-01",
       "median": 426.07,
-      "lower": 422.6842,
-      "upper": 429.4558
+      "lower": 423.6759,
+      "upper": 428.4641
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
       "value": 1.965,
-      "description": "Mean absolute error over the last 12 held-out points (seasonal-naive)."
+      "description": "Mean absolute error on 12 observed holdout points (seasonal-naive)."
     },
     {
       "metric": "RMSE",
       "value": 1.9996,
-      "description": "Root mean squared error over the same holdout."
+      "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
       "value": 1.1728,
-      "description": "Holdout MAE relative to in-sample naive MAE. Below 1.0 beats that baseline."
+      "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 1.0,
-      "description": "Share of held-out points inside the interval; nominal target is 80%."
+      "value": 0.8333,
+      "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
 }
