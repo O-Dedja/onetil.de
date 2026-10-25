@@ -10,7 +10,7 @@ dependencies = []
 # requires torch or the OpenAI SDK; only calling these specific
 # forecasters/providers does. See forecasting/chronos2.py and
 # models/openai_provider.py.
-chronos = ["chronos-forecasting>=2.1.0", "pandas>=2.0"]
+chronos = ["chronos-forecasting==2.3.2"]
 openai = ["openai>=1.0"]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 

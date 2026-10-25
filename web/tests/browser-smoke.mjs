@@ -19,9 +19,10 @@ const browser = await chromium.launch({
   ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
 });
 const errors = [];
+let expectedForecastFailure = false;
 const watchErrors = (page) => {
   page.on("pageerror", (error) => errors.push(String(error)));
-  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  page.on("console", (message) => { if (message.type() === "error" && !expectedForecastFailure) errors.push(message.text()); });
 };
 const visit = async (page, route) => {
   const response = await page.goto(new URL(route, base).href, { waitUntil: "networkidle" });
@@ -29,12 +30,14 @@ const visit = async (page, route) => {
   await page.getByRole("heading", { level: 1 }).waitFor();
 };
 const checkWidth = async (page) => {
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Page must fit its viewport");
+  const width = page.viewportSize().width;
+  assert.ok(await page.evaluate(expectedWidth => document.documentElement.scrollWidth <= expectedWidth + 1, width), "Page must fit its configured viewport");
 };
 const screenshot = async (page, name) => {
   if (!process.env.BROWSER_ARTIFACT_DIR) return;
   await mkdir(process.env.BROWSER_ARTIFACT_DIR, { recursive: true });
-  await page.screenshot({ path: path.join(process.env.BROWSER_ARTIFACT_DIR, name), fullPage: true });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(process.env.BROWSER_ARTIFACT_DIR, name), fullPage: true, animations: "disabled" });
 };
 
 try {
@@ -44,7 +47,7 @@ try {
   await visit(page, "/");
   await checkWidth(page);
   const total = await page.locator("main article").count();
-  assert.ok(total > 0, "Published series must render");
+  assert.equal(total, 4, "Only the four requested series must be published");
   await page.getByRole("button", { name: /^Atmosphere/ }).click();
   assert.equal(await page.locator("main article").count(), 1);
   await page.getByRole("button", { name: /^All / }).click();
@@ -55,8 +58,12 @@ try {
   await page.getByRole("button", { name: "Reset Filters" }).click();
   assert.equal(await page.locator("main article").count(), total);
   await screenshot(page, "home-desktop.png");
+  for (const removed of ["earthquakes-m2-5", "geomagnetic-kp-index"]) {
+    assert.equal((await page.request.get(new URL(`/data/${removed}`, base).href)).status(), 404);
+    assert.equal((await page.request.get(new URL(`/api/forecast?id=${removed}`, base).href)).status(), 404);
+  }
 
-  for (const id of ["sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand", "earthquakes-m2-5", "geomagnetic-kp-index"]) {
+  for (const id of ["sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand"]) {
     await visit(page, `/data/${id}`);
     await checkWidth(page);
     const paths = await page.locator("main svg path[d]").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("d")));
@@ -97,6 +104,87 @@ try {
   await page.getByRole("button", { name: /Current theme/ }).click();
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await screenshot(page, "chart-desktop-dark.png");
+  // Origin movement changes the training cutoff while retaining later actuals.
+  await visit(page, "/data/co2-mauna-loa");
+  await page.getByRole("button", { name: "5Y", exact: true }).click();
+  const experimentChart = page.locator('svg[tabindex="0"]');
+  const oldOrigin = await page.getByLabel("Forecast origin date", { exact: true }).inputValue();
+  const oldWindow = (await experimentChart.locator("desc").textContent()).split("Displayed from ")[1];
+  const originLine = await page.locator('[data-forecast-origin="true"] line').boundingBox();
+  const experimentBounds = await experimentChart.boundingBox();
+  await page.mouse.move(originLine.x, originLine.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(experimentBounds.x + experimentBounds.width * 0.55, originLine.y + 10, { steps: 10 });
+  await page.mouse.up();
+  const movedOrigin = await page.getByLabel("Forecast origin date", { exact: true }).inputValue();
+  assert.ok(movedOrigin < oldOrigin, "The forecast origin must move back into history");
+  assert.equal((await experimentChart.locator("desc").textContent()).split("Displayed from ")[1], oldWindow, "Dragging the origin must preserve the selected viewport");
+  await page.getByLabel("Forecast model", { exact: true }).selectOption("naive-drift");
+  const experimentResponse = page.waitForResponse(response => response.url().includes("/api/forecast") && response.request().method() === "POST");
+  await page.getByRole("button", { name: "Run forecast", exact: true }).click();
+  const response = await experimentResponse;
+  assert.equal(response.status(), 200);
+  const experiment = await response.json();
+  assert.equal(experiment.model, "naive-drift");
+  assert.equal(experiment.origin, movedOrigin);
+  assert.equal(experiment.training.end, movedOrigin);
+  assert.ok(experiment.comparison.count > 0, "Forecasts from history need comparison with later observations");
+  await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).waitFor();
+  assert.equal(await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).locator("time").getAttribute("datetime"), movedOrigin);
+  await experimentChart.focus();
+  await experimentChart.press("Home");
+  // Traverse all displayed dates, including overlapping actual/forecast dates.
+  const visitedReadouts = new Set();
+  for (let index = 0; index < 100; index++) {
+    await experimentChart.press("ArrowRight");
+    visitedReadouts.add(await page.getByRole("status").filter({ hasText: /Observed|Forecast/ }).last().textContent());
+  }
+  assert.ok([...visitedReadouts].some(value => /Observed.*Forecast/.test(value)), "An overlapping date must show both actual and predicted values");
+  assert.ok(visitedReadouts.size > 40, "Keyboard inspection must not get stuck on overlapping dates");
+  await screenshot(page, "forecast-history-desktop.png");
+
+  // A delayed response for an old selection must not overwrite a newer run.
+  await page.route("**/api/forecast", async route => {
+    const payload = route.request().postDataJSON();
+    const result = await route.fetch();
+    if (payload.origin === "2024-09-01") await new Promise(resolve => setTimeout(resolve, 350));
+    await route.fulfill({ response: result }).catch(() => {});
+  });
+  await page.getByLabel("Forecast origin date", { exact: true }).fill("2024-09-01");
+  await page.getByRole("button", { name: "Run forecast", exact: true }).click();
+  await page.getByLabel("Forecast origin date", { exact: true }).fill("2025-09-01");
+  await page.getByRole("button", { name: "Run forecast", exact: true }).click();
+  await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).locator('time[datetime="2025-09-01"]').waitFor();
+  await new Promise(resolve => setTimeout(resolve, 450));
+  assert.equal(await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).locator("time").getAttribute("datetime"), "2025-09-01");
+  await page.unroute("**/api/forecast");
+
+  if (process.env.TEST_MODEL_SERVICE === "1") {
+    for (const model of ["autoets", "autoarima"]) {
+      await page.getByLabel("Forecast model", { exact: true }).selectOption(model);
+      const modelResponse = page.waitForResponse(response => response.url().includes("/api/forecast") && response.request().method() === "POST");
+      await page.getByRole("button", { name: "Run forecast", exact: true }).click();
+      const serviceResponse = await modelResponse;
+      assert.equal(serviceResponse.status(), 200, `${model}: ${await serviceResponse.text()}`);
+      await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).waitFor();
+      assert.match(await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).textContent(), new RegExp(model));
+    }
+  }
+
+  // Errors are explicit; choosing Chronos must never display a baseline result.
+  expectedForecastFailure = true;
+  await page.route("**/api/forecast", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Chronos-2 test service unavailable" }) }));
+  await page.getByLabel("Forecast model", { exact: true }).selectOption("chronos-2");
+  await page.getByRole("button", { name: "Run forecast", exact: true }).click();
+  await page.getByRole("alert").filter({ hasText: "Chronos-2 test service unavailable" }).waitFor();
+  assert.equal(await page.getByLabel("Selected-origin forecast evaluation", { exact: true }).count(), 0);
+  await page.unroute("**/api/forecast");
+  expectedForecastFailure = false;
+  await page.getByRole("button", { name: "Reset to published view", exact: true }).click();
+  assert.equal(await page.getByLabel("Forecast origin date", { exact: true }).inputValue(), oldOrigin);
+  assert.equal(await page.getByLabel("Forecast model", { exact: true }).inputValue(), "seasonal-naive");
+  assert.equal(await page.getByRole("alert").filter({ hasText: "Chronos-2 test service unavailable" }).count(), 0);
+
   await visit(page, "/notes/recession-rate-distortion");
   assert.ok(await page.locator(".katex").count() > 0, "The essay's equations must render");
   await desktop.close();
@@ -112,11 +200,24 @@ try {
   await mobilePage.locator('svg[tabindex="0"]').tap();
   await mobilePage.getByRole("status").filter({ hasText: /Observed|Forecast/ }).waitFor();
   await screenshot(mobilePage, "chart-mobile.png");
+  await visit(mobilePage, "/data/co2-mauna-loa");
+  await mobilePage.getByRole("button", { name: "5Y", exact: true }).click();
+  await mobilePage.locator('svg[tabindex="0"]').scrollIntoViewIfNeeded();
+  const touchOrigin = await mobilePage.getByLabel("Forecast origin date", { exact: true }).inputValue();
+  const touchLine = await mobilePage.locator('[data-forecast-origin="true"] line').boundingBox();
+  const touchChart = await mobilePage.locator('svg[tabindex="0"]').boundingBox();
+  const touchSession = await mobile.newCDPSession(mobilePage);
+  await touchSession.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: touchLine.x, y: touchLine.y + 10 }] });
+  for (let step = 1; step <= 8; step++) await touchSession.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: touchLine.x - (touchLine.x - touchChart.x) * 0.4 * step / 8, y: touchLine.y + 10 }] });
+  await touchSession.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  assert.ok(await mobilePage.getByLabel("Forecast origin date", { exact: true }).inputValue() < touchOrigin, "Touch dragging must change the forecast origin");
+  await screenshot(mobilePage, "forecast-history-mobile.png");
+
   await mobilePage.setViewportSize({ width: 320, height: 720 });
   await checkWidth(mobilePage);
   await mobile.close();
   assert.deepEqual(errors, [], "No browser or hydration errors should occur");
-  console.log("Browser smoke passed: charts, search, keyboard/touch, table, exports, themes, responsive layout, and rendered math.");
+  console.log("Browser smoke passed: four datasets, historical origin mouse/touch drag, model selection, comparisons, request cancellation, errors, exports, themes, responsive layout, and math.");
 } finally {
   await browser.close();
 }

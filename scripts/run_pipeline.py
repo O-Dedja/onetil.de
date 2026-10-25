@@ -24,9 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 
 from onetil_engine.acquisition.co2 import Co2Source
-from onetil_engine.acquisition.earthquakes import EarthquakeSource
 from onetil_engine.acquisition.electricity import GermanyElectricityDemandSource
-from onetil_engine.acquisition.geomagnetic import GeomagneticKpSource
 from onetil_engine.acquisition.nile import NileWaterLevelSource
 from onetil_engine.acquisition.sunspots import SunspotSource
 from onetil_engine.forecasting.chronos2 import Chronos2Forecaster
@@ -74,22 +72,7 @@ DATASETS = [
         "mase_season_length": 12,
         "horizon": 12,
     },
-    {
-        "source": GeomagneticKpSource(),
-        "forecaster_candidates": [NaiveDriftForecaster(frequency="daily")],
-        "title": "Geomagnetic activity (Kp index)",
-        "summary": "Daily descriptive mean of eight NOAA planetary Kp readings; a quasi-logarithmic activity index.",
-        "mase_season_length": 1,
-        "horizon": 14,
-    },
-    {
-        "source": EarthquakeSource(),
-        "forecaster_candidates": [NaiveDriftForecaster(frequency="daily")],
-        "title": "Reported earthquakes, M2.5+",
-        "summary": "Daily M2.5+ events in the USGS catalogue. Global reporting completeness varies by region and magnitude.",
-        "mase_season_length": 1,
-        "horizon": 14,
-    },
+
 ]
 
 

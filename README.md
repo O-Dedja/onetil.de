@@ -9,8 +9,10 @@ source → accumulated raw history → model input → holdout evaluation → pu
 ```
 
 The site reads versioned artifacts; it never fits models in the visitor's
-browser or launches Python inside a Cloudflare Worker. The Python engine runs
-separately in GitHub Actions. A successful data refresh requires a new website
+browser or launches Python inside a Cloudflare Worker. Scheduled published forecasts run in GitHub Actions. Interactive Chronos-2 and
+automated statistical models use the authenticated Python inference service.
+Visitors can choose a historical origin and compare the selected model against
+the observations that followed it, without feeding those outcomes to the model. A successful data refresh requires a new website
 build to reach readers. See [deployment](docs/deployment.md) for the complete
 Cloudflare setup, including the refresh-to-deployment connection.
 
@@ -26,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-The checked-in registry provides six series without credentials or live network
+The checked-in registry provides four series without credentials or live network
 calls. MDX notes compile before development/build commands; after editing a note
 in an already running dev session, restart the server or run
 `node scripts/build-notes.mjs` from `web`.
@@ -58,11 +60,9 @@ install-latest step. No deployment credentials are needed to build or test.
 | Sunspot number | SILSO, Royal Observatory of Belgium | daily |
 | Atmospheric CO2 | NOAA Global Monitoring Laboratory | monthly |
 | Germany electricity demand | Our World in Data / Ember | monthly |
-| Planetary Kp index | NOAA Space Weather Prediction Center | daily descriptive mean of complete three-hourly readings |
-| Reported M2.5+ earthquakes | USGS catalogue | daily counts over complete UTC days |
 | Nile annual minimum water level | historical Roda gauge record, AD 622–1284 | annual archive, no current forecast |
 
-Five active adapters are scheduled every six hours in
+Three active adapters are scheduled every six hours in
 `.github/workflows/refresh-data.yml`. The Nile is retained as a historical
 archive, and is only refetched with `--include-archives`. Source retrieval date
 and last observation date are distinct. An upstream feed can lag or fail;
@@ -80,15 +80,36 @@ other successful refreshes are committed, and the run still fails visibly.
 Deployment also listens to the refresh workflow's completion, because commits
 created with GitHub's `GITHUB_TOKEN` do not trigger another push workflow.
 
+## Interactive forecasting
+
+On a dataset page, choose a model and move the forecast origin with the vertical
+chart handle, the date field, or the observation slider. Choose the horizon and
+press **Run forecast**. The observed series stays visible after the origin;
+comparison scores use only dates where the selected forecast and later actual
+observations overlap. The published forecast and its backtest remain separate.
+
+Naive drift and seasonal-naive run in the Worker without additional services.
+Seasonal-naive is offered only where a fixed season is specified. Amazon’s
+pretrained Chronos-2, experimental AutoETS and AutoARIMA use the Python service.
+An unavailable selected model reports an error; it is never replaced silently.
+
+See [local inference service](docs/forecast-service.md) and
+[Cloudflare Containers deployment](docs/forecast-cloudflare.md). Run the service
+locally, set `FORECAST_SERVICE_URL=http://127.0.0.1:8000` in `web/.env.local`, then
+restart the web dev server. The service URL and access token are server-only.
+For production, deploy the model container and bind its URL and matching secret
+to the existing frontend Worker. Building the website alone cannot create the
+separate inference runtime or download the pretrained model.
+
 ## Forecasts and honesty
 
-Solid lines connect recorded observations. Dashed lines mark the published
-forecast, anchored at the final observation. The shaded band is the model's
+Solid lines connect recorded observations. Dashed lines mark the published forecast or the explicitly selected experiment,
+anchored at its stated origin. The shaded band is the model's
 nominal 80% prediction interval; it is not a guarantee of 80% empirical coverage.
 Full downloads retain original resolution; chart lines may be downsampled.
 
 Seasonal-naive is used for CO2 and electricity, naive-with-drift for nonseasonal
-feeds. Installing the optional `engine[chronos]` extra enables Chronos candidates
+series. Installing the optional `engine[chronos]` extra enables Chronos candidates
 where configured; deployment does not install that heavy extra. A published
 model is evaluated on a single fixed-origin holdout of actual observed dates.
 Missing calendar points may be forward-filled for model input only, never

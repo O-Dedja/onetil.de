@@ -23,8 +23,10 @@ investigating runtime failures.
 
 For a manual deployment from an authenticated machine, `cd web && npm ci && npm
 run deploy` performs the same build and upload. Build-time notes compilation is
-included in the scripts. No Python runtime, model cache, data-source credentials,
-R2 bucket, or response-store Worker is required to serve this site.
+included in the scripts. No Python runtime, model cache, data-source credentials, R2 bucket, or
+response-store Worker is required to serve the pages and lightweight baselines.
+Interactive Chronos-2, AutoETS and AutoARIMA require the separate inference
+service described below.
 
 ## Deployment after scheduled refresh
 
@@ -61,9 +63,29 @@ pipeline on an unrelated machine cannot update the already deployed bundle.
 
 The charts show published forecasts alongside the model, vintage, quantiles,
 and held-out evaluation that produced them. `GET /api/forecast?id=sunspots`
-returns that same published artifact. `POST /api/forecast` returns 405: Workers
-cannot start the former Python child process, and an unscored interactive model
-must not be presented as the evaluated published forecast.
+returns the published results. `POST /api/forecast` accepts a dataset id, selected
+model, observed cutoff date, and horizon. The server selects only that dataset’s
+observations through the cutoff; later actuals are reserved for scoring. Native
+drift and seasonal-naive execute within the Worker. Chronos-2 and automated
+statistical models are sent to the authenticated Python service. Experimental
+scores are computed from the returned forecast and later actuals, never copied
+from the published model’s backtest.
+
+## Interactive model hosting
+
+The actual pretrained Amazon Chronos-2 model needs PyTorch, which cannot run in
+the JavaScript Worker. [The service guide](forecast-service.md) contains the
+Python HTTP API and Docker image. [The Cloudflare Containers guide](forecast-cloudflare.md)
+provides a separate model Worker and container, hosted in the same Cloudflare
+account without changing the website’s custom domain.
+
+Deploy the model service, verify its authenticated `/ready` and a real Chronos-2
+forecast request, then configure the existing web Worker with server-only
+`FORECAST_SERVICE_URL` and matching secret `FORECAST_SERVICE_TOKEN`. The source
+`keep_vars: true` preserves dashboard variables across deploys; secrets persist
+through Cloudflare’s secret bindings. Without a configured and healthy backend,
+Chronos-2 reports an explicit availability error. A website push by itself does
+not provision the model container or establish pretrained inference readiness.
 
 ## Validate before upload
 

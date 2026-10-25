@@ -1,6 +1,7 @@
 import { getSeries } from "@/lib/data";
+import { ForecastError, assertSameOrigin, interactiveForecast, parseForecastRequest, requestModelService } from "@/lib/forecasting";
 
-/** Published forecasts only: the same model, vintage, and scores shown on the site. */
+/** The published forecast remains available alongside separate interactive experiments. */
 export async function GET(request: Request) {
   const id = new URL(request.url).searchParams.get("id");
   if (!id || id.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
@@ -21,9 +22,46 @@ export async function GET(request: Request) {
   });
 }
 
-export async function POST() {
-  return Response.json(
-    { error: "On-demand forecasting is unavailable. Use GET /api/forecast?id=<dataset> for the published forecast and its evaluation." },
-    { status: 405, headers: { Allow: "GET" } },
-  );
+/** Read a tiny request envelope; observations are never accepted from visitors. */
+async function readRequest(request: Request): Promise<unknown> {
+  if (!request.headers.get("content-type")?.includes("application/json")) throw new ForecastError("Use an application/json request body", 415);
+  const reader = request.body?.getReader();
+  if (!reader) throw new ForecastError("A forecast request is required");
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      length += part.value.byteLength;
+      if (length > 16_384) {
+        await reader.cancel();
+        throw new ForecastError("Forecast request is too large", 413);
+      }
+      chunks.push(part.value);
+    }
+    const bytes = new Uint8Array(length);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch (error) {
+    if (error instanceof ForecastError) throw error;
+    throw new ForecastError("A valid JSON forecast request is required");
+  } finally { reader.releaseLock(); }
+}
+
+export async function POST(request: Request) {
+  try {
+    assertSameOrigin(request);
+    const input = parseForecastRequest(await readRequest(request));
+    const series = await getSeries(input.id);
+    if (!series) throw new ForecastError("Dataset not found", 404);
+    const result = await interactiveForecast(series, input, requestModelService);
+    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    return Response.json(
+      { error: error instanceof ForecastError ? error.message : "Unable to generate this forecast" },
+      { status: error instanceof ForecastError ? error.status : 502, headers: { "Cache-Control": "no-store" } },
+    );
+  }
 }

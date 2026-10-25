@@ -26,3 +26,8 @@
   display: inline-block;
   line-height: 1;
 }
+
+@media (max-width: 400px) {
+  .label { display: none; }
+  .toggleBtn { min-height: 32px; padding-inline: var(--space-2); }
+}

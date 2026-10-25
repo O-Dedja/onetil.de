@@ -2,10 +2,10 @@
  * The contract between the Python engine and the website.
  *
  * The engine (`engine/onetil_engine/contracts.py`) writes JSON files
- * matching `SeriesArtifact` to `data/registry/<id>.json`. The website
- * only ever reads that directory — it never calls a model or fetches
- * a source directly. This is the one seam in the system: change what
- * happens upstream of it freely, as long as the shape on disk holds.
+ * matching `SeriesArtifact` to `data/registry/<id>.json`. Published pages read the bundled artifacts. Interactive forecasts use a
+ * separate API contract that selects training data through a historical
+ * origin and can call the authenticated Python model service. Source
+ * acquisition remains separate from visitor requests.
  *
  * Keep the two definitions in sync by hand. A schema validator (e.g.
  * JSON Schema generated from one side) is a reasonable future upgrade

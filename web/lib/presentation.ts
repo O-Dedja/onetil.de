@@ -2,11 +2,9 @@ import type { SeriesArtifact } from "./types";
 
 const categories: Record<string, string> = {
   sunspots: "Sun & space",
-  "geomagnetic-kp-index": "Sun & space",
   "co2-mauna-loa": "Atmosphere",
   "nile-water-level": "Water",
   "germany-electricity-demand": "Energy",
-  "earthquakes-m2-5": "Earth",
 };
 
 export function categoryFor(id: string): string {

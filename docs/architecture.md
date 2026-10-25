@@ -47,10 +47,7 @@ and merges newly fetched points into it by date, new values winning
 on overlap (a source finalizing a provisional reading should be
 reflected, not shadowed by what was recorded first).
 
-The five active adapters are sunspots, CO2, Germany electricity demand,
-planetary Kp, and reported M2.5+ earthquakes. New Kp and earthquake adapters
-exclude incomplete UTC days; old retained daily summaries explicitly disclose
-that their original intraday completeness cannot be reconstructed.
+The three active adapters are sunspots, CO2, and Germany electricity demand.
 
 The Nile record is an immutable annual archive, AD 622–1284. It is not a
 monthly live feed and has no current forecast. Scheduled refreshes retain
@@ -75,8 +72,7 @@ that doesn't raise `ImportError`. This is what makes "forecast with
 Chronos-2, with no code change required when it becomes available"
 literally true rather than aspirational: install the `chronos` extra
 anywhere this runs, and datasets with a configured Chronos candidate can
-use it. Kp and earthquake candidates remain statistical baselines; the Nile
-has none. Selection falls back only on missing optional dependencies, not on
+use it. The Nile has no current published forecast. Selection falls back only on missing optional dependencies, not on
 arbitrary model failures. The same selected model is used for the published
 forecast and its holdout evaluation.
 
@@ -117,7 +113,7 @@ observation, and the forecast vintage remain visible as separate dates.
 ## Scheduling and publication
 
 `.github/workflows/refresh-data.yml` runs `scripts/run_pipeline.py` every six
-hours. There is no queue, bespoke orchestrator, or database. Five active
+hours. There is no queue, bespoke orchestrator, or database. Three active
 adapters on one schedule fit GitHub Actions; different per-source cadences,
 retries, or failure alerting could justify a dedicated scheduler later.
 
@@ -227,3 +223,25 @@ No version negotiation between `web/` and `engine/` yet — one
 `SeriesArtifact` shape, one implicit version. If the contract ever
 needs a breaking change, add a top-level `schemaVersion` field
 *before* making it, not after.
+
+
+## Interactive historical forecasts
+
+Published artifacts remain reproducible snapshots. The interactive chart is a
+separate experiment: the visitor selects a model, a cutoff observation and a
+horizon. `POST /api/forecast` reads the dataset on the server and selects only
+observations through that cutoff. Caller-provided observations are rejected;
+actual outcomes after the cutoff remain available for the chart and scoring.
+Changing those later outcomes cannot change a model’s prediction.
+
+The Worker computes the small drift and seasonal-naive baselines. The Python
+service runs Amazon’s pretrained Chronos-2 and the experimental ETS/ARIMA
+implementations. The service retains and reuses one model per process, caps
+context and concurrency, and authenticates public requests. No unavailable
+selected model is silently replaced by a baseline. Response metadata states the
+actual model, cutoff, retained context, fills, and comparison count. Interactive
+scores never reuse the published model’s backtest.
+
+See [forecast service](forecast-service.md) and [Cloudflare Containers](forecast-cloudflare.md)
+for deployment. A local HTTP health check is distinct from loading the official
+weights and successfully running pretrained inference.

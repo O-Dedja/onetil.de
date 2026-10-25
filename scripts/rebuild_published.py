@@ -57,36 +57,6 @@ def retained_source(dataset_id: str) -> RawSeries:
                 "https://raw.githubusercontent.com/cran/longmemo/master/man/NileMin.Rd. No new source fetch."
             ),
         )
-    if dataset_id in {"earthquakes-m2-5", "geomagnetic-kp-index"}:
-        # One-time conservative removal of legacy partial-day boundaries.
-        # The marker ensures reruns never trim another day from the archive.
-        if "Legacy rolling-feed snapshot:" not in (provenance.missing_value_treatment or ""):
-            first, retrieval_day = points[0].date, provenance.retrieved_at[:10]
-            points = [point for point in points if first < point.date < retrieval_day]
-            provenance = replace(
-                provenance, missing_value_treatment=(
-                    "Legacy rolling-feed snapshot: first boundary day and retrieval day omitted "
-                    "because coverage may be partial. Full daily completeness of retained legacy "
-                    "values cannot be independently verified. No new source fetch."
-                ),
-            )
-        if dataset_id == "earthquakes-m2-5":
-            provenance = replace(
-                provenance, dataset_name="Daily reported M2.5+ earthquakes in the USGS catalogue",
-                transformation=(
-                    "event timestamps aggregated to a daily count, magnitude >= 2.5; not a uniform "
-                    "global census: reporting completeness varies by region and magnitude"
-                ),
-            )
-        else:
-            provenance = replace(
-                provenance, units="Kp (0–9 quasi-logarithmic index)",
-                transformation=(
-                    "Arithmetic mean of available three-hour Kp indices per day in legacy snapshot; "
-                    "descriptive summary, not an official daily Kp index. Eight-reading completeness "
-                    "cannot be independently verified for retained legacy values."
-                ),
-            )
     return RawSeries(observations=points, provenance=provenance)
 
 

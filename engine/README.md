@@ -25,8 +25,8 @@ pip install -e ".[openai]"    # openai SDK
 
 - `contracts.py` — the data contract, mirrored by hand in
   `../web/lib/types.ts`.
-- `acquisition/` — `DataSource` protocol; five active sources
-  (`sunspots.py`, `co2.py`, `electricity.py`, `geomagnetic.py`, `earthquakes.py`),
+- `acquisition/` — `DataSource` protocol; three active sources
+  (`sunspots.py`, `co2.py`, `electricity.py`),
   the annual Nile archive (`nile.py`), plus
   `synthetic_fixture.py`, kept only as a fast/deterministic test
   double (see docs/architecture.md).
@@ -68,12 +68,6 @@ the earlier adapter incorrectly mapped calendar years to month indices.
 It has no current forecast and scheduled refreshes retain it. Use
 `python ../scripts/run_pipeline.py --include-archives` only to deliberately
 refetch historical sources.
-
-NOAA Kp summaries require eight three-hour readings for each complete UTC
-day. USGS earthquake counts omit the partial rolling boundary and current
-day; catalogue completeness varies geographically. Retained older snapshots
-have a provenance warning because their underlying intraday observations
-cannot be independently verified.
 
 AutoETS and AutoARIMA are experimental in-house implementations with
 approximate intervals, not validated replacements for full state-space or

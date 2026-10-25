@@ -1,7 +1,7 @@
 name: CI
 
-# Pull-request gating only: fast, deterministic, no live network
-# calls. Every acquisition adapter's parsing logic is covered by
+# Pull-request gating: no live data-source calls. The Chronos job
+# downloads public model weights and exercises real pretrained inference. Every acquisition adapter's parsing logic is covered by
 # mocked-HTTP unit tests in the engine job below, which is what
 # actually exercises the code that talks to SILSO/NOAA/USGS — real
 # live calls to those sources belong to refresh-data.yml's own
@@ -56,3 +56,39 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
+
+  chronos:
+    name: Chronos-2 (real pretrained inference)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HOME: /tmp/onetil-huggingface
+      CHRONOS_CPU_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e './engine[chronos,dev]'
+      - name: Model adapter and authenticated HTTP regression tests
+        run: python -m pytest -q engine/tests/test_chronos2.py engine/tests/test_service.py
+      - name: Download official weights and execute pretrained forecasting
+        run: python scripts/check_chronos.py
+
+
+  forecast-gateway:
+    name: Forecast container gateway
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: forecast-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: forecast-worker/package-lock.json
+      - run: npm ci
+      - run: npm run check

@@ -1,0 +1,19 @@
+# Build from repository root: docker build -f Dockerfile.forecast -t onetil-forecast .
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    CHRONOS_DEVICE=cpu CHRONOS_CPU_THREADS=4 \
+    CHRONOS_MODEL_PATH=/models/chronos-2 CHRONOS_LOCAL_FILES_ONLY=1
+WORKDIR /app
+COPY engine /app/engine
+# CPU-only Torch avoids downloading unused CUDA libraries. TLS and package
+# integrity verification remain enabled. Same versions used for local validation.
+RUN pip install --no-cache-dir torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir '/app/engine[chronos]'
+# Optionally supply an immutable official Hub commit hash for repeatable weights.
+ARG CHRONOS_REVISION=main
+RUN python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='amazon/chronos-2', revision='${CHRONOS_REVISION}', local_dir='/models/chronos-2')"
+RUN useradd --create-home --uid 10001 forecast
+USER forecast
+EXPOSE 8000
+# A token is required for this non-loopback binding. Supply it at runtime.
+ENTRYPOINT ["python", "-m", "onetil_engine.service", "--host", "0.0.0.0", "--preload"]

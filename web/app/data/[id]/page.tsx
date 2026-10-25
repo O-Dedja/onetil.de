@@ -51,7 +51,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           Source retrieved <time dateTime={provenance.retrievedAt}>{formatDate(provenance.retrievedAt)}</time> · {provenance.frequency}
         </p>
         {historical ? (
-          <p className={styles.contextNote}>Historical record, AD 622–1284. This archive has no current forecast and describes no present-day river conditions.</p>
+          <p className={styles.contextNote}>Historical record, AD 622–1284. This archive has no current published forecast and describes no present-day river conditions. Use the model controls below to test forecasts within the historical record.</p>
         ) : forecastEnd ? (
           <p className={styles.contextNote}>Published forecast through {formatDate(forecastEnd.date)}, fitted at the last observation date shown above. Retrieval time and observation time are distinct; a recent retrieval does not guarantee a recent measurement.</p>
         ) : null}
@@ -64,11 +64,12 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           forecast={series.forecast}
           unit={provenance.units}
           seriesLabel={series.title}
+          datasetId={series.id}
           frequency={provenance.frequency}
           forecastMeta={forecastMeta}
         />
-        {["sunspots", "earthquakes-m2-5", "geomagnetic-kp-index"].includes(series.id) && (
-          <p className={styles.modelNote}>This statistical baseline is unconstrained. Its interval can extend beyond physical bounds; a negative bound is model uncertainty, not a possible negative measurement.{series.id === "earthquakes-m2-5" ? " These are aggregate catalogue counts, not predictions of individual earthquakes." : ""}</p>
+        {series.id === "sunspots" && (
+          <p className={styles.modelNote}>This statistical baseline is unconstrained. Its interval can extend beyond physical bounds; a negative bound is model uncertainty, not a possible negative measurement.</p>
         )}
       </section>
 
@@ -76,7 +77,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
       {evaluation && evaluation.length > 0 && forecastMeta && (
         <section className={styles.evalSection}>
           <div className={styles.sectionHeaderRow}>
-            <h2 className={styles.sectionTitle}>Backtest & Calibration</h2>
+            <h2 className={styles.sectionTitle}>Published forecast backtest</h2>
             <span className={styles.evalMethod}>
               {forecastMeta.evaluationMethodology ?? "Held-out evaluation"}
             </span>

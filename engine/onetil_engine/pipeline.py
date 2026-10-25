@@ -106,20 +106,6 @@ def run_pipeline(
     )
     model_input, fill_note = fill_calendar_gaps(observations, raw.provenance.frequency)
     provenance = raw.provenance
-    if history_path and source.id in {"earthquakes-m2-5", "geomagnetic-kp-index"}:
-        # Earlier versions retained daily summaries without enough source
-        # detail to verify complete days. A successful new fetch cannot verify
-        # older days outside that feed's rolling coverage window.
-        retained = [point for point in observations if point.date < fresh[0].date]
-        if retained:
-            provenance = replace(
-                provenance,
-                missing_value_treatment=(
-                    (provenance.missing_value_treatment or "")
-                    + "; older accumulated daily summaries retained; complete-day coverage "
-                    "of legacy readings cannot be independently verified"
-                ),
-            )
     if len(model_input) != len(observations):
         provenance = replace(
             provenance,

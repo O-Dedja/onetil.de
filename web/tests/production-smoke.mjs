@@ -41,14 +41,36 @@ test("forecast endpoint rejects missing, unsafe and unknown dataset ids", async 
   assert.equal((await fetch(new URL("/api/forecast?id=does-not-exist", base))).status, 404);
 });
 
-test("forecast endpoint never launches an on-demand model", async () => {
+test("interactive forecasts use a selected historical origin and compare later actuals", async () => {
+  const published = JSON.parse(await readFile(new URL("../../data/registry/co2-mauna-loa.json", import.meta.url), "utf8"));
+  const origin = published.observations[100].date;
   const response = await fetch(new URL("/api/forecast", base), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "chronos-2", observations: [] }),
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: published.id, model: "naive-drift", origin, horizon: 6 }),
   });
-  assert.equal(response.status, 405);
-  assert.equal(response.headers.get("allow"), "GET");
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.model, "naive-drift");
+  assert.equal(result.origin, origin);
+  assert.equal(result.training.end, origin);
+  assert.equal(result.training.count, 101);
+  assert.equal(result.forecast.length, 6);
+  assert.ok(result.forecast.every(point => point.date > origin));
+  assert.equal(result.comparison.count, 6);
+  assert.ok(result.evaluation.some(metric => metric.metric === "coverage"));
+});
+
+test("interactive endpoint rejects data injection, invalid models, origins and cross-site requests", async () => {
+  const valid = { id: "co2-mauna-loa", model: "naive-drift", origin: "2000-01-01", horizon: 6 };
+  const send = (body, headers = {}) => fetch(new URL("/api/forecast", base), {
+    method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body),
+  });
+  assert.equal((await send({ ...valid, observations: [] })).status, 400);
+  assert.equal((await send({ ...valid, model: "invented" })).status, 400);
+  assert.equal((await send({ ...valid, horizon: 121 })).status, 400);
+  assert.equal((await send({ ...valid, origin: "2000-01-15" })).status, 422);
+  assert.equal((await send({ ...valid, id: "does-not-exist" })).status, 404);
+  assert.equal((await send(valid, { Origin: "https://other.example" })).status, 403);
 });
 
 test("unknown pages return a real 404", async () => {

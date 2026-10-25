@@ -24,12 +24,6 @@ forecast dates are relative to the last observation, not to today's date.
   seasonal residual variance, the second uses two. The earlier formula
   incorrectly added an extra variance at every horizon. Published seasonal
   forecasts and scores were recomputed using the corrected formula.
-- **Kp and earthquakes:** retained legacy snapshots omit the first rolling
-  boundary day and the retrieval date because those daily summaries can be
-  partial. Their provenance explicitly warns that the remaining intraday
-  completeness cannot be independently verified. New adapters enforce full
-  UTC days. Kp daily averaging is descriptive; earthquake catalogue
-  completeness varies by geography and magnitude.
 - **Evaluation:** the published model and scored model are identical.
   Scores use one fixed-origin holdout, and only actual observed dates enter
   the loss and coverage metrics. MASE is a training-scale comparison, not a
@@ -42,7 +36,7 @@ reconverting corrected Nile years or repeatedly trimming legacy boundaries.
 Repeated runs retain acquisition timestamps and do not request network
 access. A refresh with real upstream observations remains a separate action.
 
-The scheduled pipeline now includes all five active published datasets. It
+The scheduled pipeline now includes all three active published datasets. It
 retains the Nile archive unless `--include-archives` is explicitly requested.
 One failed live source cannot prevent other successful sources from being
 committed; the workflow still reports failure for operator visibility.

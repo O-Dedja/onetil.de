@@ -50,8 +50,10 @@ export default function Colophon() {
             <strong>The Python Engine (<code>onetil_engine</code>)</strong>:
             Fetches observations from documented public sources, accumulates history in
             CSV files, and evaluates forecasts against held-out observations. Published
-            forecasts use statistical baselines, with optional Chronos-2 support in the
-            engine. The model and evaluation method accompany each series.
+            forecasts carry their model and evaluation method. Interactive forecasts
+            can use Amazon’s pretrained Chronos-2 through the Python inference service,
+            or a selected statistical model. Only observations through the chosen
+            forecast origin enter the model; later observations remain available for comparison.
           </li>
           <li>
             <strong>The Web Portal (Next.js + TypeScript)</strong>:

@@ -1,37 +1,15 @@
-"""Run one engine forecaster for the web API."""
+"""Run the same validated forecasting request used by the HTTP service on stdin."""
 
 from __future__ import annotations
 
 import json
 import sys
 
-from onetil_engine.contracts import ObservationPoint
-from onetil_engine.forecasting import (
-    AutoARIMAForecaster,
-    AutoETSForecaster,
-    Chronos2Forecaster,
-    NaiveDriftForecaster,
-    SeasonalNaiveForecaster,
-)
+from onetil_engine.service import run_forecast
 
 
 def main() -> None:
-    request = json.load(sys.stdin)
-    observations = [ObservationPoint(**point) for point in request["observations"]]
-    frequency = request["frequency"]
-    model = request["model"]
-    forecasters = {
-        "chronos-2": Chronos2Forecaster(),
-        "autoets": AutoETSForecaster(frequency=frequency),
-        "autoarima": AutoARIMAForecaster(frequency=frequency),
-        "seasonal-naive": SeasonalNaiveForecaster(frequency=frequency),
-        "naive-drift": NaiveDriftForecaster(frequency=frequency),
-    }
-    if model not in forecasters:
-        raise ValueError(f"Unknown forecasting model: {model}")
-
-    forecast = forecasters[model].forecast(observations, int(request["horizon"]), (0.1, 0.5, 0.9))
-    print(json.dumps({"model": model, "forecast": [point.__dict__ for point in forecast]}))
+    print(json.dumps(run_forecast(json.load(sys.stdin)), allow_nan=False))
 
 
 if __name__ == "__main__":
@@ -39,4 +17,4 @@ if __name__ == "__main__":
         main()
     except Exception as error:
         print(str(error), file=sys.stderr)
-        raise
+        raise SystemExit(1) from error
