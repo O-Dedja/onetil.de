@@ -36,7 +36,7 @@ jobs:
       - name: Compute missing forecasts without refitting unchanged checkpoints
         id: forecast
         continue-on-error: true
-        run: python scripts/precompute_forecasts.py --max-chronos-runs 160 --max-seconds 1500
+        run: python scripts/precompute_forecasts.py --max-chronos-runs 256 --max-seconds 1500
       - name: Publish completed results
         if: ${{ !cancelled() && steps.forecast.outcome != 'skipped' }}
         run: |

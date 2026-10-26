@@ -26,3 +26,9 @@ Until the first successful GitHub model computation, Chronos is marked pending;
 no statistical forecast is presented as a Chronos result. Actual local AutoETS
 and AutoARIMA forecasts are included. A failed model run retains independently
 successful results and reports failure in Actions.
+
+
+The recent grid contains monthly checkpoints over five years, plus the latest
+observation. Older history retains a sparse spread of checkpoints. Annual
+archives retain annual dates; monthly measurements are never invented. Stable
+calendar anchors let subsequent runs reuse the existing model computations.

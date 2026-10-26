@@ -73,16 +73,16 @@ def prefix_hashes(frequency: str, observations: list[ObservationPoint], origins:
 
 def select_origins(
     observations: list[ObservationPoint], frequency: str, *, historical_count: int = 12,
-    recent_quarters: int = 21, annual_recent: int = 10, min_training: int = MIN_TRAINING,
+    recent_months: int = 61, annual_recent: int = 10, min_training: int = MIN_TRAINING,
 ) -> list[str]:
     """Stable calendar checkpoints plus the latest available observation.
 
-    Twelve widely spaced historical checkpoints and quarterly checkpoints over
+    Twelve widely spaced historical checkpoints and monthly checkpoints over
     roughly five recent years keep CPU use and the published bundle bounded.
     Annual archives use their last ten observations. Calendar anchoring prevents
     appending one day from invalidating every historical checkpoint.
     """
-    if min_training < 3 or historical_count < 2 or recent_quarters < 1 or annual_recent < 1:
+    if min_training < 3 or historical_count < 2 or recent_months < 1 or annual_recent < 1:
         raise ValueError("invalid checkpoint-grid settings")
     if len(observations) < min_training:
         return []
@@ -104,10 +104,10 @@ def select_origins(
     if frequency == "annual":
         selected.update(dates[max(first_index, len(dates) - annual_recent):])
     else:
-        quarter = date(last.year, ((last.month - 1) // 3) * 3 + 1, 1)
-        for step in range(recent_quarters):
+        month = date(last.year, last.month, 1)
+        for step in range(recent_months):
             try:
-                at_or_before(add_months(quarter, -3 * step))
+                at_or_before(add_months(month, -step))
             except ValueError:
                 break
     return sorted(selected)
