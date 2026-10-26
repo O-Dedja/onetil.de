@@ -47,7 +47,7 @@ try {
   await visit(page, "/");
   await checkWidth(page);
   const total = await page.locator("main article").count();
-  assert.equal(total, 4, "Only the four requested series must be published");
+  assert.equal(total, 5, "The five selected series must be published");
   await page.getByRole("button", { name: /^Atmosphere/ }).click();
   assert.equal(await page.locator("main article").count(), 1);
   await page.getByRole("button", { name: /^All / }).click();
@@ -63,7 +63,7 @@ try {
     assert.equal((await page.request.get(new URL(`/api/forecast?id=${removed}`, base).href)).status(), 404);
   }
 
-  for (const id of ["sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand"]) {
+  for (const id of ["sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand", "rhine-kaub-water-level"]) {
     await visit(page, `/data/${id}`);
     await checkWidth(page);
     const paths = await page.locator("main svg path[d]").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("d")));
@@ -217,7 +217,7 @@ try {
   await checkWidth(mobilePage);
   await mobile.close();
   assert.deepEqual(errors, [], "No browser or hydration errors should occur");
-  console.log("Browser smoke passed: four datasets, historical origin mouse/touch drag, model selection, comparisons, request cancellation, errors, exports, themes, responsive layout, and math.");
+  console.log("Browser smoke passed: five datasets, historical origin mouse/touch drag, model selection, comparisons, request cancellation, errors, exports, themes, responsive layout, and math.");
 } finally {
   await browser.close();
 }

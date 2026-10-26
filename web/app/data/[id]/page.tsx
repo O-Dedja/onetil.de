@@ -50,6 +50,9 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           {lastObservation && <>Last observation <time dateTime={lastObservation.date}>{formatDate(lastObservation.date)}</time> · {formatValue(lastObservation.value)} {provenance.units}<br /></>}
           Source retrieved <time dateTime={provenance.retrievedAt}>{formatDate(provenance.retrievedAt)}</time> · {provenance.frequency}
         </p>
+        {series.id === "rhine-kaub-water-level" && (
+          <p className={styles.contextNote}>An accumulating record with {series.observations.length} complete observed days. The official rolling feed covers about one month; history accumulates with each refresh. Levels are relative to the local gauge zero, not sea level or discharge; readings below zero are possible. These provisional readings and short-record forecasts are exploratory.</p>
+        )}
         {historical ? (
           <p className={styles.contextNote}>Historical record, AD 622–1284. This archive has no current published forecast and describes no present-day river conditions. Use the model controls below to test forecasts within the historical record.</p>
         ) : forecastEnd ? (

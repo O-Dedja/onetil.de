@@ -1,3 +1,4 @@
+import rhine from "../../data/registry/rhine-kaub-water-level.json";
 import sunspots from "../../data/registry/sunspots.json";
 import co2 from "../../data/registry/co2-mauna-loa.json";
 import nile from "../../data/registry/nile-water-level.json";
@@ -6,7 +7,7 @@ import type { SeriesArtifact } from "./types";
 
 // Bundle the published registry at build time. Workers have no checkout
 // filesystem; a data-refresh commit is published by the next site build.
-const registry: SeriesArtifact[] = [sunspots, co2, nile, electricity];
+const registry: SeriesArtifact[] = [sunspots, co2, nile, electricity, rhine];
 
 export async function listSeries(): Promise<SeriesArtifact[]> {
   return [...registry].sort((a, b) => a.title.localeCompare(b.title, "en"));

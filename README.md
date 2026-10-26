@@ -28,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-The checked-in registry provides four series without credentials or live network
+The checked-in registry provides five series without credentials or live network
 calls. MDX notes compile before development/build commands; after editing a note
 in an already running dev session, restart the server or run
 `node scripts/build-notes.mjs` from `web`.
@@ -60,9 +60,10 @@ install-latest step. No deployment credentials are needed to build or test.
 | Sunspot number | SILSO, Royal Observatory of Belgium | daily |
 | Atmospheric CO2 | NOAA Global Monitoring Laboratory | monthly |
 | Germany electricity demand | Our World in Data / Ember | monthly |
+| Rhine water level at Kaub | WSV PEGELONLINE | complete daily mean gauge levels |
 | Nile annual minimum water level | historical Roda gauge record, AD 622–1284 | annual archive, no current forecast |
 
-Three active adapters are scheduled every six hours in
+Four active adapters are scheduled every six hours in
 `.github/workflows/refresh-data.yml`. The Nile is retained as a historical
 archive, and is only refetched with `--include-archives`. Source retrieval date
 and last observation date are distinct. An upstream feed can lag or fail;

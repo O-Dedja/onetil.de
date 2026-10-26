@@ -4,6 +4,7 @@ const categories: Record<string, string> = {
   sunspots: "Sun & space",
   "co2-mauna-loa": "Atmosphere",
   "nile-water-level": "Water",
+  "rhine-kaub-water-level": "Water",
   "germany-electricity-demand": "Energy",
 };
 

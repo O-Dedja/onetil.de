@@ -40,10 +40,10 @@ def test_nile_is_documented_annual_archive_without_current_forecast():
     assert artifact["forecastMeta"] is None
 
 
-def test_registry_contains_only_the_four_selected_datasets():
+def test_registry_contains_only_the_five_selected_datasets():
     assert {path.stem for path in (ROOT / "data/registry").glob("*.json")} == {
-        "sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand"
+        "sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand", "rhine-kaub-water-level"
     }
     assert {path.stem for path in (ROOT / "data/history").glob("*.csv")} == {
-        "sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand"
+        "sunspots", "co2-mauna-loa", "nile-water-level", "germany-electricity-demand", "rhine-kaub-water-level"
     }
