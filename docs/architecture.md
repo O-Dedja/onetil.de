@@ -242,7 +242,7 @@ selected model is silently replaced by a baseline. Response metadata states the
 actual model, cutoff, retained context, fills, and comparison count. Interactive
 scores never reuse the published model’s backtest.
 
-See [forecast service](forecast-service.md) and [Cloudflare Containers](forecast-cloudflare.md)
+See [forecast service](forecast-service.md) and [Cloudflare Containers](scheduled-forecasts.md)
 for deployment. A local HTTP health check is distinct from loading the official
 weights and successfully running pretrained inference.
 

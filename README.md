@@ -82,24 +82,17 @@ created with GitHub's `GITHUB_TOKEN` do not trigger another push workflow.
 
 ## Interactive forecasting
 
-On a dataset page, choose a model and move the forecast origin with the vertical
-chart handle, the date field, or the observation slider. Choose the horizon and
-press **Run forecast**. The observed series stays visible after the origin;
-comparison scores use only dates where the selected forecast and later actual
-observations overlap. The published forecast and its backtest remain separate.
+Select a model and move the forecast origin into history. The later actual
+observations remain visible for comparison. Drift and seasonal-naive run at any
+supported date. Chronos-2, AutoETS and AutoARIMA are calculated on GitHub and
+saved in `data/forecasts`; their origins snap to the available checkpoints.
+There is no model server or model-service API key required by the website.
 
-Naive drift and seasonal-naive run in the Worker without additional services.
-Seasonal-naive is offered only where a fixed season is specified. Amazon’s
-pretrained Chronos-2, experimental AutoETS and AutoARIMA use the Python service.
-An unavailable selected model reports an error; it is never replaced silently.
-
-See [local inference service](docs/forecast-service.md) and
-[scheduled model computation](docs/scheduled-forecasts.md). Run the service
-locally, set `FORECAST_SERVICE_URL=http://127.0.0.1:8000` in `web/.env.local`, then
-restart the web dev server. The service URL and access token are server-only.
-For production, deploy the model container and bind its URL and matching secret
-to the existing frontend Worker. Building the website alone cannot create the
-separate inference runtime or download the pretrained model.
+The **Compute forecasts** job runs daily, supports manual refresh, reuses
+unchanged results and publishes successful computations. Chronos appears pending
+until its first successful run. See [scheduled forecasts](docs/scheduled-forecasts.md).
+Private repositories consume the account’s included GitHub Actions allowance.
+No paid cloud resources or billing settings are enabled by this repository.
 
 ## Forecasts and honesty
 
