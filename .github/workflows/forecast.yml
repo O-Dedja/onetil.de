@@ -42,7 +42,16 @@ jobs:
         run: |
           git config user.name "onetil-bot"
           git config user.email "bot@onetil.de"
-          git add data/forecasts
+          python - <<'PYCODE'
+          import hashlib, json
+          from pathlib import Path
+          files = sorted(Path('data/forecasts').glob('*.json'))
+          digest = hashlib.sha256(b''.join(p.read_bytes() for p in files)).hexdigest()
+          target = Path('web/public/forecast-version.json')
+          target.parent.mkdir(exist_ok=True)
+          target.write_text(json.dumps({'revision': digest, 'chronosCheckpoints': sum(len(json.loads(p.read_text())['models'].get('chronos-2', {}).get('entries', [])) for p in files)}, indent=2) + '\n')
+          PYCODE
+          git add data/forecasts web/public/forecast-version.json
           if ! git diff --cached --quiet; then
             git commit -m "Update saved model forecasts"
             git pull --rebase origin master
