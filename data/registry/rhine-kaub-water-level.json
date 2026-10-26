@@ -1,0 +1,204 @@
+{
+  "id": "rhine-kaub-water-level",
+  "title": "Rhine water level at Kaub",
+  "summary": "A living river record: complete daily mean gauge levels from Germany\u2019s federal waterway observations. Provisional readings, accumulated over time.",
+  "provenance": {
+    "source": "German Federal Waterways and Shipping Administration (WSV), PEGELONLINE",
+    "datasetName": "Rhine at Kaub: daily mean gauge water level",
+    "retrievedAt": "2026-10-26T22:58:11Z",
+    "frequency": "daily",
+    "units": "cm above gauge zero",
+    "geography": "Rhine at Kaub, Germany",
+    "sourceUrl": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/measurements.json?start=P31D",
+    "transformation": "Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. Gauge height above local gauge zero, not absolute elevation or river discharge. Provisional source observations; rolling 31-day feed accumulated across refreshes.",
+    "missingValueTreatment": "Current day, partial boundary days and days with missing sample intervals excluded. DST days require their actual 23/25-hour sample counts. No observation interpolation.; model input only: forward-filled 2 missing daily point(s). Published observations contain no filled values."
+  },
+  "observations": [
+    {
+      "date": "2026-09-27",
+      "value": -0.6041666666666666
+    },
+    {
+      "date": "2026-09-29",
+      "value": 1.6875
+    },
+    {
+      "date": "2026-09-30",
+      "value": -0.78125
+    },
+    {
+      "date": "2026-10-01",
+      "value": -4.802083333333333
+    },
+    {
+      "date": "2026-10-02",
+      "value": -0.9166666666666666
+    },
+    {
+      "date": "2026-10-03",
+      "value": 8.25
+    },
+    {
+      "date": "2026-10-04",
+      "value": 7.572916666666667
+    },
+    {
+      "date": "2026-10-05",
+      "value": 6.260416666666667
+    },
+    {
+      "date": "2026-10-06",
+      "value": 1.5833333333333333
+    },
+    {
+      "date": "2026-10-07",
+      "value": 1.3229166666666667
+    },
+    {
+      "date": "2026-10-08",
+      "value": 0.9895833333333334
+    },
+    {
+      "date": "2026-10-09",
+      "value": 7.583333333333333
+    },
+    {
+      "date": "2026-10-10",
+      "value": 7.822916666666667
+    },
+    {
+      "date": "2026-10-11",
+      "value": 15.041666666666666
+    },
+    {
+      "date": "2026-10-12",
+      "value": 18.90625
+    },
+    {
+      "date": "2026-10-13",
+      "value": 19.71875
+    },
+    {
+      "date": "2026-10-14",
+      "value": 15.041666666666666
+    },
+    {
+      "date": "2026-10-15",
+      "value": 12.677083333333334
+    },
+    {
+      "date": "2026-10-16",
+      "value": 9.052083333333334
+    },
+    {
+      "date": "2026-10-18",
+      "value": 8.78125
+    },
+    {
+      "date": "2026-10-19",
+      "value": 12.885416666666666
+    },
+    {
+      "date": "2026-10-20",
+      "value": 19.239583333333332
+    },
+    {
+      "date": "2026-10-21",
+      "value": 15.145833333333334
+    },
+    {
+      "date": "2026-10-22",
+      "value": 19.0625
+    },
+    {
+      "date": "2026-10-23",
+      "value": 25.854166666666668
+    },
+    {
+      "date": "2026-10-24",
+      "value": 23.84375
+    },
+    {
+      "date": "2026-10-25",
+      "value": 31.28
+    }
+  ],
+  "illustrative": false,
+  "forecastMeta": {
+    "model": "naive-drift",
+    "modelVersion": "1.0.0",
+    "forecastHorizon": 7,
+    "quantileLevels": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "evaluationMethodology": "Single fixed-origin holdout over the final 12 calendar periods. Fit on preceding history and score only actual observed dates, excluding model-input fills. This small sample does not establish long-run calibration."
+  },
+  "forecast": [
+    {
+      "date": "2026-10-26",
+      "median": 32.4187,
+      "lower": 27.0279,
+      "upper": 37.8095
+    },
+    {
+      "date": "2026-10-27",
+      "median": 33.5574,
+      "lower": 25.8034,
+      "upper": 41.3115
+    },
+    {
+      "date": "2026-10-28",
+      "median": 34.6962,
+      "lower": 25.0424,
+      "upper": 44.3499
+    },
+    {
+      "date": "2026-10-29",
+      "median": 35.8349,
+      "lower": 24.5094,
+      "upper": 47.1604
+    },
+    {
+      "date": "2026-10-30",
+      "median": 36.9736,
+      "lower": 24.1149,
+      "upper": 49.8323
+    },
+    {
+      "date": "2026-10-31",
+      "median": 38.1123,
+      "lower": 23.8145,
+      "upper": 52.4101
+    },
+    {
+      "date": "2026-11-01",
+      "median": 39.251,
+      "lower": 23.5822,
+      "upper": 54.9199
+    }
+  ],
+  "evaluation": [
+    {
+      "metric": "MAE",
+      "value": 10.7306,
+      "description": "Mean absolute error on 11 observed holdout points (naive-drift)."
+    },
+    {
+      "metric": "RMSE",
+      "value": 11.4782,
+      "description": "Root mean squared error over the same observed holdout."
+    },
+    {
+      "metric": "MASE",
+      "value": 3.5901,
+      "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
+    },
+    {
+      "metric": "coverage",
+      "value": 0.6364,
+      "description": "Share of 11 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
+    }
+  ]
+}
