@@ -1,0 +1,18 @@
+{
+  "kaub_retained": {
+    "observations": 28,
+    "firstDate": "2026-09-27",
+    "lastDate": "2026-10-26",
+    "units": "cm above gauge zero",
+    "retrievedAt": "2026-10-26T23:00:37Z",
+    "minDailyMean": -4.802083333333333,
+    "maxDailyMean": 54.166666666666664
+  },
+  "opsd_location_input": {
+    "rows": 1031,
+    "nonemptyPlantEicCells": 208,
+    "nonemptyBlockEicCells": 204,
+    "note": "Presence counts only; no validity, uniqueness, exposure or generation-coverage inference."
+  },
+  "repositorySnapshot": "450476e7fcb466cf223b04e970479b1a45cd71e1"
+}

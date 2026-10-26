@@ -1,0 +1,7 @@
+candidate_id,plant_search_name,operator_or_source_lead,location_search_label,reason_to_investigate,exposure_class,entsoe_eic,route_evidence,status
+P01,Grosskraftwerk Mannheim,GKM operator documents S24,Mannheim,Potential Rhine-route plant; adjudicate each historical generating unit,unassigned,,none_acquired,search_lead_only
+P02,Rheinhafen-Dampfkraftwerk Karlsruhe,EnBW operator documents S25,Karlsruhe,Potential upper-Rhine logistics; site contains units that must not be treated as one fuel/route,unassigned,,none_acquired,search_lead_only
+P03,Kraftwerk Staudinger,Uniper operator documents S26,Grosskrotzenburg / Main,Investigate actual Main/Rhine route and rail substitution for event years,unassigned,,none_acquired,search_lead_only
+P04,Kraftwerk Walsum,Identify current and historical operator primary reports,Duisburg,Downstream comparison lead; could remain exposed to lower-Rhine disruption,unassigned,,none_acquired,search_lead_only
+P05,Kraftwerk Westfalen,Identify unit status and operator logistics reports,Hamm,Inland geography does not establish rail-only or unaffected supply,unassigned,,none_acquired,search_lead_only
+P06,"Mine-mouth lignite units, e.g. Neurath/Niederaussem",Operator and historical fleet documents,Rhineland,Possible negative-control class; fuel/dispatch differences can disqualify as primary controls,unassigned,,none_acquired,search_lead_only

@@ -14,8 +14,10 @@ fills are separately disclosed and never become measured outcomes.
 Source: https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/measurements.json?start=P31D
 
 The initial successful GitHub fetch retained 27 complete observed days.
-The official rolling feed is limited to roughly one month; retained history
-accumulates across refreshes. The page explicitly discloses its short record,
+The adapter currently requests the recent 31 days; retained history accumulates
+across refreshes. This does not establish the source’s full historical retention.
+An older raw-file archive is a separate, unverified lead recorded in
+[the causal feasibility study](research/rhine-causality/README.md). The page explicitly discloses its short record,
 provisional measurements and exploratory forecasts. The published baseline
 horizon is seven daily steps. Saved Chronos/ETS/ARIMA origins are limited to
 checkpoints with sufficient retained training history; no longer history is
