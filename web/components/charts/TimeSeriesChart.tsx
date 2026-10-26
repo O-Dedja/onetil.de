@@ -11,6 +11,7 @@ import styles from "./TimeSeriesChart.module.css";
 
 interface TimeSeriesChartProps {
   datasetId?: string;
+  initialForecast?: ExperimentResult;
   observations: ObservationPoint[];
   forecast?: ForecastPoint[];
   forecastMeta?: ForecastMeta | null;
@@ -70,13 +71,17 @@ export function TimeSeriesChart(props: TimeSeriesChartProps) {
     : <PopulatedChart {...props} />;
 }
 
-function PopulatedChart({ datasetId, observations, forecast: publishedForecast = EMPTY_FORECAST, forecastMeta, unit, seriesLabel, frequency, caption, compact = false }: TimeSeriesChartProps) {
+function PopulatedChart({ datasetId, initialForecast, observations, forecast: publishedForecast = EMPTY_FORECAST, forecastMeta, unit, seriesLabel, frequency, caption, compact = false }: TimeSeriesChartProps) {
   const lastIndex = observations.length - 1;
   const minOriginIndex = Math.min(2, lastIndex);
   const defaultModel = forecastMeta?.model ?? "chronos-2";
   const defaultHorizon = Math.min(120, forecastMeta?.forecastHorizon ?? (frequency === "daily" ? 30 : 12));
-  const [selection, setSelection] = useState({ model: defaultModel, originIndex: lastIndex, horizon: defaultHorizon });
-  const [result, setResult] = useState<ExperimentResult | null>(null);
+  const [selection, setSelection] = useState({
+    model: initialForecast?.model ?? defaultModel,
+    originIndex: initialForecast ? observations.findIndex(point => point.date === initialForecast.origin) : lastIndex,
+    horizon: initialForecast?.forecast.length ?? defaultHorizon,
+  });
+  const [result, setResult] = useState<ExperimentResult | null>(initialForecast ?? null);
   const [forecastError, setForecastError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const controller = useRef<AbortController | null>(null);
@@ -151,7 +156,7 @@ function PopulatedChart({ datasetId, observations, forecast: publishedForecast =
   const container = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [width, setWidth] = useState(960);
-  const [range, setRange] = useState<Range>(publishedForecast.length ? "Forecast" : "All");
+  const [range, setRange] = useState<Range>(initialForecast?.forecast.length || publishedForecast.length ? "Forecast" : "All");
   const [customRange, setCustomRange] = useState<[number, number] | null>(null);
   const [showBand, setShowBand] = useState(true);
   const [hoverDate, setHoverDate] = useState<number | null>(null);

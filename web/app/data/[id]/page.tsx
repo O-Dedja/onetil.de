@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TimeSeriesChart } from "@/components/charts/TimeSeriesChart";
 import { DatasetActions } from "@/components/ui/DatasetActions";
+import { forecastCatalog, savedForecast } from "@/lib/forecasting";
+import { getSavedForecastStore } from "@/lib/precomputed-data";
 import { getSeries, listSeries } from "@/lib/data";
 import { formatValue, formatDate, isHistorical } from "@/lib/presentation";
 import styles from "./page.module.css";
@@ -28,6 +30,13 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
   const lastObservation = series.observations.at(-1);
   const forecastEnd = series.forecast?.at(-1);
   const historical = isHistorical(series);
+  const store = getSavedForecastStore(series.id);
+  const available = forecastCatalog(series, store).models.find(model => model.model === "chronos-2");
+  const origin = available?.origins.at(-1);
+  const initialForecast = origin ? savedForecast(series, {
+    id: series.id, model: "chronos-2", origin,
+    horizon: Math.min(available!.maxHorizon, forecastMeta?.forecastHorizon ?? (provenance.frequency === "daily" ? 30 : 12)),
+  }, store) : undefined;
 
   return (
     <article className={styles.wrap}>
@@ -68,6 +77,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
           unit={provenance.units}
           seriesLabel={series.title}
           datasetId={series.id}
+          initialForecast={initialForecast}
           frequency={provenance.frequency}
           forecastMeta={forecastMeta}
         />
