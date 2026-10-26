@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "engine"))
 from onetil_engine.acquisition.co2 import Co2Source
 from onetil_engine.acquisition.electricity import GermanyElectricityDemandSource
 from onetil_engine.acquisition.nile import NileWaterLevelSource
+from onetil_engine.acquisition.rhine import RhineKaubSource
 from onetil_engine.acquisition.sunspots import SunspotSource
 from onetil_engine.forecasting.chronos2 import Chronos2Forecaster
 from onetil_engine.forecasting.naive_drift import NaiveDriftForecaster
@@ -37,6 +38,14 @@ REGISTRY_DIR = ROOT / "data" / "registry"
 HISTORY_DIR = ROOT / "data" / "history"
 
 DATASETS = [
+    {
+        "source": RhineKaubSource(),
+        "forecaster_candidates": [NaiveDriftForecaster(frequency="daily")],
+        "title": "Rhine water level at Kaub",
+        "summary": "A living river record: complete daily mean gauge levels from Germany’s federal waterway observations. Provisional readings, accumulated over time.",
+        "mase_season_length": 1,
+        "horizon": 7,
+    },
     {
         "source": SunspotSource(),
         "forecaster_candidates": [Chronos2Forecaster(), NaiveDriftForecaster(frequency="daily")],
@@ -82,10 +91,13 @@ def main() -> None:
         "--include-archives", action="store_true",
         help="also refetch immutable historical sources (Nile); skipped by the scheduled refresh",
     )
+    parser.add_argument("--dataset", choices=[spec["source"].id for spec in DATASETS])
     args = parser.parse_args()
     failures = []
     for spec in DATASETS:
         source = spec["source"]
+        if args.dataset and source.id != args.dataset:
+            continue
         if source.id == "nile-water-level" and not args.include_archives:
             print("retained nile-water-level: immutable historical archive (AD 622–1284)")
             continue
