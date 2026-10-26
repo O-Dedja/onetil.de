@@ -85,16 +85,41 @@ function PopulatedChart({ datasetId, observations, forecast: publishedForecast =
   const isPublished = selection.model === defaultModel && selection.originIndex === lastIndex && selection.horizon === defaultHorizon && !result;
   const forecast = result?.forecast ?? (isPublished ? publishedForecast : EMPTY_FORECAST);
   const activeModel = result?.model ?? (isPublished ? forecastMeta?.model : undefined);
+  const [catalog, setCatalog] = useState<{ models: { model: string; origins: string[]; pending: boolean }[] } | null>(null);
+  useEffect(() => {
+    if (compact || !datasetId) return;
+    const pending = new AbortController();
+    fetch(`/api/forecast?id=${encodeURIComponent(datasetId)}&catalog=1`, { signal: pending.signal })
+      .then(response => response.ok ? response.json() : null).then(value => { if (!pending.signal.aborted) setCatalog(value); })
+      .catch(() => {});
+    return () => pending.abort();
+  }, [compact, datasetId]);
+  const cachedModel = !["naive-drift", "seasonal-naive"].includes(selection.model);
+  const availableOrigins = catalog?.models.find(item => item.model === selection.model)?.origins ?? [];
   const changeSelection = (next: Partial<typeof selection>) => {
     controller.current?.abort();
     requestVersion.current += 1;
     setLoading(false);
     setForecastError(null);
     setResult(null);
-    setSelection(current => Object.entries(next).every(([key, value]) => current[key as keyof typeof current] === value) ? current : { ...current, ...next });
+    setSelection(current => {
+      const changed = { ...current, ...next };
+      if (!["naive-drift", "seasonal-naive"].includes(changed.model)) {
+        const dates = catalog?.models.find(item => item.model === changed.model)?.origins ?? [];
+        if (dates.length) {
+          const chosen = dates[nearestIndex(dates.map(date => ({ date })), Date.parse(observations[changed.originIndex].date))];
+          changed.originIndex = observations.findIndex(point => point.date === chosen);
+        }
+      }
+      return changed;
+    });
   };
   const runForecast = async () => {
     if (!datasetId || selection.horizon < 1 || selection.horizon > 120) return;
+    if (cachedModel && !availableOrigins.length) {
+      setForecastError("Saved forecasts for this model are awaiting the first successful GitHub computation. Please try a lightweight model meanwhile.");
+      return;
+    }
     controller.current?.abort();
     const pending = new AbortController();
     controller.current = pending;
@@ -311,6 +336,7 @@ function PopulatedChart({ datasetId, observations, forecast: publishedForecast =
             <label>Horizon · {frequency} steps<input aria-label="Forecast horizon" type="number" min={1} max={120} value={selection.horizon} onChange={event => changeSelection({ horizon: Math.max(1, Math.min(120, Number(event.target.value) || 1)) })} /></label>
             <button type="button" className={styles.runButton} disabled={loading || observations.length < 3} onClick={runForecast}>{loading ? "Forecasting…" : "Run forecast"}</button>
           </div>
+          {cachedModel && <p className={styles.hint}>{availableOrigins.length ? `Computed on GitHub. The origin snaps to ${availableOrigins.length} saved dates; later observations remain available for comparison.` : "Saved forecasts are preparing on GitHub. Lightweight models can still run at any date."}</p>}
           <label className={styles.originSliderLabel}>Move the forecast origin <span>{formatDate.format(new Date(origin.date))}</span>
             <input aria-label="Forecast origin" type="range" min={minOriginIndex} max={lastIndex} value={selection.originIndex} aria-valuetext={formatDate.format(new Date(origin.date))} onChange={event => changeSelection({ originIndex: Number(event.target.value) })} />
           </label>

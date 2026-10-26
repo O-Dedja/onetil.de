@@ -94,7 +94,7 @@ pretrained Chronos-2, experimental AutoETS and AutoARIMA use the Python service.
 An unavailable selected model reports an error; it is never replaced silently.
 
 See [local inference service](docs/forecast-service.md) and
-[Cloudflare Containers deployment](docs/forecast-cloudflare.md). Run the service
+[scheduled model computation](docs/scheduled-forecasts.md). Run the service
 locally, set `FORECAST_SERVICE_URL=http://127.0.0.1:8000` in `web/.env.local`, then
 restart the web dev server. The service URL and access token are server-only.
 For production, deploy the model container and bind its URL and matching secret
@@ -138,3 +138,7 @@ build-time JSON import in `web/lib/data.ts`; add presentation metadata in
 ## License
 
 MIT — see [LICENSE](LICENSE). Source datasets have their own terms.
+
+
+The default forecasting architecture now uses scheduled GitHub computation; see
+[scheduled forecasts](docs/scheduled-forecasts.md). The prior external inference service is optional development tooling and is not required by the website. No model-hosting Cloudflare token is required.

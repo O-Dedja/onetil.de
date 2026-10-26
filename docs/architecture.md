@@ -245,3 +245,7 @@ scores never reuse the published model’s backtest.
 See [forecast service](forecast-service.md) and [Cloudflare Containers](forecast-cloudflare.md)
 for deployment. A local HTTP health check is distinct from loading the official
 weights and successfully running pretrained inference.
+
+
+The default forecasting architecture now uses scheduled GitHub computation; see
+[scheduled forecasts](scheduled-forecasts.md). The prior external inference service is optional development tooling and is not required by the website. No model-hosting Cloudflare token is required.

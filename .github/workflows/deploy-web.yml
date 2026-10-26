@@ -3,11 +3,11 @@ name: Deploy web
 on:
   push:
     branches: [master]
-    paths: ["web/**", "data/registry/**", ".github/workflows/deploy-web.yml"]
+    paths: ["web/**", "data/registry/**", "data/forecasts/**", ".github/workflows/deploy-web.yml"]
   # The refresh job commits with GITHUB_TOKEN. Such commits do not trigger
   # another Actions push workflow, so listen to its completion explicitly.
   workflow_run:
-    workflows: ["Refresh data"]
+    workflows: ["Refresh data", "Compute forecasts"]
     types: [completed]
     branches: [master]
   workflow_dispatch:

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { EvaluationMetric, ForecastPoint, ObservationPoint, SeriesArtifact } from "./types";
 
 export const FORECAST_MODELS = ["chronos-2", "autoets", "autoarima", "seasonal-naive", "naive-drift"] as const;
@@ -15,6 +16,8 @@ export interface InteractiveForecast {
   training: TrainingWindow;
   quantileLevels: number[];
   comparison: { count: number; start?: string; end?: string };
+  execution: "interactive" | "precomputed";
+  computedAt?: string;
 }
 
 export class ForecastError extends Error {
@@ -139,66 +142,151 @@ function compareForecast(forecast: ForecastPoint[], actual: ObservationPoint[], 
   return { evaluation, comparison: { count: pairs.length, start: pairs[0].date, end: pairs[pairs.length - 1].date } };
 }
 
-interface BackendResult { model: string; modelVersion?: string; methodology?: string; origin?: string; forecast: ForecastPoint[]; training: TrainingWindow }
-type Backend = (request: { model: ForecastModel; origin: string; observations: ObservationPoint[]; frequency: string; horizon: number }) => Promise<BackendResult>;
+export const SAVED_FORECAST_MODELS = ["chronos-2", "autoets", "autoarima"] as const;
+export type SavedForecastModel = typeof SAVED_FORECAST_MODELS[number];
+export interface SavedForecastEntry {
+  model: SavedForecastModel;
+  origin: string;
+  forecast: ForecastPoint[];
+  training: TrainingWindow;
+  modelVersion: string;
+  methodology: string;
+  quantileLevels: number[];
+  inputHash: string;
+  computedAt: string;
+}
+export interface SavedForecastStore {
+  schemaVersion: number;
+  id: string;
+  models: Partial<Record<SavedForecastModel, { entries: SavedForecastEntry[] }>>;
+}
+export interface ForecastCatalog {
+  id: string;
+  execution: "scheduled";
+  models: {
+    model: ForecastModel;
+    mode: "native" | "precomputed";
+    supported: boolean;
+    origins: string[];
+    maxHorizon: number;
+    pending: boolean;
+    checkpoints: { origin: string; maxHorizon: number; computedAt: string }[];
+  }[];
+}
 
-/** The request never selects or supplies model input after the origin. */
-export async function interactiveForecast(series: SeriesArtifact, request: ForecastRequest, backend: Backend): Promise<InteractiveForecast> {
+/** Shared with Python: cadence + newline, then ISO date/tab/float64 big-endian
+ * hexadecimal lines, with no trailing newline. This avoids JSON's different
+ * Python/JavaScript representations of integers, signed zero and exponents.
+ */
+export function sourceInputHash(frequency: string, points: ObservationPoint[]): string {
+  const hash = createHash("sha256").update(`${frequency}\n`);
+  const bytes = new ArrayBuffer(8);
+  const view = new DataView(bytes);
+  points.forEach((point, index) => {
+    view.setFloat64(0, point.value, false);
+    const hex = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+    hash.update(`${index ? "\n" : ""}${point.date}\t${hex}`);
+  });
+  return hash.digest("hex");
+}
+
+// The bundled registry is immutable for a deployment. Compute requested prefix
+// hashes in a single linear pass, then reuse them across models and requests.
+const sourceHashCache = new WeakMap<SeriesArtifact, Map<string, string>>();
+function hashesAtOrigins(series: SeriesArtifact, origins: Set<string>): Map<string, string> {
+  const cached = sourceHashCache.get(series) ?? new Map<string, string>();
+  sourceHashCache.set(series, cached);
+  const missing = new Set([...origins].filter(origin => !cached.has(origin)));
+  if (!missing.size) return cached;
+  const hash = createHash("sha256").update(`${series.provenance.frequency}\n`);
+  const bytes = new ArrayBuffer(8);
+  const view = new DataView(bytes);
+  for (const [index, point] of series.observations.entries()) {
+    view.setFloat64(0, point.value, false);
+    const hex = Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, "0")).join("");
+    hash.update(`${index ? "\n" : ""}${point.date}\t${hex}`);
+    if (missing.delete(point.date)) cached.set(point.date, hash.copy().digest("hex"));
+    if (!missing.size) break;
+  }
+  return cached;
+}
+
+function validSavedEntries(series: SeriesArtifact, store: SavedForecastStore | null, model: SavedForecastModel): SavedForecastEntry[] {
+  if (!store || store.schemaVersion !== 1 || store.id !== series.id) return [];
+  const entries = store.models?.[model]?.entries;
+  if (!Array.isArray(entries)) return [];
+  const hashes = hashesAtOrigins(series, new Set(entries.filter(entry => isDate(entry.origin)).map(entry => entry.origin)));
+  const first = series.observations[0]?.date;
+  return entries.filter(entry => {
+    if (entry.model !== model || !isDate(entry.origin) || !/^[a-f0-9]{64}$/.test(entry.inputHash) || hashes.get(entry.origin) !== entry.inputHash) return false;
+    const training = entry.training;
+    if (!training || !isDate(training.start) || training.start < first || training.start > entry.origin || training.end !== entry.origin || !Number.isInteger(training.count) || training.count < 3 || training.count > series.observations.length) return false;
+    if (typeof entry.modelVersion !== "string" || !entry.modelVersion || typeof entry.methodology !== "string" || !Number.isFinite(Date.parse(entry.computedAt))) return false;
+    if (!Array.isArray(entry.quantileLevels) || entry.quantileLevels.length !== 3 || entry.quantileLevels.some((value, index) => value !== [0.1, 0.5, 0.9][index])) return false;
+    return Array.isArray(entry.forecast) && entry.forecast.length > 0 && entry.forecast.length <= 120 && entry.forecast.every((point, index) =>
+      point.date === addPeriods(entry.origin, series.provenance.frequency, index + 1) &&
+      [point.lower, point.median, point.upper].every(Number.isFinite) && point.lower <= point.median && point.median <= point.upper);
+  }).sort((a, b) => a.origin.localeCompare(b.origin));
+}
+
+export function forecastCatalog(series: SeriesArtifact, store: SavedForecastStore | null): ForecastCatalog {
+  return {
+    id: series.id,
+    execution: "scheduled",
+    models: FORECAST_MODELS.map(model => {
+      const native = model === "naive-drift" || model === "seasonal-naive";
+      const supported = model !== "seasonal-naive" || seasonLength(series.provenance.frequency) !== undefined;
+      const entries = native ? [] : validSavedEntries(series, store, model);
+      return {
+        model, mode: native ? "native" : "precomputed", supported,
+        origins: entries.map(entry => entry.origin),
+        maxHorizon: entries.length ? Math.min(...entries.map(entry => entry.forecast.length)) : 120,
+        pending: !native && !entries.length,
+        checkpoints: entries.map(entry => ({ origin: entry.origin, maxHorizon: entry.forecast.length, computedAt: entry.computedAt })),
+      };
+    }),
+  };
+}
+
+/** Select a saved result exactly; never move the requested cutoff silently. */
+export function savedForecast(series: SeriesArtifact, request: ForecastRequest, store: SavedForecastStore | null): InteractiveForecast {
+  const entries = validSavedEntries(series, store, request.model as SavedForecastModel);
+  if (!entries.length) throw new ForecastError("Saved forecasts for this model are awaiting the next scheduled computation on GitHub. Please choose a baseline or return after the refresh.", 503);
+  const entry = entries.find(candidate => candidate.origin === request.origin);
+  if (!entry) {
+    const requestedTime = Date.parse(request.origin);
+    const nearest = entries.reduce((a, b) => Math.abs(Date.parse(a.origin) - requestedTime) <= Math.abs(Date.parse(b.origin) - requestedTime) ? a : b);
+    throw new ForecastError(`No saved forecast starts on this date. Choose an available origin; the nearest is ${nearest.origin}.`, 409);
+  }
+  if (request.horizon > entry.forecast.length) throw new ForecastError(`This saved forecast provides up to ${entry.forecast.length} steps. Choose a shorter horizon.`, 422);
+  const forecast = entry.forecast.slice(0, request.horizon);
+  const index = series.observations.findIndex(point => point.date === request.origin);
+  const training = fillModelInput(series.observations.slice(0, index + 1).filter(point => point.date >= entry.training.start), series.provenance.frequency);
+  return {
+    id: series.id, model: request.model, modelVersion: entry.modelVersion,
+    methodology: entry.methodology, origin: entry.origin, forecast, training: entry.training,
+    quantileLevels: entry.quantileLevels, execution: "precomputed", computedAt: entry.computedAt,
+    ...compareForecast(forecast, series.observations.slice(index + 1), training, series.provenance.frequency),
+  };
+}
+
+/** Native models can fit any observed origin; heavier models use saved results. */
+export async function interactiveForecast(series: SeriesArtifact, request: ForecastRequest, store: SavedForecastStore | null = null): Promise<InteractiveForecast> {
   const index = series.observations.findIndex(point => point.date === request.origin);
   if (index < 0) throw new ForecastError("Choose an origin from this dataset's observation dates", 422);
   const prefix = series.observations.slice(0, index + 1);
   if (prefix.length < 3) throw new ForecastError("At least three observations are needed before the forecast origin", 422);
+  if (request.model !== "naive-drift" && request.model !== "seasonal-naive") return savedForecast(series, request, store);
   const frequency = series.provenance.frequency;
-  let modelInput: ObservationPoint[];
-  let forecast: ForecastPoint[];
-  let training: TrainingWindow;
-  let modelVersion: string | undefined;
-  let methodology = "Interactive experiment fitted only at or before the selected origin. Missing dates are forward-filled for model input only; comparison metrics use actual observed outcomes. Nominal Gaussian intervals are not a guarantee of calibration.";
-  if (request.model === "naive-drift" || request.model === "seasonal-naive") {
-    // Bound CPU and memory on Workers; disclose the exact fitted window.
-    // Keep at most 8,192 calendar periods, not two centuries of solar data.
-    modelInput = fillModelInput(prefix.slice(-8192), frequency).slice(-8192);
-    forecast = baselineForecast(request.model, modelInput, frequency, request.horizon);
-    modelVersion = request.model === "seasonal-naive" ? "1.0.1" : "1.0.0";
-    const observedCount = prefix.filter(point => point.date >= modelInput[0].date).length;
-    training = { start: modelInput[0].date, end: request.origin, count: observedCount, filledCount: modelInput.length - observedCount, contextLimit: 8192 };
-  } else {
-    const result = await backend({ model: request.model, origin: request.origin, frequency, horizon: request.horizon, observations: prefix });
-    if (result.model !== request.model || result.origin !== undefined && result.origin !== request.origin) throw new ForecastError("The model service returned a different model or origin", 502);
-    forecast = result.forecast;
-    training = result.training;
-    if (typeof result.modelVersion === "string") modelVersion = result.modelVersion;
-    if (typeof result.methodology === "string") methodology = result.methodology;
-    if (!training || !isDate(training.start) || training.start < prefix[0].date || training.start > request.origin || training.end !== request.origin || !Number.isInteger(training.count) || training.count < 3 || training.count > 100_000) throw new ForecastError("The model service returned an invalid training window", 502);
-    modelInput = fillModelInput(prefix.filter(point => point.date >= training.start), frequency);
-  }
-  if (!Array.isArray(forecast) || forecast.length !== request.horizon || forecast.some((point, i) => point.date !== addPeriods(request.origin, frequency, i + 1) || ![point.lower, point.median, point.upper].every(Number.isFinite) || point.lower > point.median || point.median > point.upper)) throw new ForecastError("The model service returned invalid forecast values or dates", 502);
-  const actual = series.observations.slice(index + 1);
-  const usedTraining = modelInput.filter(point => point.date >= training.start);
-  return { id: series.id, model: request.model, modelVersion, methodology, origin: request.origin, forecast, training, quantileLevels: [0.1, 0.5, 0.9], ...compareForecast(forecast, actual, usedTraining, frequency) };
-}
-
-export async function requestModelService(request: Parameters<Backend>[0]): Promise<BackendResult> {
-  const serviceUrl = process.env.FORECAST_SERVICE_URL;
-  if (!serviceUrl) throw new ForecastError("The forecasting service is not configured. Chronos-2 and automated models require the Python forecasting backend.", 503);
-  const url = new URL(serviceUrl);
-  if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) throw new ForecastError("The forecasting service requires HTTPS", 503);
-  const token = process.env.FORECAST_SERVICE_TOKEN;
-  let response: Response;
-  try {
-    response = await fetch(new URL("forecast", serviceUrl.endsWith("/") ? serviceUrl : `${serviceUrl}/`), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify(request),
-      signal: AbortSignal.timeout(120_000),
-    });
-  } catch {
-    throw new ForecastError("The forecasting service could not be reached. Please try again shortly.", 503);
-  }
-  if (!response.ok) {
-    const message = await response.json().catch(() => ({})) as { error?: string };
-    throw new ForecastError(message.error || "The forecasting service could not produce this model", [400, 422, 429, 503].includes(response.status) ? response.status : 502);
-  }
-  try { return await response.json() as BackendResult; }
-  catch { throw new ForecastError("The forecasting service returned an unreadable result", 502); }
+  // Bound CPU and memory on Workers; disclose the exact fitted window.
+  const modelInput = fillModelInput(prefix.slice(-8192), frequency).slice(-8192);
+  const forecast = baselineForecast(request.model, modelInput, frequency, request.horizon);
+  const observedCount = prefix.filter(point => point.date >= modelInput[0].date).length;
+  const training = { start: modelInput[0].date, end: request.origin, count: observedCount, filledCount: modelInput.length - observedCount, contextLimit: 8192 };
+  return {
+    id: series.id, model: request.model, modelVersion: request.model === "seasonal-naive" ? "1.0.1" : "1.0.0",
+    methodology: "Interactive baseline fitted only at or before the selected origin. Missing dates are forward-filled for model input only; comparison metrics use actual observed outcomes. Nominal Gaussian intervals are not a guarantee of calibration.",
+    origin: request.origin, forecast, training, quantileLevels: [0.1, 0.5, 0.9], execution: "interactive",
+    ...compareForecast(forecast, series.observations.slice(index + 1), modelInput, frequency),
+  };
 }

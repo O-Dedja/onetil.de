@@ -4,7 +4,7 @@
  * The engine (`engine/onetil_engine/contracts.py`) writes JSON files
  * matching `SeriesArtifact` to `data/registry/<id>.json`. Published pages read the bundled artifacts. Interactive forecasts use a
  * separate API contract that selects training data through a historical
- * origin and can call the authenticated Python model service. Source
+ * origin and reads scheduled model results or computes a native baseline. Source
  * acquisition remains separate from visitor requests.
  *
  * Keep the two definitions in sync by hand. A schema validator (e.g.

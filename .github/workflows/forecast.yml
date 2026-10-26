@@ -1,0 +1,53 @@
+name: Compute forecasts
+on:
+  schedule:
+    - cron: "43 3 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [master]
+    paths: ["scripts/precompute_forecasts.py", "engine/onetil_engine/precomputed.py", ".github/workflows/forecast.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: compute-forecasts
+  cancel-in-progress: false
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      HF_HOME: /tmp/onetil-huggingface
+      CHRONOS_CPU_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/onetil-huggingface
+          key: chronos-2-official-v1
+      - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e './engine[chronos]'
+      - run: python -c "from huggingface_hub import snapshot_download; snapshot_download('amazon/chronos-2')"
+      - name: Compute missing forecasts without refitting unchanged checkpoints
+        id: forecast
+        continue-on-error: true
+        run: python scripts/precompute_forecasts.py --max-chronos-runs 160 --max-seconds 1500
+      - name: Publish completed results
+        if: ${{ !cancelled() && steps.forecast.outcome != 'skipped' }}
+        run: |
+          git config user.name "onetil-bot"
+          git config user.email "bot@onetil.de"
+          git add data/forecasts
+          if ! git diff --cached --quiet; then
+            git commit -m "Update saved model forecasts"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
+      - name: Report incomplete computation
+        if: ${{ steps.forecast.outcome == 'failure' }}
+        run: exit 1

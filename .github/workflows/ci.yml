@@ -75,20 +75,3 @@ jobs:
         run: python -m pytest -q engine/tests/test_chronos2.py engine/tests/test_service.py
       - name: Download official weights and execute pretrained forecasting
         run: python scripts/check_chronos.py
-
-
-  forecast-gateway:
-    name: Forecast container gateway
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: forecast-worker
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: forecast-worker/package-lock.json
-      - run: npm ci
-      - run: npm run check

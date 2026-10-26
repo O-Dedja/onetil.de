@@ -1,5 +1,6 @@
 import { getSeries } from "@/lib/data";
-import { ForecastError, assertSameOrigin, interactiveForecast, parseForecastRequest, requestModelService } from "@/lib/forecasting";
+import { getSavedForecastStore } from "@/lib/precomputed-data";
+import { ForecastError, assertSameOrigin, interactiveForecast, parseForecastRequest, forecastCatalog } from "@/lib/forecasting";
 
 /** The published forecast remains available alongside separate interactive experiments. */
 export async function GET(request: Request) {
@@ -11,6 +12,10 @@ export async function GET(request: Request) {
   const series = await getSeries(id);
   if (!series) {
     return Response.json({ error: "Dataset not found" }, { status: 404 });
+  }
+
+  if (new URL(request.url).searchParams.get("catalog") === "1") {
+    return Response.json(forecastCatalog(series, getSavedForecastStore(series.id)), { headers: { "Cache-Control": "no-store" } });
   }
 
   return Response.json({
@@ -56,7 +61,7 @@ export async function POST(request: Request) {
     const input = parseForecastRequest(await readRequest(request));
     const series = await getSeries(input.id);
     if (!series) throw new ForecastError("Dataset not found", 404);
-    const result = await interactiveForecast(series, input, requestModelService);
+    const result = await interactiveForecast(series, input, getSavedForecastStore(series.id));
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     return Response.json(

@@ -75,7 +75,7 @@ from the published model’s backtest.
 
 The actual pretrained Amazon Chronos-2 model needs PyTorch, which cannot run in
 the JavaScript Worker. [The service guide](forecast-service.md) contains the
-Python HTTP API and Docker image. [The Cloudflare Containers guide](forecast-cloudflare.md)
+Python HTTP API and Docker image. [The scheduled computation guide](scheduled-forecasts.md)
 provides a separate model Worker and container, hosted in the same Cloudflare
 account without changing the website’s custom domain.
 
@@ -121,3 +121,7 @@ overrides supply compatible patches for the Workers tooling and its bundled
 image renderer. Revalidate both builds, note rendering, and the Workers smoke
 suite when refreshing these dependencies. `npm audit` reported no advisories
 in the installed dependency graph after this update.
+
+
+The default forecasting architecture now uses scheduled GitHub computation; see
+[scheduled forecasts](scheduled-forecasts.md). The prior external inference service is optional development tooling and is not required by the website. No model-hosting Cloudflare token is required.
