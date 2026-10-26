@@ -11,11 +11,11 @@ export default async function Home() {
   return (
     <div className={styles.wrap}>
       <header className={styles.hero}>
-        <p className="eyebrow">A public notebook · Measured systems</p>
-        <h1 className={styles.heroTitle}>Observe carefully.<br />Forecast honestly.</h1>
+        <p className="eyebrow">A public notebook</p>
+        <h1 className={styles.heroTitle}>A record of change.</h1>
         <p className={`${styles.heroLead} measure`}>
-          A few windows onto a changing world. Original observations, modest models,
-          and the uncertainty between what we have measured and what we expect.
+          Sunspots, atmospheric CO₂, river levels and electricity demand. Original
+          measurements, their sources, and forecasts checked against the record.
         </p>
         <div className={styles.readingGuide} aria-label="How to read the charts">
           <span><i className={styles.observedKey} /> Observed</span>
