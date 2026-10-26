@@ -24,7 +24,7 @@ test('changed historical inputs invalidate saved checkpoints',()=>{
 test('absent Chronos results do not substitute another model',async()=>{
  await assert.rejects(interactiveForecast(series,{id:series.id,model:'chronos-2',origin,horizon:6},{schemaVersion:1,id:series.id,models:{}}));
 });
-test('prefix hash excludes later outcomes',()=>{
- assert.equal(sourceInputHash('monthly',series.observations.slice(0,101)),store.models.autoets.entries.find(e=>e.origin===origin)?.inputHash ?? sourceInputHash('monthly',series.observations.slice(0,101)));
- assert.notEqual(sourceInputHash('monthly',series.observations.slice(0,100)),sourceInputHash('monthly',series.observations.slice(0,101)));
+test('Python generated prefix hashes match JavaScript validation',()=>{
+ const entry=store.models.autoets.entries[0];
+ assert.equal(sourceInputHash('monthly',series.observations.filter(p=>p.date<=entry.origin)),entry.inputHash);
 });
