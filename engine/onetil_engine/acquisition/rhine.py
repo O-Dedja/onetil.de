@@ -76,7 +76,9 @@ class RhineKaubSource:
             units="cm above gauge zero", geography="Rhine at Kaub, Germany",
             transformation=("Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. "
                             "Gauge height above local gauge zero, not absolute elevation or river discharge. "
-                            "Provisional source observations; rolling 31-day feed accumulated across refreshes."),
+                            "Provisional source observations; rolling 31-day feed accumulated across refreshes. "
+                            f"Source sample range: {min(v for samples in daily.values() for v in samples.values())} to "
+                            f"{max(v for samples in daily.values() for v in samples.values())} cm."),
             missing_value_treatment=("Current day, partial boundary days and days with missing sample intervals excluded. "
                                      "DST days require their actual 23/25-hour sample counts. No observation interpolation."),
         ))
