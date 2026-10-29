@@ -1,7 +1,7 @@
 import { listSeries } from "@/lib/data";
 import { PhenomenaGrid } from "@/components/ui/PhenomenaGrid";
 import { compareEclipse } from "@/lib/eclipse";
-import eclipseStudy from "@/content/studies/eclipse.json";
+import eclipseStudy from "@/public/studies/eclipse.json";
 import styles from "./page.module.css";
 
 export default async function Home() {

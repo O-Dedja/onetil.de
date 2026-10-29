@@ -27,6 +27,15 @@ test("eclipse study serves actual observations, initial calculations and source 
   assert.match(html, /crlsierra\/Eclipse2015/);
 });
 
+test("eclipse observations and settings are downloadable without repository access", async () => {
+  const response = await fetch(new URL("/studies/eclipse.json", base));
+  assert.equal(response.status, 200);
+  const saved = await response.json();
+  assert.equal(saved.sourceSha256, "03cc10f00e25675370148b450f9bcc45e80f94f50924026b42c2515699889637");
+  assert.equal(Object.values(saved.days).flat().length, 432);
+  assert.deepEqual(saved.analysisWindow, [540, 720]);
+});
+
 test("forecast endpoint serves published values, model and evaluation together", async () => {
   const response = await fetch(new URL("/api/forecast?id=sunspots", base));
   assert.equal(response.status, 200);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EclipseExplorer } from "@/components/studies/EclipseExplorer";
-import study from "@/content/studies/eclipse.json";
+import study from "@/public/studies/eclipse.json";
 import styles from "./page.module.css";
 
 const SOURCE = `https://github.com/crlsierra/Eclipse2015/blob/${study.sourceRevision}`;
@@ -61,7 +61,7 @@ export default function EclipsePage() {
             <p>Station clock timezone, timestamp averaging convention and instrument calibration were not independently verified. We therefore align days only by their original clock labels, keep the same window as the source analysis, and do not overlay precise astronomical contacts or claim a cloud-adjusted causal confidence interval.</p>
             <p>The fitted comparison is the reference curve multiplied by a single least-squares scale factor: sum(reference × measured) / sum(reference²). Only 07:30–08:50 and 12:10–13:30 enter that fit. The 09:00–12:00 target measurements are excluded. Using both earlier and later hours makes this a retrospective comparison, not a forecast.</p>
             <p>The energy calculation uses trapezoidal integration between adjacent samples. Positive and negative differences both count. Changing reference days shows sensitivity to the comparison; it does not produce a confidence interval. Serially related ten-minute samples are not treated as independent experiments.</p>
-            <p>Source SHA-256: <code>{study.sourceSha256}</code>. A hash-checked extraction script, calculation tests and the <a href="https://github.com/O-Dedja/onetil.de/blob/master/docs/research/eclipse-causality.md">research record ↗</a> are available in the project repository.</p>
+            <p>Source SHA-256: <code>{study.sourceSha256}</code>. A hash-checked extraction script and calculation tests are maintained with this study. You can <a href="/studies/eclipse.json" download="jena-eclipse-observations.json">download the saved observations and calculation settings · JSON ↓</a> directly, without repository access.</p>
           </details>
           <p className={styles.endnote}>Historical study · published 29 October 2026. Calculations run in your browser from saved observations. No model server is involved.</p>
         </div>

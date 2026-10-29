@@ -66,7 +66,7 @@ def main() -> None:
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument(
         "--output", type=Path,
-        default=ROOT / "web/content/studies/eclipse.json",
+        default=ROOT / "web/public/studies/eclipse.json",
     )
     args = parser.parse_args()
     result = extract(args.source.read_bytes())

@@ -136,7 +136,7 @@ not asserted.
 above, rejects an unexpected source, and extracts only the three complete days.
 It validates finite measurements and exactly one observation per ten-minute
 clock position on each day. It executes no upstream R code. The resulting
-`web/content/studies/eclipse.json` contains 432 shortwave observations, source
+`web/public/studies/eclipse.json` contains 432 shortwave observations, source
 provenance, the fixed analysis window and the fit windows. Original numeric
 values are preserved; no timezone conversion, smoothing or filling is applied.
 
@@ -184,6 +184,10 @@ slider. The display can zoom to the analysis window; the result calculation
 keeps its original fixed window. CSV export contains all 144 target readings,
 the chosen comparison and signed differences, reference dates, fit, scale,
 window, source hash and clock limitation. An HTML table provides window values.
+The full saved subset and settings are publicly downloadable at
+`/studies/eclipse.json`; public visitors do not need access to the private
+project repository. The numerical asset is also the single build-time data
+source for the page and homepage preview.
 No new dataset-refresh or inference workflow is needed for this fixed event.
 
 ### Verification

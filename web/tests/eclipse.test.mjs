@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { clock, compareEclipse, eclipseCsv, integrate } from "../lib/eclipse.ts";
 
-const study = JSON.parse(await readFile(new URL("../content/studies/eclipse.json", import.meta.url), "utf8"));
+const study = JSON.parse(await readFile(new URL("../public/studies/eclipse.json", import.meta.url), "utf8"));
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-7, `${actual} != ${expected}`);
 
 test("published study has complete aligned days and immutable source provenance", () => {
