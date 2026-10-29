@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies/eclipse"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -14,6 +14,18 @@ for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession
     assert.doesNotMatch(html, /The registry is empty|Internal Server Error|Application error/);
   });
 }
+
+test("eclipse study serves actual observations, initial calculations and source limitations", async () => {
+  const response = await fetch(new URL("/studies/eclipse", base));
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /A shadow in daylight/);
+  assert.match(html, /581/);
+  assert.match(html, /34\.1/);
+  assert.match(html, /not a confidence interval/);
+  assert.match(html, /time zone and averaging convention/);
+  assert.match(html, /crlsierra\/Eclipse2015/);
+});
 
 test("forecast endpoint serves published values, model and evaluation together", async () => {
   const response = await fetch(new URL("/api/forecast?id=sunspots", base));

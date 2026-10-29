@@ -5,6 +5,7 @@ import styles from "./Nav.module.css";
 const LINKS = [
   { href: "/notes", label: "Notes" },
   { href: "/data", label: "Data" },
+  { href: "/studies/eclipse", label: "Study" },
   { href: "/colophon", label: "Colophon" },
 ];
 
@@ -24,7 +25,11 @@ export function Nav() {
             <ul className={styles.links}>
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
+                  {link.href === "/studies/eclipse" ? (
+                    // A document navigation also resets scroll reliably in the
+                    // current Workers router when entering a long-form study.
+                    <a href={link.href}>{link.label}</a>
+                  ) : <Link href={link.href}>{link.label}</Link>}
                 </li>
               ))}
             </ul>

@@ -31,9 +31,17 @@
 .forecastKey { border-top: 2px dashed var(--accent); }
 .intervalKey { height: 10px; background: rgba(var(--accent-rgb), 0.15); }
 .seriesCount { margin-left: auto; }
+.study { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding: var(--space-7) 0; margin-top: var(--space-8); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.study h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: var(--space-4); }
+.study h2 a { text-decoration: none; }
+.study p:not(.eyebrow) { color: var(--ink-muted); max-width: 60ch; font-size: 0.95rem; }
+.studyLink { font-size: 0.85rem; text-underline-offset: 4px; }
+.studyMark { flex-shrink: 0; }
 @media (max-width: 600px) {
   .wrap { padding: var(--space-6) var(--space-4) var(--space-8); }
   .heroLead { font-size: var(--step-0); }
   .readingGuide { gap: var(--space-3); }
   .seriesCount { width: 100%; margin: 0; }
+  .study { flex-direction: column-reverse; align-items: start; }
+  .studyMark { width: 160px; height: 80px; }
 }

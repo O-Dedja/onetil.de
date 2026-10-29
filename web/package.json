@@ -20,7 +20,8 @@
     "predev:vinext": "node scripts/build-notes.mjs",
     "prebuild:vinext": "node scripts/build-notes.mjs",
     "pretypecheck": "node scripts/build-notes.mjs",
-    "test:browser": "node tests/browser-smoke.mjs"
+    "test:browser": "node tests/browser-smoke.mjs",
+    "test:eclipse:browser": "node tests/eclipse-browser.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

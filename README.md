@@ -8,9 +8,9 @@ and the evidence about their errors belong together.
 source → accumulated raw history → model input → holdout evaluation → published artifact → website
 ```
 
-The site reads versioned artifacts; it never fits models in the visitor's
-browser or launches Python inside a Cloudflare Worker. Scheduled published forecasts run in GitHub Actions. Interactive Chronos-2 and
-automated statistical models use the authenticated Python inference service.
+The forecast pages read versioned artifacts and do not launch Python inside a
+Cloudflare Worker. Chronos-2 and automated statistical forecasts run in GitHub
+Actions; visitors select their saved results without an inference service.
 Visitors can choose a historical origin and compare the selected model against
 the observations that followed it, without feeding those outcomes to the model. A successful data refresh requires a new website
 build to reach readers. See [deployment](docs/deployment.md) for the complete
@@ -94,6 +94,21 @@ unchanged results and publishes successful computations. Chronos appears pending
 until its first successful run. See [scheduled forecasts](docs/scheduled-forecasts.md).
 Private repositories consume the account’s included GitHub Actions allowance.
 No paid cloud resources or billing settings are enabled by this repository.
+
+## Eclipse study
+
+`/studies/eclipse` is a historical natural-experiment case study using ten-minute
+incoming sunlight measurements from Jena around 20 March 2015. It includes
+linked observation/difference charts, reference-day selection, an optional
+outside-window fit, a non-eclipse placebo, keyboard inspection, and CSV/table
+access. Comparison calculations run in the browser from an immutable snapshot;
+no API key, forecast model or live source call is needed.
+
+Results are explicitly conditional on the comparison, not isolated weather-free
+causal effects. Source-clock limitations, attribution and fitting/integration
+assumptions appear on the page. See the [research and reproduction record](docs/research/eclipse-causality.md).
+`npm run test:eclipse:browser` checks the interactions against a running build,
+using the same Playwright/Chromium tooling as `npm run test:browser`.
 
 ## Forecasts and honesty
 
