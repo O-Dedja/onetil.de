@@ -2,10 +2,10 @@ name: Forecast comparison
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "27 */6 * * *"
   push:
     branches: [master]
-    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml"]
+    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py"]
 permissions:
   contents: write
 concurrency:
@@ -27,6 +27,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install -e ./engine
+      - name: Fetch current official daily demand
+        run: python scripts/refresh_comparison_source.py
       - uses: actions/cache@v4
         with:
           path: /tmp/comparison-hub
@@ -43,7 +46,7 @@ jobs:
         run: |
           git config user.name "onetil-bot"
           git config user.email "bot@onetil.de"
-          git add web/public/studies/forecast-comparison.json
+          git add data/comparison web/public/studies/forecast-comparison.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish genuine foundation model comparison"
             git pull --rebase origin master

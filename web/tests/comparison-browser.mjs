@@ -10,11 +10,11 @@ let base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:8787';
 let fixtureServer;
 // Synthetic quantiles exist only inside this interaction test, never in public artifacts.
 if (process.argv.includes('--fixture')) {
-  const source = JSON.parse(await readFile(new URL('../../data/registry/germany-electricity-demand.json', import.meta.url)));
+  const source = JSON.parse(await readFile(new URL('../public/studies/forecast-comparison.json', import.meta.url)));
   const observations = source.observations;
-  const checkpoints = [59, observations.length-1].map(i => ({origin:observations[i].date, inputHash:'test-only', contextCount:Math.min(i+1,120), actual:observations.slice(i+1,i+13)}));
-  const fixture = {status:'ready', generatedAt:'2026-11-16T00:00:00Z', horizon:12, contextLimit:120, source:source.provenance, observations, checkpoints,
-    models:['chronos-2','timesfm-2.5','timestral'].map((id,m) => ({id,model:'TEST FIXTURE',revision:'test-only',packageVersion:'test-only',entries:checkpoints.map(c => ({origin:c.origin,inputHash:c.inputHash,quantiles:Array.from({length:12},()=>[35+m,40+m,45+m]),scores:c.actual.length === 12 ? {mae:2,mase:1,pinball:1,coverage:.8,width:10} : null}))}))};
+  const checkpoints = [59, observations.length-1].map(i => ({origin:observations[i].date, inputHash:'test-only', contextCount:Math.min(i+1,512), actual:observations.slice(i+1,i+29)}));
+  const fixture = {status:'ready', generatedAt:'2026-11-16T00:00:00Z', horizon:28, frequency:'daily', contextLimit:512, source:source.source, observations, checkpoints,
+    models:['chronos-2','timesfm-2.5','timestral'].map((id,m) => ({id,model:'TEST FIXTURE',revision:'test-only',packageVersion:'test-only',entries:checkpoints.map(c => ({origin:c.origin,inputHash:c.inputHash,quantiles:Array.from({length:28},()=>[35+m,40+m,45+m]),scores:c.actual.length === 28 ? {mae:2,mase:1,pinball:1,coverage:.8,width:10} : null}))}))};
   const {build} = require('esbuild');
   const directory = path.dirname(fileURLToPath(import.meta.url));
   const bundle = await build({stdin:{contents:`import React from 'react'; import {createRoot} from 'react-dom/client'; import {ForecastComparison} from '../components/studies/ForecastComparison'; createRoot(document.getElementById('app')).render(React.createElement(ForecastComparison,{data:${JSON.stringify(fixture)}}));`,resolveDir:directory,loader:'tsx'},bundle:true,write:false,format:'iife',loader:{'.css':'empty','.module.css':'empty'},define:{'process.env.NODE_ENV':'"production"'}});
@@ -37,10 +37,12 @@ try {
     await page.getByRole('heading', {name:'An economy in the meter.'}).waitFor();
     if (!fixtureServer) assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth+1));
     const artifact = await (await page.request.get(`${base}/studies/forecast-comparison.json`)).json();
+    const plot = page.getByTestId('forecast-plot');
+    await page.locator('[data-testid=forecast-plot][data-ready=true]').waitFor();
     for (const checkbox of await page.getByRole('checkbox').all()) {
       assert.equal(await checkbox.isChecked(), true);
       await checkbox.uncheck(); assert.equal(await checkbox.isChecked(), false);
-      if (artifact.status === 'ready') assert.equal(await page.locator('svg[role="img"] path').count(),5);
+      if (artifact.status === 'ready') assert.equal(await plot.evaluate(el=>el.data.length),7);
       await checkbox.check();
     }
     if (artifact.status === 'ready') {
@@ -50,13 +52,24 @@ try {
       await page.getByLabel('Score window').selectOption('all');
       assert.match(await page.locator('table').first().locator('tbody').innerText(), /\d+\.\d%/);
       await page.getByText('Equal-weight average', {exact:false}).waitFor();
-      assert.equal(await page.locator('svg[role="img"] path').count(), 7);
+      assert.equal(await plot.evaluate(el=>el.data.length),10);
     } else {
       assert.equal(await page.getByLabel('Forecast origin', {exact:true}).isDisabled(), true);
-      assert.equal(await page.locator('svg[role="img"] path').count(), 1);
+      assert.equal(await plot.evaluate(el=>el.data.length),1);
     }
+    const originalRange = await plot.evaluate(el=>[...el._fullLayout.xaxis.range]);
+    const box = await plot.locator('.nsewdrag').boundingBox();
+    await page.mouse.move(box.x+box.width*.2,box.y+box.height*.2);
+    await page.mouse.down(); await page.mouse.move(box.x+box.width*.75,box.y+box.height*.8,{steps:12}); await page.mouse.up();
+    await page.waitForTimeout(400);
+    assert.notDeepEqual(await plot.evaluate(el=>el._fullLayout.xaxis.range),originalRange,'Drag must zoom the date axis');
+    await plot.locator('[data-title="Reset axes"]').click();
+    await page.waitForTimeout(400);
+    assert.deepEqual(await plot.evaluate(el=>el._fullLayout.xaxis.range),originalRange);
+    await plot.locator('[data-title="Pan"]').click();
+    assert.equal(await plot.evaluate(el=>el._fullLayout.dragmode),'pan');
     await page.getByText('Accessible forecast values', {exact:false}).click();
-    assert.equal(await page.locator('details table tbody tr').count(), 12);
+    assert.equal(await page.locator('details table tbody tr').count(), artifact.horizon);
     if (process.env.BROWSER_ARTIFACT_DIR) await page.screenshot({path:`${process.env.BROWSER_ARTIFACT_DIR}/comparison-${width}.png`,fullPage:true});
     assert.deepEqual(errors,[]);
     await page.close();

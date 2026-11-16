@@ -108,7 +108,7 @@ test("forecast comparison publishes honest state and downloadable model provenan
   const response = await fetch(new URL("/studies/forecast-comparison.json", base));
   assert.equal(response.status, 200);
   const artifact = await response.json();
-  assert.equal(artifact.horizon, 12);
+  assert.ok([12,28].includes(artifact.horizon));
   if (artifact.status === "ready") {
     assert.equal(artifact.models.length, 3);
     for (const model of artifact.models) {
@@ -116,7 +116,7 @@ test("forecast comparison publishes honest state and downloadable model provenan
       assert.equal(model.entries.length, artifact.checkpoints.length);
       for (const entry of model.entries) {
         assert.equal(entry.inputHash, artifact.checkpoints.find(c => c.origin === entry.origin).inputHash);
-        assert.equal(entry.quantiles.length, 12);
+        assert.equal(entry.quantiles.length, artifact.horizon);
         assert.ok(entry.quantiles.every(r => r.length === 3 && r.every(Number.isFinite) && r[0] <= r[1] && r[1] <= r[2]));
       }
     }

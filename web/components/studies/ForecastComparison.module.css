@@ -1,26 +1,34 @@
-.explorer { margin: 3rem 0; border-top: 1px solid var(--border, #aaa6); padding-top: 2rem; }
+.explorer { margin: .7rem 0 1.5rem; border-top: 1px solid var(--border, #aaa6); padding-top: .8rem; }
 .heading, .controls, .scoreHeading, .footer { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.heading h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: .5rem 0; font-weight: 400; }
+.heading h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: .5rem 0; font-weight: 400; }
 .badge { border: 1px solid #8886; border-radius: 20px; padding: .5rem .8rem; font-size: .8rem; }
 .explorer p { line-height: 1.7; max-width: 80ch; }
-.controls { padding: 1.3rem 0; }
+.controls { padding: .4rem 0; }
 .controls label { display: grid; gap: .5rem; }
 .explorer select { color: inherit; background: var(--paper-raised); padding: .6rem; border: 1px solid #8888; border-radius: 3px; max-width: 100%; font: inherit; }
-.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border: 0; padding: 0; margin: 1rem 0 2rem; }
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border: 0; padding: 0; margin: .4rem 0; }
 .legend legend { font-size: .85rem; margin-bottom: .8rem; }
-.legend label { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; border-top: 3px solid; padding: .7rem .4rem; cursor: pointer; }
+.legend label { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; border-top: 3px solid; padding: .4rem; cursor: pointer; }
 .legend small { grid-column: 2; margin-top: .4rem; line-height: 1.5; }
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
 .chart text { fill: currentColor; font-size: 12px; font-family: monospace; }
 .caption { font-size: .85rem; opacity: .8; }
 .scroll { overflow-x: auto; width: 100%; }
 .explorer table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .85rem; margin: 1rem 0; text-align: right; }
-.explorer th, .explorer td { padding: .85rem .65rem; border-bottom: 1px solid #8885; white-space: nowrap; }
+.explorer th, .explorer td { padding: .6rem; border-bottom: 1px solid #8885; white-space: nowrap; }
 .explorer th:first-child { text-align: left; }
 .explorer caption { text-align: left; padding: .7rem 0; line-height: 1.5; }
-.explorer details { padding: 1.2rem 0; border-bottom: 1px solid #8885; }
+.explorer details { padding: .75rem 0; border-bottom: 1px solid #8885; }
 .explorer summary { cursor: pointer; }
-.footer { margin-top: 1.7rem; font-size: .85rem; }
+.footer { margin-top: .8rem; font-size: .85rem; }
 .pending { border-left: 3px solid #bb5b2b; padding: .8rem 1.2rem; background: #bb5b2b0c; }
 .explorer code { overflow-wrap: anywhere; }
 @media (max-width: 650px) { .legend { grid-template-columns: 1fr; gap: .3rem; } .scoreHeading label { display: grid; gap: .6rem; } .chart text { font-size: 14px; } }
+
+.freshness { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; font-size: .76rem; padding: .7rem 0 .3rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.freshness strong { color: var(--ink); font-weight: 500; margin-right: .3rem; }
+.plot { width: 100%; min-height: 400px; }
+.legend small { font-size: .73rem; margin-top: .15rem; }
+.controls p { margin: .5rem 0; font-size: .8rem; }
+.scoreHeading h3 { margin: .6rem 0; }
+@media (max-width: 650px) { .legend { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; } .legend label { font-size: .7rem; column-gap: .2rem; padding: .4rem 0; } .legend small { display: none; } .heading .badge { display: none; } .scoreHeading label { font-size: .8rem; } }
