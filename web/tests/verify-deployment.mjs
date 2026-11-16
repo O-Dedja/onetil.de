@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFile, writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+const base = process.env.TEST_BASE_URL ?? 'https://onetil.de';
+const expected = JSON.parse(await readFile(new URL('../public/studies/forecast-comparison.json',import.meta.url),'utf8'));
+let verified = false;
+for (let attempt=0; attempt<12; attempt++) {
+  try {
+    const response = await fetch(new URL(`/studies/forecast-comparison.json?verification=${Date.now()}`,base), {signal:AbortSignal.timeout(10000),cache:'no-store'});
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(), expected, 'Published comparison must match the artifact built by this deployment');
+    verified = true; break;
+  } catch(error) {
+    console.log(`Deployment not yet verified (${attempt+1}/12): ${error.message}`);
+    if (attempt<11) await new Promise(resolve=>setTimeout(resolve,10000));
+  }
+}
+assert.ok(verified,'Deployment did not serve the expected comparison');
+const result = spawnSync(process.execPath,['--test','tests/production-smoke.mjs'], {stdio:'inherit',env:{...process.env,TEST_BASE_URL:base},timeout:120000});
+assert.equal(result.status,0,'Deployed functional smoke checks failed');
+const receipt={verifiedAt:new Date().toISOString(),base,commit:process.env.GITHUB_SHA ?? null,comparisonStatus:expected.status,comparisonSha256:createHash('sha256').update(JSON.stringify(expected)).digest('hex'),models:expected.models.map(m=>({model:m.model,revision:m.revision,checkpoints:m.entries.length}))};
+if(process.env.DEPLOYMENT_RECEIPT_PATH) await writeFile(process.env.DEPLOYMENT_RECEIPT_PATH,JSON.stringify(receipt,null,2)+'\n');
+console.log(JSON.stringify(receipt,null,2));

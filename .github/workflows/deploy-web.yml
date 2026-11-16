@@ -69,3 +69,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify deployed site and exact comparison artifact
+        run: node tests/verify-deployment.mjs
+        env:
+          TEST_BASE_URL: https://onetil.de
+          DEPLOYMENT_RECEIPT_PATH: /tmp/deployment-verification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-verification
+          path: /tmp/deployment-verification.json
