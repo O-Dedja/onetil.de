@@ -44,3 +44,5 @@ TEST_BASE_URL=http://127.0.0.1:8787 CHROMIUM_PATH=/usr/bin/chromium node tests/c
 ```
 
 The browser test needs Playwright in the tooling environment (`PLAYWRIGHT_MODULE` may point to it). It checks desktop/mobile layout, hydration, model visibility, table access, and checkpoint controls when a ready artifact is present. Pending output cannot validate real inference or ready-state interaction.
+
+To exercise the ready-state controls without downloading weights, run the same browser script with `--fixture`. It bundles the actual component against explicitly synthetic, in-memory test quantiles; nothing is written to the public artifact. This does not validate pretrained inference.
