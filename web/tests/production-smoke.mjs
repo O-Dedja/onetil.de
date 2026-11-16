@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies/eclipse"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies/eclipse", "/studies/forecast-comparison"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -97,5 +97,32 @@ test("interactive endpoint rejects data injection, invalid models, origins and c
 test("unknown pages return a real 404", async () => {
   for (const route of ["/data/does-not-exist", "/notes/does-not-exist"]) {
     assert.equal((await fetch(new URL(route, base))).status, 404);
+  }
+});
+
+
+test("forecast comparison publishes honest state and downloadable model provenance", async () => {
+  const html = await (await fetch(new URL("/studies/forecast-comparison", base))).text();
+  assert.match(html, /An economy in the meter/);
+  for (const model of ["Chronos-2", "TimesFM 2.5", "Timestral 209M"]) assert.ok(html.includes(model));
+  const response = await fetch(new URL("/studies/forecast-comparison.json", base));
+  assert.equal(response.status, 200);
+  const artifact = await response.json();
+  assert.equal(artifact.horizon, 12);
+  if (artifact.status === "ready") {
+    assert.equal(artifact.models.length, 3);
+    for (const model of artifact.models) {
+      assert.match(model.revision, /^[a-f0-9]{40}$/);
+      assert.equal(model.entries.length, artifact.checkpoints.length);
+      for (const entry of model.entries) {
+        assert.equal(entry.inputHash, artifact.checkpoints.find(c => c.origin === entry.origin).inputHash);
+        assert.equal(entry.quantiles.length, 12);
+        assert.ok(entry.quantiles.every(r => r.length === 3 && r.every(Number.isFinite) && r[0] <= r[1] && r[1] <= r[2]));
+      }
+    }
+  } else {
+    assert.equal(artifact.status, "pending");
+    assert.equal(artifact.models.length, 0);
+    assert.match(html, /No complete pretrained comparison/);
   }
 });

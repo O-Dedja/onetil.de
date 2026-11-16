@@ -1,0 +1,99 @@
+"""CPU-only official inference. Publish only after all models complete all origins."""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from datetime import UTC, datetime
+from importlib.metadata import version
+from pathlib import Path
+
+from onetil_engine.comparison import (
+    CONTEXT,
+    HORIZON,
+    MODELS,
+    checkpoints,
+    digest,
+    score,
+    validate,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "data/registry/germany-electricity-demand.json"
+TARGET = ROOT / "web/public/studies/forecast-comparison.json"
+
+
+def infer(key, tasks):
+    import numpy as np
+    import torch
+    from huggingface_hub import snapshot_download
+    torch.set_num_threads(2)
+    torch.manual_seed(0)
+    snapshot = Path(snapshot_download(MODELS[key]))
+    revision = snapshot.name
+    inputs = [np.array([p["value"] for p in t["context"]], dtype=np.float32) for t in tasks]
+    if key == "chronos-2":
+        from chronos import Chronos2Pipeline
+        model = Chronos2Pipeline.from_pretrained(str(snapshot), device_map="cpu", torch_dtype=torch.float32, local_files_only=True)
+        def predict(x):
+            q, _ = model.predict_quantiles(inputs=[torch.tensor(x)], prediction_length=HORIZON,
+                                           quantile_levels=[0.1, 0.5, 0.9], context_length=CONTEXT, batch_size=1)
+            return q[0][0].detach().cpu().numpy()
+        package = "chronos-forecasting"
+    elif key == "timesfm-2.5":
+        import timesfm
+        model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(str(snapshot), torch_compile=False)
+        model.compile(timesfm.ForecastConfig(max_context=128, max_horizon=HORIZON,
+                      normalize_inputs=True, use_continuous_quantile_head=True,
+                      force_flip_invariance=True, infer_is_positive=False, fix_quantile_crossing=True))
+        def predict(x):
+            _, q = model.forecast(horizon=HORIZON, inputs=[x])
+            return q[0][:, [1, 5, 9]]
+        package = "timesfm"
+    else:
+        from timestral import TimestralForecaster
+        model = TimestralForecaster.from_pretrained(str(snapshot), device="cpu")
+        def predict(x):
+            result = model.forecast(x, prediction_length=HORIZON, clip_nonnegative=False)
+            return np.stack([np.asarray(result.quantile(q)).reshape(-1) for q in (0.1, 0.5, 0.9)], axis=-1)
+        package = "timestral"
+    entries = []
+    with torch.inference_mode():
+        for task, x in zip(tasks, inputs):
+            rows = predict(x).astype(float).tolist()
+            validate(rows)
+            entries.append({"origin": task["origin"], "inputHash": digest(task["context"]), "quantiles": rows,
+                            "scores": score(task["context"], task["actual"], rows)})
+    return {"id": key, "model": MODELS[key], "revision": revision, "packageVersion": version(package), "entries": entries}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=list(MODELS))
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    source = json.loads(SOURCE.read_text())
+    tasks = checkpoints(source["observations"])
+    if args.model:
+        args.output.write_text(json.dumps(infer(args.model, tasks), allow_nan=False))
+        return
+    import tempfile
+    models = []
+    # Separate processes bound peak memory and release each set of weights.
+    with tempfile.TemporaryDirectory() as directory:
+        for key in MODELS:
+            path = Path(directory) / f"{key}.json"
+            subprocess.run([sys.executable, __file__, "--model", key, "--output", str(path)], check=True)
+            models.append(json.loads(path.read_text()))
+    artifact = {"schemaVersion": 1, "status": "ready", "generatedAt": datetime.now(UTC).isoformat(),
+                "sourceHash": digest(source["observations"]), "source": source["provenance"],
+                "observations": source["observations"], "horizon": HORIZON, "contextLimit": CONTEXT,
+                "checkpoints": [{"origin": t["origin"], "inputHash": digest(t["context"]), "contextCount": len(t["context"]),
+                                 "actual": t["actual"]} for t in tasks], "models": models}
+    temporary = TARGET.with_suffix(".tmp")
+    temporary.write_text(json.dumps(artifact, indent=2, allow_nan=False) + "\n")
+    os.replace(temporary, TARGET)
+
+
+if __name__ == "__main__":
+    main()

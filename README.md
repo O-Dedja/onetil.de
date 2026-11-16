@@ -151,3 +151,7 @@ MIT — see [LICENSE](LICENSE). Source datasets have their own terms.
 
 The default forecasting architecture now uses scheduled GitHub computation; see
 [scheduled forecasts](docs/scheduled-forecasts.md). The prior external inference service is optional development tooling and is not required by the website. No model-hosting Cloudflare token is required.
+
+## Economic forecast comparison
+
+The [forecast comparison](docs/forecast-comparison.md) overlays genuine Chronos-2, Google TimesFM 2.5 and Mistral Timestral predictions of Germany electricity demand, with common historical checkpoints and distribution scores. Its dedicated GitHub Actions job publishes complete static artifacts for `/studies/forecast-comparison`.

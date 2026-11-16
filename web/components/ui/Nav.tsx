@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/notes", label: "Notes" },
   { href: "/data", label: "Data" },
   { href: "/studies/eclipse", label: "Study" },
+  { href: "/studies/forecast-comparison", label: "Forecast lab" },
   { href: "/colophon", label: "Colophon" },
 ];
 

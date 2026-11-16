@@ -1,0 +1,51 @@
+name: Forecast comparison
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    branches: [master]
+    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: forecast-comparison
+  cancel-in-progress: false
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_HOME: /tmp/comparison-hub
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/comparison-hub
+          key: comparison-official-weights-v1
+      - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e './engine[dev]' -r scripts/requirements-comparison.txt
+      - run: python -m pytest -q engine/tests/test_comparison.py
+      - run: python scripts/compare_foundation_models.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forecast-comparison
+          path: web/public/studies/forecast-comparison.json
+      - name: Publish complete comparison
+        run: |
+          git config user.name "onetil-bot"
+          git config user.email "bot@onetil.de"
+          git add web/public/studies/forecast-comparison.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish genuine foundation model comparison"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
