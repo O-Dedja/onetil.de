@@ -7,7 +7,7 @@
   "artifactUrl": "/studies/forecast-wind.json",
   "recipe": "daily-v2",
   "status": "ready",
-  "generatedAt": "2026-11-17T18:59:41.248062+00:00",
+  "generatedAt": "2026-11-17T19:06:21.479797+00:00",
   "sourceHash": "a2438ff2d0de27fbd79a0e4898634d02096bd876bfa47b3e7a0e542aeae30fe7",
   "source": {
     "source": "Bundesnetzagentur / SMARD",
@@ -17,7 +17,7 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-11-17T18:32:48.926361+00:00",
+    "retrievedAt": "2026-11-17T19:06:03.409520+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
@@ -7880,6 +7880,8 @@
     {
       "id": "chronos-2",
       "model": "amazon/chronos-2",
+      "kind": "pretrained",
+      "sourceUrl": "https://huggingface.co/amazon/chronos-2",
       "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
       "packageVersion": "2.3.2",
       "entries": [
@@ -8948,13 +8950,13 @@
           ],
           "scores": null
         }
-      ],
-      "kind": "pretrained",
-      "sourceUrl": "https://huggingface.co/amazon/chronos-2"
+      ]
     },
     {
       "id": "timesfm-2.5",
       "model": "google/timesfm-2.5-200m-pytorch",
+      "kind": "pretrained",
+      "sourceUrl": "https://huggingface.co/google/timesfm-2.5-200m-pytorch",
       "revision": "1d952420fba87f3c6dee4f240de0f1a0fbc790e3",
       "packageVersion": "2.0.2",
       "entries": [
@@ -10023,13 +10025,13 @@
           ],
           "scores": null
         }
-      ],
-      "kind": "pretrained",
-      "sourceUrl": "https://huggingface.co/google/timesfm-2.5-200m-pytorch"
+      ]
     },
     {
       "id": "timestral",
       "model": "mistralai/Timestral-209M",
+      "kind": "pretrained",
+      "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
       "revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365",
       "packageVersion": "1.0.0",
       "entries": [
@@ -11098,9 +11100,7 @@
           ],
           "scores": null
         }
-      ],
-      "kind": "pretrained",
-      "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M"
+      ]
     },
     {
       "id": "autoarima",
