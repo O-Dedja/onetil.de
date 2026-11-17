@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/probe_world_sources.py
+        env:
+          STACKEXCHANGE_API_KEY: ${{ secrets.STACKEXCHANGE_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: world-source-probes
