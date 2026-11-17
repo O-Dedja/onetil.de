@@ -1,0 +1,132 @@
+[
+  {
+    "source": "stack",
+    "status": 200,
+    "bytes": 12,
+    "head": "{\"total\":39}",
+    "tail": "{\"total\":39}",
+    "keys": [
+      "total"
+    ]
+  },
+  {
+    "source": "stack-explorer",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "source": "ice",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "source": "hong-kong",
+    "status": 200,
+    "bytes": 3424869,
+    "head": "\ufeffDate,Control Point,Arrival / Departure,Hong Kong Residents,Mainland Visitors,Other Visitors,Total,\r\n01-01-2021,Airport,Arrival,341,0,9,350,\r\n01-01-2021,Airport,Departure,803,17,28,848,\r\n01-01-2021,Express Rail Link West Kowloon,Arrival,0,0,0,0,\r\n01-01-2021,Express Rail Link West Kowloon,Departure,0,0,0,0,\r\n01-01-2021,Hung Hom,Arrival,0,0,0,0,\r\n01-01-2021,Hung Hom,Departure,0,0,0,0,\r\n01-01-2021,Lo Wu,Arrival,0,0,0,0,\r\n01-01-2021,Lo Wu,Departure",
+    "tail": "rry Terminal,Arrival,454,270,54,778,\r\n16-11-2026,China Ferry Terminal,Departure,354,254,60,668,\r\n16-11-2026,Harbour Control,Arrival,0,1,60,61,\r\n16-11-2026,Harbour Control,Departure,0,0,70,70,\r\n16-11-2026,Kai Tak Cruise Terminal,Arrival,1897,851,2305,5053,\r\n16-11-2026,Kai Tak Cruise Terminal,Departure,1835,2287,1147,5269,\r\n16-11-2026,Macao Ferry Terminal,Arrival,4865,1416,2717,8998,\r\n16-11-2026,Macao Ferry Terminal,Departure,3855,1851,2584,8290,\r\n"
+  },
+  {
+    "source": "fraser-daily",
+    "status": 200,
+    "bytes": 1990,
+    "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"id\":\"08MF005.2025-02-28\",\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45423889160156,49.38595962524414]},\"properties\":{\"IDENTIFIER\":\"08MF005.2025-02-28\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"STATION_NUMBER\":\"08MF005\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATE\":\"2025-02-28\",\"LEVEL\":null,\"DISCHARGE\":null,\"DISCHARGE_SYMBOL_EN\":null,\"DISCHARGE_SYMBOL_FR\":null,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\"",
+    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:22:01.042420Z\"}",
+    "keys": [
+      "type",
+      "features",
+      "numberMatched",
+      "numberReturned",
+      "links",
+      "timeStamp"
+    ],
+    "properties": [
+      {
+        "IDENTIFIER": "08MF005.2025-02-28",
+        "STATION_NAME": "FRASER RIVER AT HOPE",
+        "STATION_NUMBER": "08MF005",
+        "PROV_TERR_STATE_LOC": "BC",
+        "DATE": "2025-02-28",
+        "LEVEL": null,
+        "DISCHARGE": null,
+        "DISCHARGE_SYMBOL_EN": null,
+        "DISCHARGE_SYMBOL_FR": null,
+        "LEVEL_SYMBOL_EN": null,
+        "LEVEL_SYMBOL_FR": null
+      },
+      {
+        "IDENTIFIER": "08MF005.2025-02-27",
+        "STATION_NAME": "FRASER RIVER AT HOPE",
+        "STATION_NUMBER": "08MF005",
+        "PROV_TERR_STATE_LOC": "BC",
+        "DATE": "2025-02-27",
+        "LEVEL": null,
+        "DISCHARGE": null,
+        "DISCHARGE_SYMBOL_EN": null,
+        "DISCHARGE_SYMBOL_FR": null,
+        "LEVEL_SYMBOL_EN": null,
+        "LEVEL_SYMBOL_FR": null
+      }
+    ]
+  },
+  {
+    "source": "fraser-realtime",
+    "status": 200,
+    "bytes": 2076,
+    "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-11-17T18:10:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-11-17T18:10:00Z\",\"DATETIME_LST\":\"2026-11-17T10:10:00-08:00\",\"LEVEL\":3.838,\"DISCHARGE\":1530.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
+    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:22:01.313783Z\"}",
+    "keys": [
+      "type",
+      "features",
+      "numberMatched",
+      "numberReturned",
+      "links",
+      "timeStamp"
+    ],
+    "properties": [
+      {
+        "IDENTIFIER": "08MF005.2026-11-17T18:10:00Z",
+        "STATION_NUMBER": "08MF005",
+        "STATION_NAME": "FRASER RIVER AT HOPE",
+        "PROV_TERR_STATE_LOC": "BC",
+        "DATETIME": "2026-11-17T18:10:00Z",
+        "DATETIME_LST": "2026-11-17T10:10:00-08:00",
+        "LEVEL": 3.838,
+        "DISCHARGE": 1530.0,
+        "LEVEL_SYMBOL_EN": null,
+        "LEVEL_SYMBOL_FR": null,
+        "DISCHARGE_SYMBOL_EN": null,
+        "DISCHARGE_SYMBOL_FR": null
+      },
+      {
+        "IDENTIFIER": "08MF005.2026-11-17T18:05:00Z",
+        "STATION_NUMBER": "08MF005",
+        "STATION_NAME": "FRASER RIVER AT HOPE",
+        "PROV_TERR_STATE_LOC": "BC",
+        "DATETIME": "2026-11-17T18:05:00Z",
+        "DATETIME_LST": "2026-11-17T10:05:00-08:00",
+        "LEVEL": 3.831,
+        "DISCHARGE": 1520.0,
+        "LEVEL_SYMBOL_EN": null,
+        "LEVEL_SYMBOL_FR": null,
+        "DISCHARGE_SYMBOL_EN": null,
+        "DISCHARGE_SYMBOL_FR": null
+      }
+    ]
+  },
+  {
+    "source": "nyc",
+    "status": 200,
+    "bytes": 39,
+    "head": "[{\"latest\":\"2026-11-16T02:06:28.000\"}]\n",
+    "tail": "[{\"latest\":\"2026-11-16T02:06:28.000\"}]\n"
+  },
+  {
+    "source": "nyc-metadata",
+    "status": 200,
+    "bytes": 25591,
+    "metadata": {
+      "name": "311 Service Requests from 2020 to Present",
+      "rowsUpdatedAt": 1794885259,
+      "dataUpdatedAt": null
+    }
+  }
+]
