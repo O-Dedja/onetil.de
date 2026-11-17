@@ -1,7 +1,8 @@
 {
-  "condition": "pending",
-  "checkedAt": null,
-  "lastAvailableDate": null,
-  "requiredDate": null,
-  "message": "Awaiting the first validated source history."
+  "condition": "ok",
+  "checkedAt": "2026-11-17T19:45:39.980763+00:00",
+  "requiredDate": "2026-11-16",
+  "lastAvailableDate": "2026-11-16",
+  "message": "",
+  "historyCount": 1465
 }

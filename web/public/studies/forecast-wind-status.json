@@ -1,7 +1,8 @@
 {
   "condition": "ok",
-  "checkedAt": "2026-11-17T19:06:03.409520+00:00",
+  "checkedAt": "2026-11-17T19:43:19.573400+00:00",
+  "requiredDate": "2026-11-16",
   "lastAvailableDate": "2026-11-16",
-  "requiredDate": null,
-  "message": ""
+  "message": "",
+  "historyCount": 1781
 }

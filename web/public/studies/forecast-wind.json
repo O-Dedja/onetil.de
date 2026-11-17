@@ -7,7 +7,7 @@
   "artifactUrl": "/studies/forecast-wind.json",
   "recipe": "daily-v2",
   "status": "ready",
-  "generatedAt": "2026-11-17T19:06:21.479797+00:00",
+  "generatedAt": "2026-11-17T19:43:35.027766+00:00",
   "sourceHash": "a2438ff2d0de27fbd79a0e4898634d02096bd876bfa47b3e7a0e542aeae30fe7",
   "source": {
     "source": "Bundesnetzagentur / SMARD",
@@ -17,14 +17,17 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-11-17T19:06:03.409520+00:00",
+    "retrievedAt": "2026-11-17T19:43:19.573420+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
     "lastObservation": "2026-11-16",
     "transformation": "Sum of observed SMARD onshore (4067) and offshore (1225) daily generation, Germany; MWh divided by 1000 to GWh; Europe/Berlin delivery dates; only matching, complete days",
     "missingValueTreatment": "No imputation. Gaps and source lag over three days fail the refresh; previous complete artifact is retained.",
-    "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised"
+    "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised",
+    "dayTimeZone": "Europe/Berlin",
+    "expectedObservation": "2026-11-16",
+    "publicationStatus": "current"
   },
   "observations": [
     {

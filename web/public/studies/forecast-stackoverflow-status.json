@@ -1,7 +1,8 @@
 {
-  "condition": "pending",
-  "checkedAt": null,
-  "lastAvailableDate": null,
-  "requiredDate": null,
-  "message": "Awaiting the first validated source history."
+  "condition": "backfilling",
+  "checkedAt": "2026-11-17T19:43:44.118156+00:00",
+  "requiredDate": "2026-11-16",
+  "lastAvailableDate": "2026-11-16",
+  "message": "Stack Overflow history is backfilling within the API quota: 248 of 680 daily counts collected. A free Stack Exchange API key can accelerate the initial backfill.",
+  "historyCount": 248
 }

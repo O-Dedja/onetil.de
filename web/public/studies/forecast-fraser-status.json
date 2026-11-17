@@ -1,7 +1,8 @@
 {
-  "condition": "pending",
-  "checkedAt": null,
-  "lastAvailableDate": null,
-  "requiredDate": null,
-  "message": "Awaiting the first validated source history."
+  "condition": "insufficient-history",
+  "checkedAt": "2026-11-17T19:45:54.895033+00:00",
+  "requiredDate": "2026-11-16",
+  "lastAvailableDate": "2026-11-16",
+  "message": "Only 14 consecutive complete observations are available; 680 are required.",
+  "historyCount": 14
 }

@@ -5862,12 +5862,15 @@
     "datasetName": "BTC-USD daily closing trade price",
     "sourceUrl": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
     "apiUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-    "retrievedAt": "2026-11-17T19:06:21.566978+00:00",
+    "retrievedAt": "2026-11-17T19:43:35.199057+00:00",
     "frequency": "daily",
     "units": "USD",
     "geography": "Coinbase Exchange BTC-USD market",
     "lastObservation": "2026-11-16",
     "transformation": "Final traded price (close) in each complete 86400-second BTC-USD UTC candle; current UTC day excluded; one exchange, not a global fixing",
-    "missingValueTreatment": "No imputation. Missing or delayed daily candles fail refresh and retain the previous complete comparison."
+    "missingValueTreatment": "No imputation. Missing or delayed daily candles fail refresh and retain the previous complete comparison.",
+    "dayTimeZone": "UTC",
+    "expectedObservation": "2026-11-16",
+    "publicationStatus": "current"
   }
 }
