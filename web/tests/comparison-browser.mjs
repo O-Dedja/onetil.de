@@ -27,7 +27,8 @@ if (process.argv.includes('--fixture')) {
   base = `http://127.0.0.1:${fixtureServer.address().port}`;
 }
 
-const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH});
+const proxyUrl = process.env.BROWSER_USE_ENV_PROXY && process.env.HTTPS_PROXY ? new URL(process.env.HTTPS_PROXY) : null;
+const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH, ...(proxyUrl ? {proxy:{server:proxyUrl.origin,username:decodeURIComponent(proxyUrl.username),password:decodeURIComponent(proxyUrl.password)}} : {})});
 try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({viewport:{width,height:1000}});
@@ -42,12 +43,14 @@ try {
     for (const checkbox of await page.getByRole('checkbox').all()) {
       assert.equal(await checkbox.isChecked(), true);
       await checkbox.uncheck(); assert.equal(await checkbox.isChecked(), false);
-      if (artifact.status === 'ready') assert.equal(await plot.evaluate(el=>el.data.length),7);
+      if (artifact.status === 'ready') await page.waitForFunction(()=>document.querySelector('[data-testid=forecast-plot]').data.length === 7);
       await checkbox.check();
+      if (artifact.status === 'ready') await page.waitForFunction(()=>document.querySelector('[data-testid=forecast-plot]').data.length === 10);
     }
     if (artifact.status === 'ready') {
       await page.getByLabel('Forecast origin', {exact:true}).selectOption(String(artifact.checkpoints.length-1));
       await page.getByText('0 later observations', {exact:false}).waitFor();
+      await page.getByLabel('Score window').selectOption('checkpoint');
       assert.match(await page.locator('table').first().innerText(), /—/);
       await page.getByLabel('Score window').selectOption('all');
       assert.match(await page.locator('table').first().locator('tbody').innerText(), /\d+\.\d%/);
@@ -57,6 +60,7 @@ try {
       assert.equal(await page.getByLabel('Forecast origin', {exact:true}).isDisabled(), true);
       assert.equal(await plot.evaluate(el=>el.data.length),1);
     }
+    await plot.scrollIntoViewIfNeeded();
     const originalRange = await plot.evaluate(el=>[...el._fullLayout.xaxis.range]);
     const box = await plot.locator('.nsewdrag').boundingBox();
     await page.mouse.move(box.x+box.width*.2,box.y+box.height*.2);
@@ -68,6 +72,17 @@ try {
     assert.deepEqual(await plot.evaluate(el=>el._fullLayout.xaxis.range),originalRange);
     await plot.locator('[data-title="Pan"]').click();
     assert.equal(await plot.evaluate(el=>el._fullLayout.dragmode),'pan');
+    const hoverPoint = await plot.evaluate(el => {
+      const x = el._fullLayout.xaxis, y = el._fullLayout.yaxis;
+      const trace = el.data.at(-1);
+      const visible = trace.x.map((date,i)=>({date,value:trace.y[i]})).filter(p=>Date.parse(p.date)>Date.parse(x.range[0]) && Date.parse(p.date)<Date.parse(x.range[1]));
+      const point = visible[Math.floor(visible.length/2)];
+      return {x:x._offset+x.d2p(point.date),y:y._offset+y.d2p(point.value)};
+    });
+    await plot.scrollIntoViewIfNeeded();
+    const chartBox = await plot.boundingBox();
+    await page.mouse.move(chartBox.x+hoverPoint.x,chartBox.y+hoverPoint.y);
+    await page.getByText(/Observed:/).waitFor();
     await page.getByText('Accessible forecast values', {exact:false}).click();
     assert.equal(await page.locator('details table tbody tr').count(), artifact.horizon);
     if (process.env.BROWSER_ARTIFACT_DIR) await page.screenshot({path:`${process.env.BROWSER_ARTIFACT_DIR}/comparison-${width}.png`,fullPage:true});

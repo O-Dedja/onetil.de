@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
@@ -9,7 +10,7 @@ for (let attempt=0; attempt<12; attempt++) {
   try {
     const response = await fetch(new URL(`/studies/forecast-comparison.json?verification=${Date.now()}`,base), {signal:AbortSignal.timeout(10000),cache:'no-store'});
     assert.equal(response.status,200);
-    assert.deepEqual(await response.json(), expected, 'Published comparison must match the artifact built by this deployment');
+    assert.ok(isDeepStrictEqual(await response.json(), expected), 'Published comparison must match the artifact built by this deployment');
     verified = true; break;
   } catch(error) {
     console.log(`Deployment not yet verified (${attempt+1}/12): ${error.message}`);

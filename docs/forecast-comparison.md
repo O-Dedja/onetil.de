@@ -1,50 +1,52 @@
-# Economic forecasting comparison
+# Living economic forecast comparison
 
-`/studies/forecast-comparison` compares Germany monthly electricity demand in TWh.
-It deliberately uses exactly three pretrained models and no fallback forecast.
+`/studies/forecast-comparison` compares German daily realised electricity consumption in GWh, fetched from the Bundesnetzagentur's official SMARD feed (filter 410, Germany). This replaces the lagging OWID monthly archive. The chart defaults to the most recent origin and uses Plotly for date-range zoom, pan, a range slider, unified hover values/intervals, reset and image export. The accessible table and download remain available independently of the chart.
 
-Official sources checked 2026-11-16:
+## Refresh to publication
 
-- https://github.com/amazon-science/chronos-forecasting — `amazon/chronos-2`.
-- https://github.com/google-research/timesfm/tree/v2.0.2 — `google/timesfm-2.5-200m-pytorch` (Apache 2.0). Google's current README states that 3.0 weights prohibit self-hosted production use; 2.5 is intentional.
-- https://github.com/mistralai/timestral — `mistralai/Timestral-209M`, officially released with CPU inference. Repository code is Apache 2.0; weights use Modified MIT as linked from the official README/model card.
+`Forecast comparison` runs every six hours, on relevant code pushes, or manually:
 
-## Reproduce
+1. `scripts/refresh_comparison_source.py` fetches the official daily aggregates, converts MWh to GWh and uses Europe/Berlin delivery dates. It excludes the current local day and null values. A missing date, invalid value, short history, or last observation more than three days old fails the run. No observations are imputed.
+2. `scripts/compare_foundation_models.py` runs genuine `amazon/chronos-2`, `google/timesfm-2.5-200m-pytorch` and `mistralai/Timestral-209M` weights on CPU in separate processes. Unchanged input hashes, model revisions, package versions and recipe permit prediction reuse; scores are recomputed from the snapshot. Otherwise inference runs again.
+3. Only a complete success atomically replaces the public JSON and commits both source and forecast artifacts. Failures preserve the last complete publication, with its original observation and check timestamps.
+4. Cloudflare Workers Builds watches the repository and deploys the commits. The optional GitHub `Deploy web` workflow also listens to completion of the comparison job when enabled. Verify the actual Cloudflare check and deployed artifact; a Git push alone proves neither.
 
-Use Python 3.12 and the existing checkout. From the repository root:
+The page separately shows last observation, source check and forecast calculation timestamps. It flags observation lag over three days or source checks older than twelve hours. Open pages check for new complete publications every five minutes and on returning to the tab. This is an automatically refreshed public feed, not an instantaneous meter: source publication delays and provisional revisions remain possible.
+
+## Fair scores
+
+All models receive the same 512 daily values ending at the origin, and predict the next 28 days. Six consecutive, non-overlapping 28-day historical windows precede the latest origin. Historical windows use all 28 observed outcomes; the current live origin is unscored. Aggregate scores average only complete, matched model checkpoints, regardless of visible curves.
+
+MAE scores q50; MASE uses the mean absolute lag-seven difference in training data only; mean pinball loss gives equal weight to q10, q50 and q90; coverage measures the central 80% band and width reports its sharpness. Zero seasonal scale produces null MASE. Input hashes, exact weight revisions and package versions accompany every publication. These are revised-data retrospective tests; foundation-model pretraining may have included public observations. They are not an independently unseen benchmark or a real-time data-vintage backtest.
+
+## Official models
+
+- Amazon: https://github.com/amazon-science/chronos-forecasting — Chronos-2, direct quantiles.
+- Google: https://github.com/google-research/timesfm/tree/v2.0.2 — TimesFM 2.5, continuous quantile head, upstream crossing correction, normalization and flip invariance. Its weights are Apache 2.0; the newer 3.0 weights prohibit self-hosted production use. CPU torch compilation is disabled.
+- Mistral: https://github.com/mistralai/timestral — Timestral-209M, official standalone CPU inference. Source is Apache 2.0; weights use Modified MIT as linked in the model card. Uses upstream symmetric averaging. Both TimesFM and Timestral nonnegative clipping are disabled; no intervals are fitted to the holdouts.
+
+There is no paid inference endpoint, API key, model server, or fourth model. Source attribution: Bundesnetzagentur / SMARD, CC BY 4.0; provisional observations can be revised.
+
+## Reproduce and validate
+
+Use the existing checkout and Python 3.12. From the repository root:
 
 ```sh
 .venv/bin/pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/pip install -e './engine[dev]' -r scripts/requirements-comparison.txt
+.venv/bin/python scripts/refresh_comparison_source.py
 HF_HOME=/workspace/.cache/comparison-hub .venv/bin/python scripts/compare_foundation_models.py
-.venv/bin/pytest -q engine/tests/test_comparison.py
+.venv/bin/pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py
 ```
 
-Downloads require huggingface.co and its Hub/CDN subdomains. Packages/source are pinned; each generated artifact records resolved weight commit IDs and package versions. No API keys or paid inference service. Each model runs in a separate process, two CPU threads, to release model memory before the next one. TimesFM torch compilation is disabled to avoid CPU compilation overhead. Both TimesFM and Timestral nonnegative clipping are disabled; TimesFM uses its official continuous quantile head, flip invariance, normalization and crossing correction. Timestral uses its official symmetric averaging and quantile processing. No additional interval fitting is performed.
+Source requests require `www.smard.de`; weights require Hugging Face and its CDN hosts. Readiness tests cover DST dates, energy-unit conversion, current-day exclusion, stale/gapped sources, prefix isolation, finite ordered quantiles and hand-checked scores.
 
-`Forecast comparison` runs weekly, manually, or on changes to its implementation. All three models must succeed for every checkpoint before an atomic artifact replacement. Failure leaves the last complete comparison untouched and fails the workflow. The initial checked-in artifact explicitly says pending and contains no model predictions. The job commits the full JSON under `web/public/studies`; `Deploy web` listens to this workflow's completion because GITHUB_TOKEN commits do not trigger push workflows. Production deployment still uses the existing Cloudflare bindings and gate. No new cloud resources are created.
-
-After a successful job, verify all three model revisions and entries in the public JSON, then verify the deployed page and JSON match the generated artifact. A successful push or build alone does not prove inference or deployment completed.
-
-## Evaluation
-
-The input series must have a complete, unique monthly calendar. Contexts end exactly at the forecast origin, with a common maximum of 120 values. December 2019–2024 origins supply complete, non-overlapping 12-month holdouts; the final observed month supplies an unscored live origin. The source snapshot travels with the forecast, so data refreshes do not silently change the plotted/scored outcomes. Updating the comparison recomputes from the latest snapshot.
-
-Score each complete window on all 12 observed months: median MAE; seasonal MASE using mean absolute lag-12 differences in training only; mean pinball at q10/q50/q90; central 80% coverage and mean interval width. Zero seasonal scale yields null MASE. Aggregate scores average matched complete windows equally; hiding a curve does not change the scoring cohort. No live or partially observed window is scored.
-
-This is revised-data retrospective evaluation. Public pretraining contamination is possible; it is not an independently unseen benchmark, a data-vintage backtest, or evidence of general superiority.
-
-## Web validation
-
-From `web`, run lint, tests, typecheck, Next build and Vinext build sequentially, then start the built Worker. Run:
+From `web`, run lint, unit tests, typecheck, Next build, then Vinext build sequentially. Start the built Worker, then:
 
 ```sh
 TEST_BASE_URL=http://127.0.0.1:8787 npm run test:production
 TEST_BASE_URL=http://127.0.0.1:8787 CHROMIUM_PATH=/usr/bin/chromium node tests/comparison-browser.mjs
+TEST_BASE_URL=https://onetil.de node tests/verify-deployment.mjs
 ```
 
-The browser test needs Playwright in the tooling environment (`PLAYWRIGHT_MODULE` may point to it). It checks desktop/mobile layout, hydration, model visibility, table access, and checkpoint controls when a ready artifact is present. Pending output cannot validate real inference or ready-state interaction.
-
-To exercise the ready-state controls without downloading weights, run the same browser script with `--fixture`. It bundles the actual component against explicitly synthetic, in-memory test quantiles; nothing is written to the public artifact. This does not validate pretrained inference.
-
-Production deployment now waits for the exact comparison JSON to propagate at `https://onetil.de`, then runs the full deployed functional smoke suite. A successful run uploads a `deployment-verification` artifact containing the deployed commit, comparison digest, model revisions and timestamp. Local validation of this verifier proves its checks work; inspect the production Actions result before claiming the public deployment was verified.
+The browser test needs Playwright in the tooling environment (`PLAYWRIGHT_MODULE` can point to it). It exercises desktop/mobile layout, hydration, visibility controls, genuine drag zoom, reset, pan mode, checkpoint selection, scores and table access. `--fixture` uses synthetic in-memory quantiles only for component interaction tests and never writes public model artifacts. The deployment verifier compares the exact public JSON with the checkout and runs all functional smoke tests; a successful GitHub deployment workflow uploads a verification receipt.

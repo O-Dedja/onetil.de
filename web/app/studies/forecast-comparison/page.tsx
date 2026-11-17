@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 export default function ComparisonPage() {
   return <div className={styles.wrap}>
-    <header className={styles.hero}><p className="eyebrow">Forecasting laboratory / 001</p><h1>An economy in the meter.</h1><p className={styles.lead}>How much electricity will Germany need next?</p><p>Germany’s daily electricity demand, refreshed every six hours from the official SMARD feed. Compare three pretrained models, explore their uncertainty, and test past forecasts.</p></header>
+    <header className={styles.hero}><p className="eyebrow">Forecasting laboratory / 001</p><h1>An economy in the meter.</h1><p className={styles.lead}>How much electricity will Germany need next?</p><p>Live daily demand from SMARD. Three pretrained models, a shared history, and uncertainty you can explore.</p></header>
     <ForecastComparison data={comparison as Comparison}/>
     <details className={styles.method}><summary>How the comparison stays fair</summary><div className={styles.grid}>
       <div><h3>Same cutoff</h3><p>All models receive the same 512 daily observations and predict the next 28 days. Six non-overlapping historical windows are scored on identical observed dates; the latest origin remains unscored. No future covariates, tuning or imputed observations.</p></div>

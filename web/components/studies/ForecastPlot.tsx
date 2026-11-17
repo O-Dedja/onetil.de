@@ -12,7 +12,7 @@ export function ForecastPlot({ observations, origin, dates, forecasts, units }: 
   const container = useRef<HTMLDivElement>(null);
   const plotly = useRef<typeof import("plotly.js") | null>(null);
   const [error, setError] = useState(false);
-  useEffect(() => () => { if (container.current) plotly.current?.purge(container.current); }, []);
+  useEffect(() => { const element = container.current; return () => { if (element) plotly.current?.purge(element); }; }, []);
   useEffect(() => {
     const element = container.current;
     if (!element) return;
@@ -29,7 +29,7 @@ export function ForecastPlot({ observations, origin, dates, forecasts, units }: 
         const line = css.getPropertyValue("--line").trim() || "#dcdbd4";
         const traces: Data[] = [];
         for (const model of forecasts) {
-          const fill = model.color + "22";
+          const fill = `rgba(${parseInt(model.color.slice(1,3),16)},${parseInt(model.color.slice(3,5),16)},${parseInt(model.color.slice(5,7),16)},0.12)`;
           traces.push({ type: "scatter", mode: "lines", x: dates, y: model.quantiles.map(q => q[0]),
             line: { width: 0 }, legendgroup: model.id, showlegend: false, hoverinfo: "skip" });
           traces.push({ type: "scatter", mode: "lines", x: dates, y: model.quantiles.map(q => q[2]),
@@ -46,13 +46,16 @@ export function ForecastPlot({ observations, origin, dates, forecasts, units }: 
         const start = observations.filter(p=>p.date<=origin).slice(-90)[0]?.date ?? observations[0].date;
         await Plotly.react(element, traces, {
           autosize:true, height:400, margin:{l:60,r:15,t:18,b:48}, paper_bgcolor:"transparent",plot_bgcolor:"transparent",
-          font:{family:"IBM Plex Sans, sans-serif",color:ink,size:12}, hovermode:"x unified", dragmode:"zoom",
+          font:{family:"IBM Plex Sans, sans-serif",color:ink,size:12},
+          hoverlabel:{bgcolor:css.getPropertyValue("--paper-raised").trim(),bordercolor:line,font:{color:ink}},
+          modebar:{bgcolor:"transparent",color:ink,activecolor:ink}, hovermode:"x unified", dragmode:"zoom",
           uirevision:origin, xaxis:{type:"date",range:[start,dates.at(-1)!],gridcolor:line,rangeslider:{visible:true,thickness:.1},
             rangeselector:{buttons:[{count:1,label:"1m",step:"month",stepmode:"backward"},{count:3,label:"3m",step:"month",stepmode:"backward"},{step:"all",label:"All"}],bgcolor:css.getPropertyValue("--paper-raised").trim(),activecolor:line}},
           yaxis:{title:{text:units},gridcolor:line,zeroline:false,fixedrange:false},
           shapes:[{type:"line",xref:"x",x0:origin,x1:origin,yref:"paper",y0:0,y1:1,line:{color:ink,width:1,dash:"dot"}}],
         }, {responsive:true,scrollZoom:true,displaylogo:false,displayModeBar:true,modeBarButtonsToRemove:["select2d","lasso2d"],toImageButtonOptions:{filename:"onetil-forecast-comparison",scale:2}});
         if (disposed) return;
+        setError(false);
         element.dataset.ready = "true";
         observer?.disconnect();
         observer = new ResizeObserver(() => { if (!disposed) void Plotly.Plots.resize(element); });
