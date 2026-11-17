@@ -7122,7 +7122,7 @@
     },
     {
       "date": "2026-11-16",
-      "value": 1415.89048
+      "value": 1418.66196
     }
   ],
   "provenance": {
@@ -7130,7 +7130,7 @@
     "datasetName": "Germany daily realised electricity consumption",
     "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
     "apiUrl": "https://www.smard.de/app/chart_data/410/DE/index_day.json",
-    "retrievedAt": "2026-11-17T06:37:12.821945+00:00",
+    "retrievedAt": "2026-11-17T12:33:20.903820+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
