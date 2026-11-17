@@ -14,6 +14,205 @@
     "error": "HTTP Error 403: Forbidden"
   },
   {
+    "source": "stack-info",
+    "quota_max": 300,
+    "quota_remaining": 299,
+    "backoff": null
+  },
+  {
+    "source": "ice-index",
+    "files": [
+      "../",
+      "N_seaice_extent_climatology_1981-2010_v4.0.csv",
+      "N_seaice_extent_daily_v4.0.csv"
+    ]
+  },
+  {
+    "source": "ice-v4",
+    "status": 200,
+    "bytes": 1914973,
+    "head": "Year, Month, Day,     Extent,    Missing, Source Data\nYYYY,    MM,  DD, 10^6 sq km, 10^6 sq km, Source data product web sites: http://nsidc.org/data/nsidc-0081.html and http://nsidc.org/data/nsidc-0051.html\n1978,    10,  26,     10.231,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.26/nt_19781026_n07_v1.1_n.bin']\n1978,    10,  28,     10.420,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.28/nt_19781028_n07_v1.1_n.bin']\n1978,    10,  30,    ",
+    "tail": "C-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\"\n2026,    11,  15,      8.999,      0.000, ['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\n2026,    11,  16,      9.019,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261116_v2.0.nc']\"\n"
+  },
+  {
+    "source": "canada-collections",
+    "collections": [
+      {
+        "id": "hydrometric-stations",
+        "title": "Hydrometric Data - Monitoring Stations",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          },
+          "temporal": {
+            "interval": [
+              [
+                "1850-01-01T00:00:00+00:00",
+                null
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "hydrometric-daily-mean",
+        "title": "Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          },
+          "temporal": {
+            "interval": [
+              [
+                "1850-01-01T00:00:00+00:00",
+                null
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "hydrometric-monthly-mean",
+        "title": "Hydrometric Historical Data (HYDAT) - Monthly Mean of Water Level or Flow",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          },
+          "temporal": {
+            "interval": [
+              [
+                "1850-01-01T00:00:00+00:00",
+                null
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "hydrometric-annual-statistics",
+        "title": "Hydrometric Historical Data (HYDAT) - Annual Maximum and Minimum Daily Water Level or Flow",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          },
+          "temporal": {
+            "interval": [
+              [
+                "1850-01-01T00:00:00+00:00",
+                null
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "hydrometric-annual-peaks",
+        "title": "Hydrometric Historical Data (HYDAT) - Annual Maximum and Minimum Instantaneous Water Level or Flow",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          },
+          "temporal": {
+            "interval": [
+              [
+                "1850-01-01T00:00:00+00:00",
+                null
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "hydrometric-realtime",
+        "title": "Hydrometric Data - Real-time",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                -142,
+                42,
+                -52,
+                84
+              ]
+            ],
+            "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "source": "fraser-earliest",
+    "status": 200,
+    "bytes": 1592,
+    "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-10-18T08:00:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-10-18T08:00:00Z\",\"DATETIME_LST\":\"2026-10-18T00:00:00-08:00\",\"LEVEL\":4.164,\"DISCHARGE\":1840.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
+    "tail": "=html&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=1&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:25:15.916097Z\"}",
+    "keys": [
+      "type",
+      "features",
+      "numberMatched",
+      "numberReturned",
+      "links",
+      "timeStamp"
+    ],
+    "properties": [
+      {
+        "IDENTIFIER": "08MF005.2026-10-18T08:00:00Z",
+        "STATION_NUMBER": "08MF005",
+        "STATION_NAME": "FRASER RIVER AT HOPE",
+        "PROV_TERR_STATE_LOC": "BC",
+        "DATETIME": "2026-10-18T08:00:00Z",
+        "DATETIME_LST": "2026-10-18T00:00:00-08:00",
+        "LEVEL": 4.164,
+        "DISCHARGE": 1840.0,
+        "LEVEL_SYMBOL_EN": null,
+        "LEVEL_SYMBOL_FR": null,
+        "DISCHARGE_SYMBOL_EN": null,
+        "DISCHARGE_SYMBOL_FR": null
+      }
+    ]
+  },
+  {
     "source": "ice",
     "error": "HTTP Error 404: Not Found"
   },
@@ -22,14 +221,581 @@
     "status": 200,
     "bytes": 3424869,
     "head": "\ufeffDate,Control Point,Arrival / Departure,Hong Kong Residents,Mainland Visitors,Other Visitors,Total,\r\n01-01-2021,Airport,Arrival,341,0,9,350,\r\n01-01-2021,Airport,Departure,803,17,28,848,\r\n01-01-2021,Express Rail Link West Kowloon,Arrival,0,0,0,0,\r\n01-01-2021,Express Rail Link West Kowloon,Departure,0,0,0,0,\r\n01-01-2021,Hung Hom,Arrival,0,0,0,0,\r\n01-01-2021,Hung Hom,Departure,0,0,0,0,\r\n01-01-2021,Lo Wu,Arrival,0,0,0,0,\r\n01-01-2021,Lo Wu,Departure",
-    "tail": "rry Terminal,Arrival,454,270,54,778,\r\n16-11-2026,China Ferry Terminal,Departure,354,254,60,668,\r\n16-11-2026,Harbour Control,Arrival,0,1,60,61,\r\n16-11-2026,Harbour Control,Departure,0,0,70,70,\r\n16-11-2026,Kai Tak Cruise Terminal,Arrival,1897,851,2305,5053,\r\n16-11-2026,Kai Tak Cruise Terminal,Departure,1835,2287,1147,5269,\r\n16-11-2026,Macao Ferry Terminal,Arrival,4865,1416,2717,8998,\r\n16-11-2026,Macao Ferry Terminal,Departure,3855,1851,2584,8290,\r\n"
+    "tail": "rry Terminal,Arrival,454,270,54,778,\r\n16-11-2026,China Ferry Terminal,Departure,354,254,60,668,\r\n16-11-2026,Harbour Control,Arrival,0,1,60,61,\r\n16-11-2026,Harbour Control,Departure,0,0,70,70,\r\n16-11-2026,Kai Tak Cruise Terminal,Arrival,1897,851,2305,5053,\r\n16-11-2026,Kai Tak Cruise Terminal,Departure,1835,2287,1147,5269,\r\n16-11-2026,Macao Ferry Terminal,Arrival,4865,1416,2717,8998,\r\n16-11-2026,Macao Ferry Terminal,Departure,3855,1851,2584,8290,\r\n",
+    "days": 2146,
+    "lastDays": {
+      "2026-11-15": [
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Airport",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "39413",
+          "Mainland Visitors": "11720",
+          "Other Visitors": "22824",
+          "Total": "73957",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Airport",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "31108",
+          "Mainland Visitors": "15590",
+          "Other Visitors": "27412",
+          "Total": "74110",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Express Rail Link West Kowloon",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "33546",
+          "Mainland Visitors": "33038",
+          "Other Visitors": "3637",
+          "Total": "70221",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Express Rail Link West Kowloon",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "16076",
+          "Mainland Visitors": "30948",
+          "Other Visitors": "3201",
+          "Total": "50225",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Lo Wu",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "113483",
+          "Mainland Visitors": "20024",
+          "Other Visitors": "1249",
+          "Total": "134756",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Lo Wu",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "78610",
+          "Mainland Visitors": "26491",
+          "Other Visitors": "1174",
+          "Total": "106275",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Lok Ma Chau Spur Line",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "74821",
+          "Mainland Visitors": "28019",
+          "Other Visitors": "812",
+          "Total": "103652",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Lok Ma Chau Spur Line",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "54948",
+          "Mainland Visitors": "25747",
+          "Other Visitors": "679",
+          "Total": "81374",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Heung Yuen Wai",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "51737",
+          "Mainland Visitors": "12371",
+          "Other Visitors": "330",
+          "Total": "64438",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Heung Yuen Wai",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "37410",
+          "Mainland Visitors": "7871",
+          "Other Visitors": "305",
+          "Total": "45586",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Hong Kong-Zhuhai-Macao Bridge",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "52622",
+          "Mainland Visitors": "8878",
+          "Other Visitors": "7204",
+          "Total": "68704",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Hong Kong-Zhuhai-Macao Bridge",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "28082",
+          "Mainland Visitors": "11952",
+          "Other Visitors": "7969",
+          "Total": "48003",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Huanggang",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "71396",
+          "Mainland Visitors": "15282",
+          "Other Visitors": "981",
+          "Total": "87659",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Huanggang",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "47381",
+          "Mainland Visitors": "20406",
+          "Other Visitors": "963",
+          "Total": "68750",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Man Kam To",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "3092",
+          "Mainland Visitors": "1165",
+          "Other Visitors": "22",
+          "Total": "4279",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Man Kam To",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "1987",
+          "Mainland Visitors": "532",
+          "Other Visitors": "9",
+          "Total": "2528",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Sha Tau Kok",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "0",
+          "Total": "0",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Sha Tau Kok",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "0",
+          "Total": "0",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Shenzhen Bay",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "85104",
+          "Mainland Visitors": "24529",
+          "Other Visitors": "2161",
+          "Total": "111794",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Shenzhen Bay",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "49741",
+          "Mainland Visitors": "25965",
+          "Other Visitors": "2140",
+          "Total": "77846",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "China Ferry Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "788",
+          "Mainland Visitors": "375",
+          "Other Visitors": "37",
+          "Total": "1200",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "China Ferry Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "329",
+          "Mainland Visitors": "301",
+          "Other Visitors": "48",
+          "Total": "678",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Harbour Control",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "45",
+          "Total": "45",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Harbour Control",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "14",
+          "Mainland Visitors": "3",
+          "Other Visitors": "37",
+          "Total": "54",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Kai Tak Cruise Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "225",
+          "Mainland Visitors": "2323",
+          "Other Visitors": "53",
+          "Total": "2601",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Kai Tak Cruise Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "68",
+          "Mainland Visitors": "2192",
+          "Other Visitors": "55",
+          "Total": "2315",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Macao Ferry Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "7342",
+          "Mainland Visitors": "1579",
+          "Other Visitors": "2860",
+          "Total": "11781",
+          "": ""
+        },
+        {
+          "Date": "15-11-2026",
+          "Control Point": "Macao Ferry Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "4975",
+          "Mainland Visitors": "1765",
+          "Other Visitors": "2914",
+          "Total": "9654",
+          "": ""
+        }
+      ],
+      "2026-11-16": [
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Airport",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "37320",
+          "Mainland Visitors": "11503",
+          "Other Visitors": "21522",
+          "Total": "70345",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Airport",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "30673",
+          "Mainland Visitors": "14498",
+          "Other Visitors": "24424",
+          "Total": "69595",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Express Rail Link West Kowloon",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "25836",
+          "Mainland Visitors": "20901",
+          "Other Visitors": "3221",
+          "Total": "49958",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Express Rail Link West Kowloon",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "18932",
+          "Mainland Visitors": "19654",
+          "Other Visitors": "3049",
+          "Total": "41635",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Lo Wu",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "80909",
+          "Mainland Visitors": "14975",
+          "Other Visitors": "1376",
+          "Total": "97260",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Lo Wu",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "71572",
+          "Mainland Visitors": "16465",
+          "Other Visitors": "1223",
+          "Total": "89260",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Lok Ma Chau Spur Line",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "55759",
+          "Mainland Visitors": "17406",
+          "Other Visitors": "681",
+          "Total": "73846",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Lok Ma Chau Spur Line",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "52425",
+          "Mainland Visitors": "15284",
+          "Other Visitors": "648",
+          "Total": "68357",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Heung Yuen Wai",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "35183",
+          "Mainland Visitors": "10742",
+          "Other Visitors": "311",
+          "Total": "46236",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Heung Yuen Wai",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "33470",
+          "Mainland Visitors": "5292",
+          "Other Visitors": "323",
+          "Total": "39085",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Hong Kong-Zhuhai-Macao Bridge",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "29203",
+          "Mainland Visitors": "7175",
+          "Other Visitors": "5406",
+          "Total": "41784",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Hong Kong-Zhuhai-Macao Bridge",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "22134",
+          "Mainland Visitors": "11088",
+          "Other Visitors": "5039",
+          "Total": "38261",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Huanggang",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "38759",
+          "Mainland Visitors": "10159",
+          "Other Visitors": "799",
+          "Total": "49717",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Huanggang",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "34851",
+          "Mainland Visitors": "11105",
+          "Other Visitors": "899",
+          "Total": "46855",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Man Kam To",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "3696",
+          "Mainland Visitors": "969",
+          "Other Visitors": "7",
+          "Total": "4672",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Man Kam To",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "3393",
+          "Mainland Visitors": "536",
+          "Other Visitors": "16",
+          "Total": "3945",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Sha Tau Kok",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "0",
+          "Total": "0",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Sha Tau Kok",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "0",
+          "Total": "0",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Shenzhen Bay",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "49692",
+          "Mainland Visitors": "17547",
+          "Other Visitors": "1914",
+          "Total": "69153",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Shenzhen Bay",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "42834",
+          "Mainland Visitors": "14596",
+          "Other Visitors": "1963",
+          "Total": "59393",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "China Ferry Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "454",
+          "Mainland Visitors": "270",
+          "Other Visitors": "54",
+          "Total": "778",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "China Ferry Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "354",
+          "Mainland Visitors": "254",
+          "Other Visitors": "60",
+          "Total": "668",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Harbour Control",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "1",
+          "Other Visitors": "60",
+          "Total": "61",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Harbour Control",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "0",
+          "Mainland Visitors": "0",
+          "Other Visitors": "70",
+          "Total": "70",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Kai Tak Cruise Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "1897",
+          "Mainland Visitors": "851",
+          "Other Visitors": "2305",
+          "Total": "5053",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Kai Tak Cruise Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "1835",
+          "Mainland Visitors": "2287",
+          "Other Visitors": "1147",
+          "Total": "5269",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Macao Ferry Terminal",
+          "Arrival / Departure": "Arrival",
+          "Hong Kong Residents": "4865",
+          "Mainland Visitors": "1416",
+          "Other Visitors": "2717",
+          "Total": "8998",
+          "": ""
+        },
+        {
+          "Date": "16-11-2026",
+          "Control Point": "Macao Ferry Terminal",
+          "Arrival / Departure": "Departure",
+          "Hong Kong Residents": "3855",
+          "Mainland Visitors": "1851",
+          "Other Visitors": "2584",
+          "Total": "8290",
+          "": ""
+        }
+      ]
+    }
   },
   {
     "source": "fraser-daily",
     "status": 200,
     "bytes": 1990,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"id\":\"08MF005.2025-02-28\",\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45423889160156,49.38595962524414]},\"properties\":{\"IDENTIFIER\":\"08MF005.2025-02-28\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"STATION_NUMBER\":\"08MF005\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATE\":\"2025-02-28\",\"LEVEL\":null,\"DISCHARGE\":null,\"DISCHARGE_SYMBOL_EN\":null,\"DISCHARGE_SYMBOL_FR\":null,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\"",
-    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:22:01.042420Z\"}",
+    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:25:16.053021Z\"}",
     "keys": [
       "type",
       "features",
@@ -72,7 +838,7 @@
     "status": 200,
     "bytes": 2076,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-11-17T18:10:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-11-17T18:10:00Z\",\"DATETIME_LST\":\"2026-11-17T10:10:00-08:00\",\"LEVEL\":3.838,\"DISCHARGE\":1530.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
-    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:22:01.313783Z\"}",
+    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:25:16.172703Z\"}",
     "keys": [
       "type",
       "features",
