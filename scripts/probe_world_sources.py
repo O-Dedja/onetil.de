@@ -18,6 +18,8 @@ urls={
  'stack-info':'https://api.stackexchange.com/2.3/info?site=stackoverflow',
  'ice-index':'https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/',
  'ice-v4':'https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv',
+ 'fraser-code':'https://wateroffice.ec.gc.ca/js/dist/real_time_graph.bundle.min.js',
+ 'fraser-form':'https://wateroffice.ec.gc.ca/js/real_time_modify.js',
  'fraser-page':'https://wateroffice.ec.gc.ca/report/real_time_e.html?stn=08MF005',
  'fraser-history-page':'https://wateroffice.ec.gc.ca/report/historical_e.html?stn=08MF005',
  'canada-docs':'https://eccc-msc.github.io/open-data/msc-data/obs_hydrometric/readme_obs_hydrometric-datamart_en/',
@@ -61,6 +63,10 @@ def get(item):
    if name == 'ice-index':
     import re
     result={'source':name,'files':re.findall(r'href=[\"\']([^\"\']+)',body.decode(errors='replace'))}
+   if name in ('fraser-code','fraser-form'):
+    import re
+    t=body.decode(errors='replace')
+    result={'source':name,'status':response.status,'matches':[t[max(0,m.start()-150):m.end()+150] for m in re.finditer(r'json_data|\.php|earliest|startDate|minDate|availability|service',t)][:40]}
    if name.startswith('fraser-') and name.endswith('page') or name=='canada-docs':
     import re
     text=body.decode(errors='replace')
