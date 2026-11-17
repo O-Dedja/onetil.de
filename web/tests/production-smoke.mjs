@@ -157,6 +157,7 @@ for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bit
         assert.equal(entry.scores===null,checkpoint.actual.length!==28);
       }
     }
+    assert.ok(new TextEncoder().encode(html).length < 120000, 'Lab HTML must stay lightweight; histories belong in static JSON');
     assert.ok(html.includes(units));
     assert.ok(html.includes(artifact.observations.at(-1).date));
     if (series === "bitcoin") assert.match(html,/completed UTC day/);

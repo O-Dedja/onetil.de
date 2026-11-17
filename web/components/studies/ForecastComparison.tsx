@@ -46,7 +46,7 @@ export function ForecastComparison({ data: initialData, artifactUrl="/studies/fo
         });
       } catch { /* Keep the last complete forecast visible on temporary network failure. */ }
     };
-    const initialTimer = setTimeout(() => void refresh(), 0);
+    const initialTimer = setTimeout(() => setNow(Date.now()), 0);
     const timer = setInterval(() => void refresh(), 5*60*1000);
     document.addEventListener("visibilitychange",refresh);
     return () => { clearTimeout(initialTimer); clearInterval(timer); document.removeEventListener("visibilitychange",refresh); };
