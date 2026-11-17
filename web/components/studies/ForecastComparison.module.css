@@ -6,7 +6,7 @@
 .controls { padding: .4rem 0; }
 .controls label { display: grid; gap: .5rem; }
 .explorer select { color: inherit; background: var(--paper-raised); padding: .6rem; border: 1px solid #8888; border-radius: 3px; max-width: 100%; font: inherit; }
-.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border: 0; padding: 0; margin: .4rem 0; }
+.legend { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; border: 0; padding: 0; margin: .4rem 0; }
 .legend legend { font-size: .85rem; margin-bottom: .8rem; }
 .legend label { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; border-top: 3px solid; padding: .4rem; cursor: pointer; }
 .legend small { grid-column: 2; margin-top: .4rem; line-height: 1.5; }
@@ -31,4 +31,4 @@
 .legend small { font-size: .73rem; margin-top: .15rem; }
 .controls p { margin: .5rem 0; font-size: .8rem; }
 .scoreHeading h3 { margin: .6rem 0; }
-@media (max-width: 650px) { .legend { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; } .legend label { font-size: .7rem; column-gap: .2rem; padding: .4rem 0; } .legend small { display: none; } .heading .badge { display: none; } .scoreHeading label { font-size: .8rem; } }
+@media (max-width: 650px) { .legend { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem; } .legend label { font-size: .7rem; column-gap: .2rem; padding: .4rem 0; } .legend small { display: none; } .heading .badge { display: none; } .scoreHeading label { font-size: .8rem; } }

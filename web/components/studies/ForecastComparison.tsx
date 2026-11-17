@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ForecastPlot } from "./ForecastPlot";
+import { LAB_MODELS, hasLabModels } from "@/lib/lab-models";
 import styles from "./ForecastComparison.module.css";
 
 type Point = { date: string; value: number };
@@ -13,13 +14,9 @@ export type Comparison = {
   status: string; generatedAt: string | null; horizon: number; contextLimit: number;
   observations: Point[]; source: { source: string; sourceUrl: string; retrievedAt: string; units: string };
   checkpoints: { origin: string; inputHash: string; contextCount: number; actual: Point[] }[];
-  models: { id: string; model: string; revision: string; packageVersion: string; entries: Entry[] }[];
+  models: { id: string; model: string; revision: string; packageVersion: string; kind?: "pretrained" | "fitted"; sourceUrl?: string; entries: Entry[] }[];
 };
-const CATALOG = [
-  { id: "chronos-2", name: "Chronos-2", detail: "Amazon · pretrained quantiles", color: "#157f78", dash: "" },
-  { id: "timesfm-2.5", name: "TimesFM 2.5", detail: "Google · continuous quantile head", color: "#bb5b2b", dash: "8 3" },
-  { id: "timestral", name: "Timestral 209M", detail: "Mistral · pretrained quantiles", color: "#7560b5", dash: "2 3" },
-];
+const CATALOG = LAB_MODELS;
 const fmt = (n: number | null) => n === null ? "—" : n.toFixed(2);
 function advance(origin: string, step: number, daily: boolean) {
   const d = new Date(origin + "T00:00:00Z"); if (daily) d.setUTCDate(d.getUTCDate() + step); else d.setUTCMonth(d.getUTCMonth() + step);
@@ -39,7 +36,7 @@ export function ForecastComparison({ data: initialData, artifactUrl="/studies/fo
         const response = await fetch(`${artifactUrl}?t=${Date.now()}`, {cache:"no-store",signal:AbortSignal.timeout(15000)});
         if (!response.ok) return;
         const next: Comparison = await response.json();
-        if ((initialData.seriesId && next.seriesId !== initialData.seriesId) || next.status !== "ready" || next.models?.length !== 3 || !next.observations?.length || !next.checkpoints?.length) return;
+        if ((initialData.seriesId && next.seriesId !== initialData.seriesId) || next.status !== "ready" || !hasLabModels(next.models) || !next.observations?.length || !next.checkpoints?.length) return;
         setData(previous => {
           if (next.generatedAt === previous.generatedAt) return previous;
           return next;
@@ -62,7 +59,7 @@ export function ForecastComparison({ data: initialData, artifactUrl="/studies/fo
   const [visible, setVisible] = useState(CATALOG.map(m => m.id));
   const [scope, setScope] = useState("all");
   const checkpoint = data.checkpoints[index];
-  const ready = data.status === "ready" && !!checkpoint && CATALOG.every(m => data.models.some(x => x.id === m.id));
+  const ready = data.status === "ready" && !!checkpoint && hasLabModels(data.models);
   const origin = checkpoint?.origin ?? data.observations.at(-1)!.date;
   const actual = checkpoint?.actual ?? [];
   const forecasts = CATALOG.map(model => ({ ...model,
@@ -78,12 +75,12 @@ export function ForecastComparison({ data: initialData, artifactUrl="/studies/fo
     return { mae: mean("mae"), mase: rows.some(e => e.scores!.mase === null) ? null : mean("mase"), pinball: mean("pinball"), coverage: mean("coverage"), width: mean("width") };
   };
   return <section className={styles.explorer} aria-labelledby="comparison-title">
-    <div className={styles.heading}><div><h2 id="comparison-title">Three models. {daily ? "Four weeks ahead." : "One unknown year."}</h2></div><span className={styles.badge}>{ready ? "Official weights · CPU inference" : "Computation pending"}</span></div>
+    <div className={styles.heading}><div><h2 id="comparison-title">Four models. {daily ? "Four weeks ahead." : "One unknown year."}</h2></div><span className={styles.badge}>{ready ? "3 pretrained + fitted AutoARIMA" : "Computation pending"}</span></div>
     <div className={styles.freshness} aria-label="Data freshness"><span><strong>Last observation</strong> {lastObservation}</span><span><strong>Source checked</strong> {data.source.retrievedAt.replace("T"," ").slice(0,16)} UTC</span><span><strong>Forecast computed</strong> {data.generatedAt?.replace("T"," ").slice(0,16) ?? "Pending"} UTC</span><span>{daily ? "Refreshes every 6 hours" : "Monthly source archive"}</span></div>
     {stale && <p role="status" className={styles.pending}>Source delayed: the last observation is more than three days old. The previous forecast is retained with its original cutoff.</p>}
     {refreshLate && <p role="status" className={styles.pending}>Refresh overdue: the source has not been checked in over 12 hours. Values below are the last successful publication.</p>}
     <p className={styles.caption}>Same {data.contextLimit} {period} of history · {data.horizon}-{daily ? "day" : "month"} horizon · medians and central 80% prediction intervals</p>
-    {!ready && <p role="status" className={styles.pending}>No complete pretrained comparison has been published yet. The chart shows recorded observations only. GitHub Actions must successfully run all three official models before forecast curves and scores appear.</p>}
+    {!ready && <p role="status" className={styles.pending}>No complete four-model comparison has been published yet. The chart shows recorded observations only. GitHub Actions must successfully run all four models before forecast curves and scores appear.</p>}
     <div className={styles.controls}><label>Forecast origin<select aria-label="Forecast origin" value={index} onChange={e => setSelectedOrigin(Number(e.target.value) === data.checkpoints.length-1 ? null : data.checkpoints[Number(e.target.value)].origin)} disabled={!ready}>
       {data.checkpoints.length ? data.checkpoints.map((c,i) => <option key={c.origin} value={i}>{label(c.origin)} · {c.actual.length === data.horizon ? "held out" : "live forecast"}</option>) : <option value={0}>Awaiting computation</option>}
     </select></label><p>{ready ? `${checkpoint.contextCount} training ${period} · ${actual.length} later observations` : "Observation archive loaded"}<br/>Units: {units} · {seriesName}</p></div>
@@ -95,6 +92,6 @@ export function ForecastComparison({ data: initialData, artifactUrl="/studies/fo
     <p className={styles.caption}>MAE, pinball and width are in {units}. MASE uses only training data: mean absolute {data.seasonLength === 1 ? "day-on-day" : daily ? "week-on-week" : "year-on-year"} change. Lower pinball loss rewards useful uncertainty, while coverage alone can reward excessively wide intervals. An 80% band is nominal, not guaranteed coverage.</p>
     <details><summary>Accessible forecast values &amp; observed outcomes</summary><div className={styles.scroll}><table><thead><tr><th scope="col">{daily ? "Date" : "Month"}</th><th scope="col">Observed</th>{forecasts.map(m=><th key={m.id} scope="col">{m.name}: q10 / median / q90</th>)}</tr></thead><tbody>{Array.from({length:data.horizon},(_,i)=><tr key={i}><th scope="row">{label(advance(origin,i+1,daily))}</th><td>{actual[i] ? fmt(actual[i].value) : "Not yet observed"}</td>{forecasts.map(m=><td key={m.id}>{m.entry ? m.entry.quantiles[i].map(fmt).join(" / ") : "Pending"}</td>)}</tr>)}</tbody></table></div></details>
     <div className={styles.footer}><a href={artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a><span>{data.generatedAt ? `Computed ${data.generatedAt.slice(0,10)}` : "No inference run published"}</span></div>
-    <details><summary>Model revisions</summary>{data.models.map(m=><p key={m.id}><a href={`https://huggingface.co/${m.model}`}>{m.model}</a><br/>Weights: <code>{m.revision}</code> · package {m.packageVersion}</p>)}</details>
+    <details><summary>Model provenance</summary>{data.models.map(m=><p key={m.id}><a href={m.sourceUrl ?? `https://huggingface.co/${m.model}`}>{m.model}</a><br/>{m.kind === "fitted" ? "Fitting recipe" : "Weights"}: <code>{m.revision}</code> · package {m.packageVersion}{m.kind === "fitted" && <><br/>Refitted using only the selected training prefix; native Gaussian 80% ARIMA prediction interval.</>}</p>)}</details>
   </section>;
 }

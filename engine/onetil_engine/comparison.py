@@ -1,4 +1,4 @@
-"""Common-cutoff, original-unit evaluation of pretrained quantile forecasts."""
+"""Common-cutoff, original-unit evaluation of pretrained and fitted quantile forecasts."""
 import hashlib
 import itertools
 import json
@@ -11,6 +11,7 @@ MODELS = {
     "chronos-2": "amazon/chronos-2",
     "timesfm-2.5": "google/timesfm-2.5-200m-pytorch",
     "timestral": "mistralai/Timestral-209M",
+    "autoarima": "StatsForecast AutoARIMA",
 }
 
 

@@ -13,6 +13,7 @@ dependencies = []
 chronos = ["chronos-forecasting==2.3.2"]
 openai = ["openai>=1.0"]
 dev = ["pytest>=8.0", "ruff>=0.8"]
+comparison = ["statsforecast==2.0.3"]
 
 [build-system]
 requires = ["setuptools>=68"]

@@ -104,18 +104,24 @@ test("unknown pages return a real 404", async () => {
 test("forecast comparison publishes honest state and downloadable model provenance", async () => {
   const html = await (await fetch(new URL("/studies/forecast-comparison", base))).text();
   assert.match(html, /An economy in the meter/);
-  for (const model of ["Chronos-2", "TimesFM 2.5", "Timestral 209M"]) assert.ok(html.includes(model));
+  for (const model of ["Chronos-2", "TimesFM 2.5", "Timestral 209M", "AutoARIMA"]) assert.ok(html.includes(model));
   const response = await fetch(new URL("/studies/forecast-comparison.json", base));
   assert.equal(response.status, 200);
   const artifact = await response.json();
   assert.ok([12,28].includes(artifact.horizon));
   if (artifact.status === "ready") {
-    assert.equal(artifact.models.length, 3);
+    assert.equal(artifact.models.length, 4);
+    assert.deepEqual(artifact.models.map(m=>m.id).sort(),["autoarima","chronos-2","timesfm-2.5","timestral"]);
+    const reference=artifact.models.find(m=>m.id === "autoarima");
+    assert.equal(reference.kind,"fitted");
+    assert.equal(reference.settings.approximation,false);
+    assert.equal(reference.settings.season_length,artifact.seasonLength);
     for (const model of artifact.models) {
-      assert.match(model.revision, /^[a-f0-9]{40}$/);
+      assert.match(model.revision, model.id === "autoarima" ? /^[a-f0-9]{64}$/ : /^[a-f0-9]{40}$/);
       assert.equal(model.entries.length, artifact.checkpoints.length);
       for (const entry of model.entries) {
         assert.equal(entry.inputHash, artifact.checkpoints.find(c => c.origin === entry.origin).inputHash);
+        if (model.id === "autoarima") { assert.equal(entry.fit.order.length,3); assert.equal(entry.fit.seasonalOrder.length,4); }
         assert.equal(entry.quantiles.length, artifact.horizon);
         assert.ok(entry.quantiles.every(r => r.length === 3 && r.every(Number.isFinite) && r[0] <= r[1] && r[1] <= r[2]));
       }
@@ -123,7 +129,7 @@ test("forecast comparison publishes honest state and downloadable model provenan
   } else {
     assert.equal(artifact.status, "pending");
     assert.equal(artifact.models.length, 0);
-    assert.match(html, /No complete pretrained comparison/);
+    assert.match(html, /No complete four-model comparison/);
   }
 });
 
@@ -144,14 +150,20 @@ for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bit
       return;
     }
     assert.equal(artifact.status,"ready");
-    assert.equal(artifact.models.length,3);
+    assert.equal(artifact.models.length,4);
     assert.equal(artifact.checkpoints.length,7);
+    assert.deepEqual(artifact.models.map(m=>m.id).sort(),["autoarima","chronos-2","timesfm-2.5","timestral"]);
+    const reference=artifact.models.find(m=>m.id === "autoarima");
+    assert.equal(reference.kind,"fitted");
+    assert.equal(reference.settings.approximation,false);
+    assert.equal(reference.settings.season_length,artifact.seasonLength);
     for (const model of artifact.models) {
-      assert.match(model.revision,/^[a-f0-9]{40}$/);
+      assert.match(model.revision,model.id === "autoarima" ? /^[a-f0-9]{64}$/ : /^[a-f0-9]{40}$/);
       assert.equal(model.entries.length,7);
       for (const entry of model.entries) {
         const checkpoint = artifact.checkpoints.find(c=>c.origin===entry.origin);
         assert.equal(entry.inputHash,checkpoint.inputHash);
+        if (model.id === "autoarima") { assert.equal(entry.fit.order.length,3); assert.ok([1,lag].includes(entry.fit.seasonalOrder[3])); }
         assert.equal(entry.quantiles.length,28);
         assert.ok(entry.quantiles.every(row=>row.length===3 && row.every(Number.isFinite) && row[0]<=row[1] && row[1]<=row[2]));
         assert.equal(entry.scores===null,checkpoint.actual.length!==28);

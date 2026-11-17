@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import {hasLabModels} from "@/lib/lab-models";
 import {ForecastComparison,type Comparison} from "./ForecastComparison";
 
 export type LabSummary = {
@@ -22,7 +23,7 @@ export function ForecastLabLoader({summary}:{summary:LabSummary}) {
         const next:Comparison=await response.json();
         if (disposed) return;
         if (next.status !== "ready") return;
-        if ((next.seriesId && next.seriesId!==summary.seriesId) || next.models?.length!==3 || !next.observations?.length || !next.checkpoints?.length) throw new Error("Incomplete comparison");
+        if ((next.seriesId && next.seriesId!==summary.seriesId) || !hasLabModels(next.models) || !next.observations?.length || !next.checkpoints?.length) throw new Error("Incomplete comparison");
         setData(next);setError(false);
       } catch { if (!disposed) setError(true); }
       finally {clearTimeout(timeout);}
@@ -34,7 +35,7 @@ export function ForecastLabLoader({summary}:{summary:LabSummary}) {
   if (data) return <ForecastComparison data={data} artifactUrl={summary.artifactUrl}/>;
   return <section aria-label="Comparison data">
     <p>Last observation: {summary.lastObservation ?? "Pending"} · Units: {summary.source.units}</p>
-    <p>Chronos-2 · TimesFM 2.5 · Timestral 209M</p>
+    <p>Chronos-2 · TimesFM 2.5 · Timestral 209M · AutoARIMA (fitted)</p>
     <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? "The first complete model comparison is being computed. No simulated observations or forecasts are shown." : "Loading observed history and genuine model forecasts…"}</p>
     <a href={summary.artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a>
   </section>;

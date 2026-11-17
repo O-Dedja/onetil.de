@@ -17,7 +17,7 @@ if (process.argv.includes('--fixture')) {
   const observations = source.observations;
   const checkpoints = [59, observations.length-1].map(i => ({origin:observations[i].date, inputHash:'test-only', contextCount:Math.min(i+1,512), actual:observations.slice(i+1,i+29)}));
   const fixture = {status:'ready', generatedAt:'2026-11-16T00:00:00Z', horizon:28, frequency:'daily', contextLimit:512, source:source.source, observations, checkpoints,
-    models:['chronos-2','timesfm-2.5','timestral'].map((id,m) => ({id,model:'TEST FIXTURE',revision:'test-only',packageVersion:'test-only',entries:checkpoints.map(c => ({origin:c.origin,inputHash:c.inputHash,quantiles:Array.from({length:28},()=>[35+m,40+m,45+m]),scores:c.actual.length === 28 ? {mae:2,mase:1,pinball:1,coverage:.8,width:10} : null}))}))};
+    models:['chronos-2','timesfm-2.5','timestral','autoarima'].map((id,m) => ({id,model:'TEST FIXTURE',revision:'test-only',packageVersion:'test-only',entries:checkpoints.map(c => ({origin:c.origin,inputHash:c.inputHash,quantiles:Array.from({length:28},()=>[35+m,40+m,45+m]),scores:c.actual.length === 28 ? {mae:2,mase:1,pinball:1,coverage:.8,width:10} : null}))}))};
   const {build} = require('esbuild');
   const directory = path.dirname(fileURLToPath(import.meta.url));
   const bundle = await build({stdin:{contents:`import React from 'react'; import {createRoot} from 'react-dom/client'; import {ForecastComparison} from '../components/studies/ForecastComparison'; createRoot(document.getElementById('app')).render(React.createElement(ForecastComparison,{data:${JSON.stringify(fixture)}}));`,resolveDir:directory,loader:'tsx'},bundle:true,write:false,format:'iife',loader:{'.css':'empty','.module.css':'empty'},define:{'process.env.NODE_ENV':'"production"'}});
@@ -45,12 +45,14 @@ try {
     const artifact = await (await page.request.get(`${base}${artifactPath}`)).json();
     const plot = page.getByTestId('forecast-plot');
     await page.locator('[data-testid=forecast-plot][data-ready=true]').waitFor();
+    assert.equal(await page.getByRole('checkbox').count(),4);
+    await page.getByRole('checkbox',{name:/AutoARIMA/}).waitFor();
     for (const checkbox of await page.getByRole('checkbox').all()) {
       assert.equal(await checkbox.isChecked(), true);
       await checkbox.uncheck(); assert.equal(await checkbox.isChecked(), false);
-      if (artifact.status === 'ready') await page.waitForFunction(()=>document.querySelector('[data-testid=forecast-plot]').data.length === 7);
-      await checkbox.check();
       if (artifact.status === 'ready') await page.waitForFunction(()=>document.querySelector('[data-testid=forecast-plot]').data.length === 10);
+      await checkbox.check();
+      if (artifact.status === 'ready') await page.waitForFunction(()=>document.querySelector('[data-testid=forecast-plot]').data.length === 13);
     }
     if (artifact.status === 'ready') {
       await page.getByLabel('Forecast origin', {exact:true}).selectOption(String(artifact.checkpoints.length-1));
@@ -60,7 +62,7 @@ try {
       await page.getByLabel('Score window').selectOption('all');
       assert.match(await page.locator('table').first().locator('tbody').innerText(), /\d+\.\d%/);
       await page.getByText('Equal-weight average', {exact:false}).waitFor();
-      assert.equal(await plot.evaluate(el=>el.data.length),10);
+      assert.equal(await plot.evaluate(el=>el.data.length),13);
     } else {
       assert.equal(await page.getByLabel('Forecast origin', {exact:true}).isDisabled(), true);
       assert.equal(await plot.evaluate(el=>el.data.length),1);

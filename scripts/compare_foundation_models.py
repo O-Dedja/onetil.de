@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def infer(key, tasks, target, season_length):
+    if key == "autoarima":
+        from onetil_engine.comparison_autoarima import infer_autoarima
+        return infer_autoarima(tasks, target, season_length)
     import numpy as np
     import torch
     from huggingface_hub import snapshot_download
@@ -66,7 +69,7 @@ def infer(key, tasks, target, season_length):
             validate(rows)
             entries.append({"origin": task["origin"], "inputHash": digest(task["context"]), "quantiles": rows,
                             "scores": score(task["context"], task["actual"], rows, season_length)})
-    return {"id": key, "model": MODELS[key], "revision": revision, "packageVersion": version(package), "entries": entries}
+    return {"id": key, "model": MODELS[key], "kind": "pretrained", "sourceUrl": "https://huggingface.co/"+MODELS[key], "revision": revision, "packageVersion": version(package), "entries": entries}
 
 
 def main():

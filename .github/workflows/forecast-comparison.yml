@@ -5,7 +5,7 @@ on:
     - cron: "27 */6 * * *"
   push:
     branches: [master]
-    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py", "engine/onetil_engine/acquisition/bitcoin.py", "engine/onetil_engine/comparison_series.py", "scripts/refresh_forecast_labs.py"]
+    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", "engine/onetil_engine/comparison_autoarima.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py", "engine/onetil_engine/acquisition/bitcoin.py", "engine/onetil_engine/comparison_series.py", "scripts/refresh_forecast_labs.py"]
 permissions:
   contents: write
 concurrency:
@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 45
     env:
       HF_HOME: /tmp/comparison-hub
+      NUMBA_CACHE_DIR: /tmp/onetil-numba
+      OPENBLAS_NUM_THREADS: "2"
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
     steps:
@@ -33,7 +35,7 @@ jobs:
           key: comparison-official-weights-v1
       - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e './engine[dev]' -r scripts/requirements-comparison.txt
-      - run: python -m pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py engine/tests/test_bitcoin.py
+      - run: python -m pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py engine/tests/test_bitcoin.py engine/tests/test_comparison_autoarima.py
       - name: Refresh each source and compute official model forecasts
         id: labs
         continue-on-error: true

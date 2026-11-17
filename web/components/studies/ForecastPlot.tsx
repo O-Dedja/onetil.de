@@ -36,7 +36,7 @@ export function ForecastPlot({ observations, origin, dates, forecasts, units, la
             fill: "tonexty", fillcolor: fill, line: { width: 0 }, legendgroup: model.id, showlegend: false, hoverinfo: "skip" });
           traces.push({ type: "scatter", mode: "lines+markers", name: model.name, x: dates,
             y: model.quantiles.map(q => q[1]), customdata: model.quantiles.map(q => [q[0],q[2]]),
-            line: { color: model.color, width: 2, dash: model.dash === "" ? "solid" : model.id === "timestral" ? "dot" : "dash" },
+            line: { color: model.color, width: 2, dash: model.dash === "" ? "solid" : model.id === "timestral" ? "dot" : model.id === "autoarima" ? "dashdot" : "dash" },
             marker: {size:3}, legendgroup: model.id, showlegend: false,
             hovertemplate: `${model.name}: %{y:.1f} ${units}<br>80% interval: %{customdata[0]:.1f}–%{customdata[1]:.1f}<extra></extra>` });
         }
