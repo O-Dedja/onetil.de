@@ -1,74 +1,21 @@
-import Link from "next/link";
-import { listSeries } from "@/lib/data";
-import { categoryFor, formatValue } from "@/lib/presentation";
-import styles from "./page.module.css";
+import observations from '@/.generated/observations.json';
+import {DataExplorer} from '@/components/ui/DataExplorer';
+import type {ObservationSummary} from '@/lib/observations';
+import styles from './page.module.css';
 
-export const metadata = {
-  title: "Data Registry",
-  description: "Published observations, forecast models, and held-out scores.",
-};
+export const metadata={title:'Data — the observation register',description:'Explore the living observation register: open sources, latest measured dates, historical records and forecasts across the physical and human world.'};
 
-export default async function DataIndex() {
-  const series = await listSeries();
-
-  return (
-    <div className={styles.wrap}>
-      <header className={styles.header}>
-        <p className="eyebrow">Registry · {series.length} Phenomena</p>
-        <h1 className={styles.title}>The observation register</h1>
-        <p className={styles.lede}>
-          Each series traces back to a named source. Explore the observations, the published
-          forecast, and the held-out results. Retrieval dates and historical coverage are shown
-          alongside the data; a forecast is always conditional on its observation window.
-        </p>
-      </header>
-
-      {series.length === 0 ? (
-        <p className={`${styles.empty} font-mono`}>
-          The observations are temporarily unavailable. Please return shortly.
-        </p>
-      ) : (
-        <ol className={styles.list}>
-          {series.map((s) => {
-            const cat = categoryFor(s.id);
-            const lastObs = s.observations[s.observations.length - 1];
-
-            return (
-              <li key={s.id} className={styles.item}>
-                <Link href={`/data/${s.id}`} className={styles.itemLink}>
-                  <div className={styles.itemMain}>
-                    <div className={styles.categoryRow}>
-                      <span className={styles.catChip}>{cat}</span>
-                      {s.illustrative && <span className={styles.badge}>illustrative</span>}
-                    </div>
-                    <h2 className={styles.itemTitle}>{s.title}</h2>
-                    <p className={styles.itemSummary}>{s.summary}</p>
-                  </div>
-
-                  <dl className={`${styles.meta} font-mono`}>
-                    <div>
-                      <dt>Cadence</dt>
-                      <dd>{s.provenance.frequency}</dd>
-                    </div>
-                    <div>
-                      <dt>Units</dt>
-                      <dd>{s.provenance.units}</dd>
-                    </div>
-                    <div>
-                      <dt>Model</dt>
-                      <dd className={styles.modelVal}>{s.forecastMeta?.model ?? "—"}</dd>
-                    </div>
-                    <div>
-                      <dt>Latest</dt>
-                      <dd>{lastObs ? formatValue(lastObs.value) : "—"}</dd>
-                    </div>
-                  </dl>
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      )}
-    </div>
-  );
+export default function DataIndex() {
+  const series:ObservationSummary[]=observations;
+  const collecting=series.filter(s=>s.state==='collecting').length;
+  return <div className={styles.wrap}>
+    <header className={styles.header}>
+      <p className="eyebrow">The observation register</p>
+      <h1>The world, in observations.</h1>
+      <p className={styles.lede}>Open records of the physical and human world, with their sources, dates, and forecasts. Choose a series to explore.</p>
+      <dl className={styles.facts}><div><dt>Series</dt><dd>{series.length}</dd></div><div><dt>Daily records</dt><dd>{series.filter(s=>s.frequency==='daily').length}</dd></div><div><dt>Collecting history</dt><dd>{collecting}</dd></div><div><dt>Source checks</dt><dd>Every 6 hours</dd></div></dl>
+    </header>
+    <DataExplorer series={series}/>
+    <aside className={styles.policy}><h2>A date is part of the evidence.</h2><p>Observation dates and source checks are different. Daily measurements can be published late; monthly records follow their own schedule. If a source is delayed, the last verified record stays visible. Incomplete histories wait for real observations.</p></aside>
+  </div>;
 }

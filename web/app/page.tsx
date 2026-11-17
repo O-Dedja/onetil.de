@@ -1,52 +1,41 @@
-import { listSeries } from "@/lib/data";
-import { PhenomenaGrid } from "@/components/ui/PhenomenaGrid";
-import { compareEclipse } from "@/lib/eclipse";
-import eclipseStudy from "@/public/studies/eclipse.json";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import observations from '@/.generated/observations.json';
+import {ObservationCard} from '@/components/ui/ObservationCard';
+import type {ObservationSummary} from '@/lib/observations';
+import styles from './page.module.css';
 
-export default async function Home() {
-  const series = await listSeries();
-  // Cards are a recent overview. Full observations remain on each dataset page
-  // and in the downloads; don't hydrate two centuries of daily data here.
-  const previews = series.map((s) => ({ ...s, observations: s.observations.slice(-1200) }));
-  const eclipse = compareEclipse(eclipseStudy).points.filter(p => p.minute >= 420 && p.minute <= 960);
-  const eclipsePath = (field: "observed" | "baseline") => eclipse.map((point, index) =>
-    `${index ? "L" : "M"}${(5 + (point.minute - 420) / 540 * 230).toFixed(1)},${(110 - point[field] / 800 * 100).toFixed(1)}`,
-  ).join(" ");
-
-  return (
-    <div className={styles.wrap}>
-      <header className={styles.hero}>
-        <p className="eyebrow">A public notebook</p>
-        <h1 className={styles.heroTitle}>A record of change.</h1>
-        <p className={`${styles.heroLead} measure`}>
-          Sunspots, atmospheric CO₂, river levels and electricity demand. Original
-          measurements, their sources, and forecasts checked against the record.
-        </p>
-        <div className={styles.readingGuide} aria-label="How to read the charts">
-          <span><i className={styles.observedKey} /> Observed</span>
-          <span><i className={styles.forecastKey} /> Projected</span>
-          <span><i className={styles.intervalKey} /> Uncertainty</span>
-          <span className={styles.seriesCount}>{series.length} published series · Sources and scores included</span>
-        </div>
-      </header>
-      {series.length === 0 ? (
-        <p>The observations are temporarily unavailable. Please return shortly.</p>
-      ) : (
-        <PhenomenaGrid initialSeries={previews} />
-      )}
-      <section className={styles.study} aria-labelledby="study-heading">
-        <div>
-          <p className="eyebrow">Study / 001 · From observation to cause</p>
-          <h2 id="study-heading"><a href="/studies/eclipse">A shadow in daylight.</a></h2>
-          <p>A solar eclipse, a rooftop instrument, and three days of sunlight. Examine what changed—and what a comparison can tell us.</p>
-          <a href="/studies/eclipse" className={styles.studyLink}>Explore the eclipse study →</a>
-        </div>
-        <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" className={styles.studyMark}>
-          <path d={eclipsePath("baseline")} fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="4 5" />
-          <path d={eclipsePath("observed")} fill="none" stroke="var(--ink)" strokeWidth="2" />
-        </svg>
-      </section>
-    </div>
-  );
+export default function Home() {
+  const series:ObservationSummary[]=observations;
+  const featured=['lab-arctic-ice','lab-hong-kong','lab-bitcoin','lab-nyc-noise','rhine-kaub-water-level','sunspots']
+    .map(id=>series.find(s=>s.id===id)).filter((s):s is ObservationSummary=>!!s);
+  const forecasts=series.filter(s=>s.kind==='comparison'&&s.forecastCount>0).length;
+  return <div className={styles.wrap}>
+    <header className={styles.hero}>
+      <div>
+        <p className="eyebrow">A public notebook of a changing world</p>
+        <h1>A record of change.</h1>
+        <p className={styles.lead}>Observe the world. Forecast what comes next.<br className={styles.desktopBreak}/> Return to see what actually happened.</p>
+        <p className={styles.intro}>From Arctic ice to a city’s daily rhythms: original measurements, open sources, and predictions held against the record.</p>
+        <div className={styles.actions}><Link href="/data" className={styles.primary}>Explore the data <span aria-hidden="true">→</span></Link><Link href="/studies/forecast-comparison">Enter the forecast lab <span aria-hidden="true">→</span></Link></div>
+      </div>
+      <aside className={styles.marginNote} aria-label="How this notebook works">
+        <p className="eyebrow">The working principle</p>
+        <ol><li><span>01</span> Observe, with a source.</li><li><span>02</span> Predict, with uncertainty.</li><li><span>03</span> Check against what follows.</li></ol>
+        <p>The record keeps growing.<br/>The forecasts stay accountable.</p>
+      </aside>
+    </header>
+    <section aria-labelledby="observations-heading" className={styles.observations}>
+      <div className={styles.sectionHeading}><div><p className="eyebrow">The observation register</p><h2 id="observations-heading">Different worlds. One record.</h2></div><Link href="/data">All {series.length} series <span aria-hidden="true">→</span></Link></div>
+      <div className={styles.registerNote}><span>Recent observations · Solid lines show measured values</span><span>Sources checked every six hours · Publication times vary</span></div>
+      <div className={styles.grid}>{featured.map(s=><ObservationCard key={s.id} series={s}/>)}</div>
+      <p className={styles.dateNote}>The date belongs to the observation. A fresh source check can still return an older measurement. Delays and incomplete histories stay visible.</p>
+    </section>
+    <section className={styles.explore} aria-label="Explore the notebook">
+      <Link href="/studies/forecast-comparison" className={styles.feature}><span className="eyebrow">Forecast laboratory · {forecasts} comparisons ready</span><h2>Four models.<br/>The same unknown.</h2><p>Compare Chronos-2, TimesFM, Timestral and AutoARIMA. Move through historical checkpoints; inspect their predictions, intervals and errors.</p><span className={styles.featureLink}>Compare the forecasts <span aria-hidden="true">→</span></span></Link>
+      <div className={styles.sideFeatures}>
+        <a href="/studies/eclipse" className={styles.feature}><span className="eyebrow">Field study / 001</span><h2>A shadow in daylight.</h2><p>A solar eclipse and a rooftop instrument. Explore what changed, and what a comparison can tell us.</p><span className={styles.featureLink}>Explore the study <span aria-hidden="true">→</span></span></a>
+        <Link href="/notes" className={styles.feature}><span className="eyebrow">From the notebook</span><h2>Arguments worth examining.</h2><p>Essays on measurement, inference, and the categories we use to understand the world.</p><span className={styles.featureLink}>Read the notes <span aria-hidden="true">→</span></span></Link>
+      </div>
+    </section>
+  </div>;
 }

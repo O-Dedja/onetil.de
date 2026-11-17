@@ -35,8 +35,8 @@ try {
     await page.screenshot({ path: path.join(artifactDir, name), fullPage: true, animations: "disabled" });
   };
   await visit("/");
-  assert.equal(await page.locator("main article").count(), 5);
-  await page.getByRole("link", { name: "Explore the eclipse study" }).click();
+  assert.equal(await page.locator('main article[data-series-id]').count(), 6);
+  await page.locator('main a[href="/studies/eclipse"]').click();
   await page.getByRole("heading", { level: 1, name: "A shadow in daylight." }).waitFor();
   assert.equal(await page.evaluate(() => scrollY), 0, "Entering from the homepage opens the study at its beginning");
   assert.equal(await page.getByTestId("energy").textContent(), "581");

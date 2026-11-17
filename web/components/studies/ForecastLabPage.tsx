@@ -10,6 +10,7 @@ export function ForecastLabPage({series,comparison}:{series:keyof typeof TEXT;co
   const text=TEXT[series];
   const scale=catalog[series].seasonLength === 1 ? "daily naive differences" : "lag-seven differences";
   return <div className={styles.wrap}>
+    <Link href="/data" className={styles.back}>← All observations</Link>
     <nav className={styles.labs} aria-label="Forecast lab series">{LABS.map(lab=><Link key={lab.id} href={lab.href} aria-current={lab.id===series ? "page" : undefined}>{lab.name}</Link>)}</nav>
     <header className={styles.hero}><p className="eyebrow">Forecasting laboratory</p><h1>{text.pageTitle}</h1><p className={styles.lead}>{text.question}</p><p>{text.intro}</p></header>
     <PublicationNotice initial={comparison.publication} artifactUrl={comparison.artifactUrl}/>

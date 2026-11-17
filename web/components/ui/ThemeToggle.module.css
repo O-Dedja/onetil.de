@@ -10,10 +10,10 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   cursor: pointer;
-  transition: all var(--duration-fast) var(--ease-standard);
+  transition: color var(--duration-fast), border-color var(--duration-fast), background var(--duration-fast);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  min-height: 28px;
+  min-height: 40px;
 }
 
 .toggleBtn:hover {
@@ -29,5 +29,5 @@
 
 @media (max-width: 400px) {
   .label { display: none; }
-  .toggleBtn { min-height: 32px; padding-inline: var(--space-2); }
+  .toggleBtn { min-height: 40px; min-width: 40px; justify-content: center; padding-inline: var(--space-2); }
 }

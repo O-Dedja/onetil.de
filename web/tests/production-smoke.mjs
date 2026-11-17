@@ -15,6 +15,21 @@ for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession
   });
 }
 
+test('home and data expose the world catalogue without embedding full forecast histories',async()=>{
+  const catalog=JSON.parse(await readFile(new URL('../.generated/observations.json',import.meta.url),'utf8'));
+  const home=await (await fetch(new URL('/',base))).text();
+  const data=await (await fetch(new URL('/data',base))).text();
+  assert.equal([...home.matchAll(/data-series-id="([^"]+)"/g)].length,6);
+  assert.deepEqual([...data.matchAll(/data-series-id="([^"]+)"/g)].map(m=>m[1]).sort(),catalog.map(s=>s.id).sort());
+  for(const s of catalog) assert.ok(data.includes(s.href),`${s.title} must lead to its own series`);
+  for(const html of [home,data]) {
+    assert.ok(Buffer.byteLength(html)<150000,'Browse pages must remain lightweight');
+    assert.doesNotMatch(html, /inputHash|contextCount|model tensors/);
+  }
+  assert.match(data,/Collecting history/);
+  assert.match(data,/Historical archive/);
+});
+
 test("eclipse study serves actual observations, initial calculations and source limitations", async () => {
   const response = await fetch(new URL("/studies/eclipse", base));
   assert.equal(response.status, 200);

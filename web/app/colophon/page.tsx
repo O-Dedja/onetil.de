@@ -11,7 +11,7 @@ export default function Colophon() {
     <article className={styles.wrap}>
       <header className={styles.header}>
         <p className="eyebrow">Colophon</p>
-        <h1 className={styles.title}>The Craft & Epistemic Thesis</h1>
+        <h1 className={styles.title}>A notebook built to be checked.</h1>
       </header>
 
       <div className="prose">
@@ -50,14 +50,13 @@ export default function Colophon() {
             <strong>The Python Engine (<code>onetil_engine</code>)</strong>:
             Fetches observations from documented public sources, accumulates history in
             CSV files, and evaluates forecasts against held-out observations. Published
-            forecasts carry their model and evaluation method. Interactive forecasts
-            can use Amazon’s pretrained Chronos-2 through the Python inference service,
-            or a selected statistical model. Only observations through the chosen
+            forecasts carry their model and evaluation method. GitHub Actions computes pretrained-model forecasts and fitted statistical
+            references before publication. The website serves saved results without a paid inference service. Only observations through the chosen
             forecast origin enter the model; later observations remain available for comparison.
           </li>
           <li>
             <strong>The Web Portal (Next.js + TypeScript)</strong>:
-            Built with React and D3. Long series are downsampled for drawing so the page
+            Built with React, D3 and Plotly. Long series are downsampled for drawing so the page
             remains usable across screen sizes. Downsampling approximates the visual
             shape; it does not preserve every extremum. Full observations remain
             available in the downloadable data.

@@ -1,16 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import styles from "./Nav.module.css";
 
 const LINKS = [
-  { href: "/notes", label: "Notes" },
   { href: "/data", label: "Data" },
-  { href: "/studies/eclipse", label: "Study" },
   { href: "/studies/forecast-comparison", label: "Forecast lab" },
+  { href: "/studies/eclipse", label: "Study" },
+  { href: "/notes", label: "Notes" },
   { href: "/colophon", label: "Colophon" },
 ];
 
 export function Nav() {
+  const pathname=usePathname();
+  const current=(href:string)=>pathname===href||pathname.startsWith(href+'/');
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
@@ -29,8 +34,8 @@ export function Nav() {
                   {link.href === "/studies/eclipse" ? (
                     // A document navigation also resets scroll reliably in the
                     // current Workers router when entering a long-form study.
-                    <a href={link.href}>{link.label}</a>
-                  ) : <Link href={link.href}>{link.label}</Link>}
+                    <a href={link.href} aria-current={current(link.href)?'page':undefined}>{link.label}</a>
+                  ) : <Link href={link.href} aria-current={current(link.href)?'page':undefined}>{link.label}</Link>}
                 </li>
               ))}
             </ul>
