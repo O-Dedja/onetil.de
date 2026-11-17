@@ -37,8 +37,11 @@ def get(item):
     if isinstance(value,dict):
      result['keys']=list(value)
      if 'features' in value: result['properties']=[f['properties'] for f in value['features']]
-     if name=='nyc-metadata':result={k:result[k] for k in ['source','status','bytes']};result['metadata']={k:value.get(k) for k in ['name','rowsUpdatedAt','dataUpdatedAt','rowsUpdatedBy']}
+     if name=='nyc-metadata':result={k:result[k] for k in ['source','status','bytes']};result['metadata']={k:value.get(k) for k in ['name','rowsUpdatedAt','dataUpdatedAt']}
    except (ValueError,KeyError): pass
+   if name == 'stack-explorer':
+    import re
+    result = {'source':name,'status':response.status,'bytes':len(body),'queryLinks':re.findall(r'/stackoverflow/query/[0-9]+[^\" <]*',body.decode(errors='replace'))[:20]}
    return result
  except Exception as error:
   return {'source':name,'error':str(error)}

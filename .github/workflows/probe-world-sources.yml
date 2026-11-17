@@ -5,7 +5,7 @@ on:
     branches: [master]
     paths: ["scripts/probe_world_sources.py", ".github/workflows/probe-world-sources.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-latest
@@ -20,3 +20,15 @@ jobs:
         with:
           name: world-source-probes
           path: /tmp/world-source-probes
+      - name: Save public source validation evidence
+        run: |
+          mkdir -p docs/source-validation
+          cp /tmp/world-source-probes/summary.json docs/source-validation/world-sources.json
+          git config user.name "onetil-bot"
+          git config user.email "bot@onetil.de"
+          git add docs/source-validation/world-sources.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record public source schema and freshness validation"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
