@@ -6,8 +6,8 @@ import styles from "./ForecastComparison.module.css";
 
 type Point = { date: string; value: number };
 export type PlotForecast = { id: string; name: string; color: string; dash: string; quantiles: number[][] };
-export function ForecastPlot({ observations, origin, dates, forecasts, units }: {
-  observations: Point[]; origin: string; dates: string[]; forecasts: PlotForecast[]; units: string;
+export function ForecastPlot({ observations, origin, dates, forecasts, units, label="Electricity demand" }: {
+  label?: string; observations: Point[]; origin: string; dates: string[]; forecasts: PlotForecast[]; units: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const plotly = useRef<typeof import("plotly.js") | null>(null);
@@ -69,7 +69,7 @@ export function ForecastPlot({ observations, origin, dates, forecasts, units }: 
     return () => { disposed=true; observer?.disconnect(); window.removeEventListener("onetil-theme-change",draw); media.removeEventListener("change",draw); };
   }, [observations, origin, dates, forecasts, units]);
   return <div>
-    <div className={styles.plot} ref={container} role="region" aria-label="Interactive electricity demand chart" data-testid="forecast-plot"/>
+    <div className={styles.plot} ref={container} role="region" aria-label={`${label}: interactive forecast chart`} data-testid="forecast-plot"/>
     {error && <p role="alert">The interactive chart could not load. Forecast values remain available in the table below.</p>}
     <p className={styles.caption}>Drag to zoom · scroll or pinch to magnify · choose Pan to move · double-click or use Reset axes to restore · hover for values and intervals</p>
   </div>;

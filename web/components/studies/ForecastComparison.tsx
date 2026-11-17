@@ -8,6 +8,7 @@ type Point = { date: string; value: number };
 type Scores = { mae: number; mase: number | null; pinball: number; coverage: number; width: number };
 type Entry = { origin: string; inputHash: string; quantiles: number[][]; scores: Scores | null };
 export type Comparison = {
+  seriesId?: string; title?: string; artifactUrl?: string;
   frequency?: "daily" | "monthly"; seasonLength?: number;
   status: string; generatedAt: string | null; horizon: number; contextLimit: number;
   observations: Point[]; source: { source: string; sourceUrl: string; retrievedAt: string; units: string };
@@ -25,7 +26,7 @@ function advance(origin: string, step: number, daily: boolean) {
   return d.toISOString().slice(0, 10);
 }
 
-export function ForecastComparison({ data: initialData }: { data: Comparison }) {
+export function ForecastComparison({ data: initialData, artifactUrl="/studies/forecast-comparison.json" }: { data: Comparison; artifactUrl?: string }) {
   const [data, setData] = useState(initialData);
   const [selectedOrigin, setSelectedOrigin] = useState<string | null>(null);
   const index = selectedOrigin === null ? Math.max(0,data.checkpoints.length-1) : Math.max(0,data.checkpoints.findIndex(c=>c.origin === selectedOrigin));
@@ -35,10 +36,10 @@ export function ForecastComparison({ data: initialData }: { data: Comparison }) 
       setNow(Date.now());
       if (document.hidden) return;
       try {
-        const response = await fetch(`/studies/forecast-comparison.json?t=${Date.now()}`, {cache:"no-store",signal:AbortSignal.timeout(15000)});
+        const response = await fetch(`${artifactUrl}?t=${Date.now()}`, {cache:"no-store",signal:AbortSignal.timeout(15000)});
         if (!response.ok) return;
         const next: Comparison = await response.json();
-        if (next.status !== "ready" || next.models?.length !== 3 || !next.observations?.length || !next.checkpoints?.length) return;
+        if ((initialData.seriesId && next.seriesId !== initialData.seriesId) || next.status !== "ready" || next.models?.length !== 3 || !next.observations?.length || !next.checkpoints?.length) return;
         setData(previous => {
           if (next.generatedAt === previous.generatedAt) return previous;
           return next;
@@ -49,10 +50,11 @@ export function ForecastComparison({ data: initialData }: { data: Comparison }) 
     const timer = setInterval(() => void refresh(), 5*60*1000);
     document.addEventListener("visibilitychange",refresh);
     return () => { clearTimeout(initialTimer); clearInterval(timer); document.removeEventListener("visibilitychange",refresh); };
-  }, []);
+  }, [artifactUrl, initialData.seriesId]);
   const daily = data.frequency === "daily";
   const period = daily ? "days" : "months";
-  const units = daily ? "GWh" : "TWh";
+  const units = data.source.units || (daily ? "GWh" : "TWh");
+  const seriesName = data.title ?? "German electricity demand";
   const label = (date: string) => daily ? date : date.slice(0,7);
   const lastObservation = data.observations.at(-1)!.date;
   const stale = now !== null && daily && (now-Date.parse(lastObservation+"T00:00:00Z"))/86400000 > 3;
@@ -81,18 +83,18 @@ export function ForecastComparison({ data: initialData }: { data: Comparison }) 
     {stale && <p role="status" className={styles.pending}>Source delayed: the last observation is more than three days old. The previous forecast is retained with its original cutoff.</p>}
     {refreshLate && <p role="status" className={styles.pending}>Refresh overdue: the source has not been checked in over 12 hours. Values below are the last successful publication.</p>}
     <p className={styles.caption}>Same {data.contextLimit} {period} of history · {data.horizon}-{daily ? "day" : "month"} horizon · medians and central 80% prediction intervals</p>
-    {!ready && <p role="status" className={styles.pending}>No complete pretrained comparison has been published yet. The chart shows recorded demand only. GitHub Actions must successfully run all three official models before forecast curves and scores appear.</p>}
+    {!ready && <p role="status" className={styles.pending}>No complete pretrained comparison has been published yet. The chart shows recorded observations only. GitHub Actions must successfully run all three official models before forecast curves and scores appear.</p>}
     <div className={styles.controls}><label>Forecast origin<select aria-label="Forecast origin" value={index} onChange={e => setSelectedOrigin(Number(e.target.value) === data.checkpoints.length-1 ? null : data.checkpoints[Number(e.target.value)].origin)} disabled={!ready}>
       {data.checkpoints.length ? data.checkpoints.map((c,i) => <option key={c.origin} value={i}>{label(c.origin)} · {c.actual.length === data.horizon ? "held out" : "live forecast"}</option>) : <option value={0}>Awaiting computation</option>}
-    </select></label><p>{ready ? `${checkpoint.contextCount} training ${period} · ${actual.length} later observations` : "Observation archive loaded"}<br/>Units: {units} · {daily ? "daily" : "monthly"} Germany demand</p></div>
+    </select></label><p>{ready ? `${checkpoint.contextCount} training ${period} · ${actual.length} later observations` : "Observation archive loaded"}<br/>Units: {units} · {seriesName}</p></div>
     <fieldset className={styles.legend}><legend>Show forecasts and intervals</legend>{forecasts.map(m => <label key={m.id} style={{ borderColor: m.color }}><input type="checkbox" checked={visible.includes(m.id)} onChange={() => setVisible(v => v.includes(m.id) ? v.filter(k => k !== m.id) : [...v,m.id])}/><strong style={{color:m.color}}>{m.name}</strong><small>{m.entry ? m.detail : "Awaiting genuine model output"}</small></label>)}</fieldset>
-    <ForecastPlot observations={chartObservations} origin={origin} dates={forecastDates} units={units}
+    <ForecastPlot label={seriesName} observations={chartObservations} origin={origin} dates={forecastDates} units={units}
       forecasts={forecasts.filter(m=>visible.includes(m.id) && m.entry).map(m=>({...m,quantiles:m.entry!.quantiles}))}/>
     <div className={styles.scoreHeading}><h3>Accuracy &amp; uncertainty</h3><label>Score window <select value={scope} onChange={e => setScope(e.target.value)}><option value="checkpoint">Selected checkpoint</option><option value="all">All matched historical checkpoints ({complete.length})</option></select></label></div>
-    <div className={styles.scroll}><table><caption>{scope === "all" ? `Equal-weight average over ${complete.length} common, complete ${data.horizon}-${daily ? "day" : "month"} windows` : `Next ${data.horizon} ${period} after ${label(origin)}; live origins are unscored`}</caption><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">Seasonal MASE ↓</th><th scope="col">Mean pinball ↓</th><th scope="col">80% coverage</th><th scope="col">Mean width</th></tr></thead><tbody>{forecasts.map(m=>{const s=scores(m.id);return <tr key={m.id}><th scope="row">{m.name}</th><td>{s ? fmt(s.mae) : "—"}</td><td>{s ? fmt(s.mase) : "—"}</td><td>{s ? fmt(s.pinball) : "—"}</td><td>{s ? `${(s.coverage*100).toFixed(1)}%` : "—"}</td><td>{s ? fmt(s.width) : "—"}</td></tr>;})}</tbody></table></div>
-    <p className={styles.caption}>MAE, pinball and width are in {units}. MASE uses only training data: mean absolute {daily ? "week-on-week" : "year-on-year"} change. Lower pinball loss rewards useful uncertainty, while coverage alone can reward excessively wide intervals. An 80% band is nominal, not guaranteed coverage.</p>
+    <div className={styles.scroll}><table><caption>{scope === "all" ? `Equal-weight average over ${complete.length} common, complete ${data.horizon}-${daily ? "day" : "month"} windows` : `Next ${data.horizon} ${period} after ${label(origin)}; live origins are unscored`}</caption><thead><tr><th scope="col">Model</th><th scope="col">MAE ↓</th><th scope="col">MASE ↓</th><th scope="col">Mean pinball ↓</th><th scope="col">80% coverage</th><th scope="col">Mean width</th></tr></thead><tbody>{forecasts.map(m=>{const s=scores(m.id);return <tr key={m.id}><th scope="row">{m.name}</th><td>{s ? fmt(s.mae) : "—"}</td><td>{s ? fmt(s.mase) : "—"}</td><td>{s ? fmt(s.pinball) : "—"}</td><td>{s ? `${(s.coverage*100).toFixed(1)}%` : "—"}</td><td>{s ? fmt(s.width) : "—"}</td></tr>;})}</tbody></table></div>
+    <p className={styles.caption}>MAE, pinball and width are in {units}. MASE uses only training data: mean absolute {data.seasonLength === 1 ? "day-on-day" : daily ? "week-on-week" : "year-on-year"} change. Lower pinball loss rewards useful uncertainty, while coverage alone can reward excessively wide intervals. An 80% band is nominal, not guaranteed coverage.</p>
     <details><summary>Accessible forecast values &amp; observed outcomes</summary><div className={styles.scroll}><table><thead><tr><th scope="col">{daily ? "Date" : "Month"}</th><th scope="col">Observed</th>{forecasts.map(m=><th key={m.id} scope="col">{m.name}: q10 / median / q90</th>)}</tr></thead><tbody>{Array.from({length:data.horizon},(_,i)=><tr key={i}><th scope="row">{label(advance(origin,i+1,daily))}</th><td>{actual[i] ? fmt(actual[i].value) : "Not yet observed"}</td>{forecasts.map(m=><td key={m.id}>{m.entry ? m.entry.quantiles[i].map(fmt).join(" / ") : "Pending"}</td>)}</tr>)}</tbody></table></div></details>
-    <div className={styles.footer}><a href="/studies/forecast-comparison.json" download>Download observations, forecasts &amp; provenance ↓</a><span>{data.generatedAt ? `Computed ${data.generatedAt.slice(0,10)}` : "No inference run published"}</span></div>
+    <div className={styles.footer}><a href={artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a><span>{data.generatedAt ? `Computed ${data.generatedAt.slice(0,10)}` : "No inference run published"}</span></div>
     <details><summary>Model revisions</summary>{data.models.map(m=><p key={m.id}><a href={`https://huggingface.co/${m.model}`}>{m.model}</a><br/>Weights: <code>{m.revision}</code> · package {m.packageVersion}</p>)}</details>
   </section>;
 }

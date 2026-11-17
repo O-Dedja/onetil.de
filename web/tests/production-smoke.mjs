@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies/eclipse", "/studies/forecast-comparison"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -126,3 +126,39 @@ test("forecast comparison publishes honest state and downloadable model provenan
     assert.match(html, /No complete pretrained comparison/);
   }
 });
+
+
+for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bitcoin","forecast-bitcoin","USD",1]]) {
+  test(`new forecast lab: ${series} source, units and complete model outputs`, async () => {
+    const response = await fetch(new URL(`/studies/${file}.json`, base));
+    assert.equal(response.status,200);
+    const artifact = await response.json();
+    assert.equal(artifact.seriesId,series);
+    assert.equal(artifact.source.units,units);
+    assert.equal(artifact.seasonLength,lag);
+    assert.equal(artifact.horizon,28);
+    const html = await (await fetch(new URL(`/studies/forecast-comparison/${series}`,base))).text();
+    if (artifact.status === "pending") {
+      assert.equal(artifact.models.length,0);
+      assert.match(html,/No simulated observations or forecasts/);
+      return;
+    }
+    assert.equal(artifact.status,"ready");
+    assert.equal(artifact.models.length,3);
+    assert.equal(artifact.checkpoints.length,7);
+    for (const model of artifact.models) {
+      assert.match(model.revision,/^[a-f0-9]{40}$/);
+      assert.equal(model.entries.length,7);
+      for (const entry of model.entries) {
+        const checkpoint = artifact.checkpoints.find(c=>c.origin===entry.origin);
+        assert.equal(entry.inputHash,checkpoint.inputHash);
+        assert.equal(entry.quantiles.length,28);
+        assert.ok(entry.quantiles.every(row=>row.length===3 && row.every(Number.isFinite) && row[0]<=row[1] && row[1]<=row[2]));
+        assert.equal(entry.scores===null,checkpoint.actual.length!==28);
+      }
+    }
+    assert.ok(html.includes(units));
+    assert.ok(html.includes(artifact.observations.at(-1).date));
+    if (series === "bitcoin") assert.match(html,/completed UTC day/);
+  });
+}

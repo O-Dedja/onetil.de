@@ -21,13 +21,13 @@ def load_json(url):
         return json.load(response)
 
 
-def parse_days(rows, today):
+def parse_days(rows, today, allow_zero=False):
     points = {}
     for timestamp, value in rows:
         day = datetime.fromtimestamp(timestamp / 1000, BERLIN).date()
         if day >= today or value is None:
             continue
-        if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        if not isinstance(value, (int, float)) or isinstance(value,bool) or not math.isfinite(value) or value < 0 or (value == 0 and not allow_zero):
             raise ValueError("SMARD returned an invalid daily consumption value")
         points[day.isoformat()] = {"date": day.isoformat(), "value": value / 1000}
     result = sorted(points.values(), key=lambda p: p["date"])
@@ -39,26 +39,48 @@ def parse_days(rows, today):
     return result
 
 
-def fetch_daily(now=None):
+def fetch_daily(now=None, filter_id="410"):
+    base = f"https://www.smard.de/app/chart_data/{filter_id}/DE"
     now = now or datetime.now(UTC)
     today = now.astimezone(BERLIN).date()
-    timestamps = load_json(f"{BASE}/index_day.json")["timestamps"]
+    timestamps = load_json(f"{base}/index_day.json")["timestamps"]
     # Daily chunks are yearly. Include the preceding chunk at the cutoff.
     cutoff = int((now - timedelta(days=4*366)).timestamp()*1000)
     earlier = [t for t in timestamps if t < cutoff]
     selected = ([max(earlier)] if earlier else []) + [t for t in timestamps if t >= cutoff]
     rows = []
     for stamp in selected:
-        rows.extend(load_json(f"{BASE}/410_DE_day_{stamp}.json")["series"])
-    observations = parse_days(rows, today)
+        rows.extend(load_json(f"{base}/{filter_id}_DE_day_{stamp}.json")["series"])
+    observations = parse_days(rows, today, allow_zero=filter_id != "410")
     if len(observations) < 730:
         raise ValueError("SMARD history is too short for the comparison")
     return {"observations": observations, "provenance": {
         "source": "Bundesnetzagentur / SMARD", "datasetName": "Germany daily realised electricity consumption",
         "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
-        "apiUrl": f"{BASE}/index_day.json", "retrievedAt": now.isoformat(), "frequency": "daily",
+        "apiUrl": f"{base}/index_day.json", "retrievedAt": now.isoformat(), "frequency": "daily",
         "units": "GWh", "geography": "Germany", "lastObservation": observations[-1]["date"],
         "transformation": "SMARD filter 410, Germany, daily MWh divided by 1000; Europe/Berlin delivery dates; excludes current day and null values",
         "missingValueTreatment": "No imputation. Gaps and source lag over three days fail the refresh; previous complete artifact is retained.",
         "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised",
     }}
+
+
+def combine_wind(onshore, offshore):
+    """Both observed components must exist on exactly the same delivery days."""
+    if [p["date"] for p in onshore] != [p["date"] for p in offshore]:
+        raise ValueError("SMARD onshore/offshore wind calendars differ; refusing partial totals")
+    return [{"date": a["date"], "value": a["value"]+b["value"]} for a,b in zip(onshore,offshore)]
+
+
+def fetch_wind_daily(now=None):
+    now = now or datetime.now(UTC)
+    onshore = fetch_daily(now, "4067")
+    offshore = fetch_daily(now, "1225")
+    observations = combine_wind(onshore["observations"], offshore["observations"])
+    provenance = dict(onshore["provenance"])
+    provenance.update({
+        "datasetName": "Germany daily wind-power generation, onshore plus offshore",
+        "apiUrl": ["https://www.smard.de/app/chart_data/4067/DE/index_day.json", "https://www.smard.de/app/chart_data/1225/DE/index_day.json"],
+        "transformation": "Sum of observed SMARD onshore (4067) and offshore (1225) daily generation, Germany; MWh divided by 1000 to GWh; Europe/Berlin delivery dates; only matching, complete days",
+    })
+    return {"observations": observations, "provenance": provenance}

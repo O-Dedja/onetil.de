@@ -8,6 +8,9 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 let base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:8787';
 let fixtureServer;
+const labPath = process.env.LAB_PATH ?? '/studies/forecast-comparison';
+const artifactPath = process.env.LAB_FILE ?? '/studies/forecast-comparison.json';
+const heading = process.env.LAB_HEADING ?? 'An economy in the meter.';
 // Synthetic quantiles exist only inside this interaction test, never in public artifacts.
 if (process.argv.includes('--fixture')) {
   const source = JSON.parse(await readFile(new URL('../public/studies/forecast-comparison.json', import.meta.url)));
@@ -33,11 +36,13 @@ try {
   for (const width of [1440, 390]) {
     const page = await browser.newPage({viewport:{width,height:1000}});
     const errors=[];
+    const polled=[];
+    page.on('request',request=>{const url=new URL(request.url()); if (url.pathname.startsWith('/studies/forecast-') && url.pathname.endsWith('.json') && url.searchParams.has('t')) polled.push(url.pathname);});
     page.on('pageerror', error => errors.push(String(error)));
-    await page.goto(`${base}/studies/forecast-comparison`, {waitUntil:'networkidle'});
-    await page.getByRole('heading', {name:'An economy in the meter.'}).waitFor();
+    await page.goto(`${base}${labPath}`, {waitUntil:'networkidle'});
+    await page.getByRole('heading', {name:heading}).waitFor();
     if (!fixtureServer) assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth+1));
-    const artifact = await (await page.request.get(`${base}/studies/forecast-comparison.json`)).json();
+    const artifact = await (await page.request.get(`${base}${artifactPath}`)).json();
     const plot = page.getByTestId('forecast-plot');
     await page.locator('[data-testid=forecast-plot][data-ready=true]').waitFor();
     for (const checkbox of await page.getByRole('checkbox').all()) {
@@ -87,6 +92,7 @@ try {
     assert.equal(await page.locator('details table tbody tr').count(), artifact.horizon);
     if (process.env.BROWSER_ARTIFACT_DIR) await page.screenshot({path:`${process.env.BROWSER_ARTIFACT_DIR}/comparison-${width}.png`,fullPage:true});
     assert.deepEqual(errors,[]);
+    assert.ok(polled.every(path=>path===artifactPath),'A lab must only poll its own data feed');
     await page.close();
   }
 } finally { await browser.close(); if (fixtureServer) await new Promise(resolve => fixtureServer.close(resolve)); }

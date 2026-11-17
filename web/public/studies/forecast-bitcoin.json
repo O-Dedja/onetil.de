@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "frequency": "daily",
+  "seriesId": "bitcoin",
+  "title": "Bitcoin daily dollar closing price",
+  "artifactUrl": "/studies/forecast-bitcoin.json",
+  "seasonLength": 1,
+  "status": "pending",
+  "generatedAt": null,
+  "horizon": 28,
+  "contextLimit": 512,
+  "observations": [],
+  "checkpoints": [],
+  "models": [],
+  "source": {
+    "source": "Coinbase Exchange",
+    "sourceUrl": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
+    "retrievedAt": "",
+    "units": "USD"
+  }
+}

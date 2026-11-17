@@ -17,13 +17,12 @@ from onetil_engine.comparison import (
     score,
     validate,
 )
+from onetil_engine.comparison_series import SERIES
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data/comparison/germany-daily-demand.json"
-TARGET = ROOT / "web/public/studies/forecast-comparison.json"
 
 
-def infer(key, tasks):
+def infer(key, tasks, target, season_length):
     import numpy as np
     import torch
     from huggingface_hub import snapshot_download
@@ -57,7 +56,7 @@ def infer(key, tasks):
             result = model.forecast(x, prediction_length=HORIZON, clip_nonnegative=False)
             return np.stack([np.asarray(result.quantile(q)).reshape(-1) for q in (0.1, 0.5, 0.9)], axis=-1)
         package = "timestral"
-    previous = json.loads(TARGET.read_text()) if TARGET.exists() else {}
+    previous = json.loads(target.read_text()) if target.exists() else {}
     cached = next((m for m in previous.get("models", []) if m["id"] == key and m["revision"] == revision and m["packageVersion"] == version(package)), {}) if previous.get("recipe") == "daily-v2" else {}
     entries = []
     with torch.inference_mode():
@@ -66,19 +65,23 @@ def infer(key, tasks):
             rows = prior["quantiles"] if prior else predict(x).astype(float).tolist()
             validate(rows)
             entries.append({"origin": task["origin"], "inputHash": digest(task["context"]), "quantiles": rows,
-                            "scores": score(task["context"], task["actual"], rows)})
+                            "scores": score(task["context"], task["actual"], rows, season_length)})
     return {"id": key, "model": MODELS[key], "revision": revision, "packageVersion": version(package), "entries": entries}
 
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--series",choices=list(SERIES),default="demand")
     parser.add_argument("--model", choices=list(MODELS))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    source = json.loads(SOURCE.read_text())
+    profile = SERIES[args.series]
+    source_path = ROOT / "data/comparison" / (profile["sourceFile"]+".json")
+    target = ROOT / "web/public/studies" / (profile["artifact"]+".json")
+    source = json.loads(source_path.read_text())
     tasks = checkpoints(source["observations"])
     if args.model:
-        args.output.write_text(json.dumps(infer(args.model, tasks), allow_nan=False))
+        args.output.write_text(json.dumps(infer(args.model, tasks, target, profile["seasonLength"]), allow_nan=False))
         return
     import tempfile
     models = []
@@ -86,16 +89,16 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         for key in MODELS:
             path = Path(directory) / f"{key}.json"
-            subprocess.run([sys.executable, __file__, "--model", key, "--output", str(path)], check=True)
+            subprocess.run([sys.executable, __file__, "--series", args.series, "--model", key, "--output", str(path)], check=True)
             models.append(json.loads(path.read_text()))
-    artifact = {"schemaVersion": 2, "frequency": "daily", "seasonLength": 7, "recipe": "daily-v2", "status": "ready", "generatedAt": datetime.now(UTC).isoformat(),
+    artifact = {"schemaVersion": 2, "frequency": "daily", "seasonLength": profile["seasonLength"], "seriesId": args.series, "title": profile["name"], "artifactUrl": "/studies/"+profile["artifact"]+".json", "recipe": "daily-v2", "status": "ready", "generatedAt": datetime.now(UTC).isoformat(),
                 "sourceHash": digest(source["observations"]), "source": source["provenance"],
                 "observations": source["observations"], "horizon": HORIZON, "contextLimit": CONTEXT,
                 "checkpoints": [{"origin": t["origin"], "inputHash": digest(t["context"]), "contextCount": len(t["context"]),
                                  "actual": t["actual"]} for t in tasks], "models": models}
-    temporary = TARGET.with_suffix(".tmp")
+    temporary = target.with_suffix(".tmp")
     temporary.write_text(json.dumps(artifact, indent=2, allow_nan=False) + "\n")
-    os.replace(temporary, TARGET)
+    os.replace(temporary, target)
 
 
 if __name__ == "__main__":

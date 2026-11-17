@@ -5,7 +5,7 @@ on:
     - cron: "27 */6 * * *"
   push:
     branches: [master]
-    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py"]
+    paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py", "engine/onetil_engine/acquisition/bitcoin.py", "engine/onetil_engine/comparison_series.py", "scripts/refresh_forecast_labs.py"]
 permissions:
   contents: write
 concurrency:
@@ -27,28 +27,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ./engine
-      - name: Fetch current official daily demand
-        run: python scripts/refresh_comparison_source.py
       - uses: actions/cache@v4
         with:
           path: /tmp/comparison-hub
           key: comparison-official-weights-v1
       - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e './engine[dev]' -r scripts/requirements-comparison.txt
-      - run: python -m pytest -q engine/tests/test_comparison.py
-      - run: python scripts/compare_foundation_models.py
+      - run: python -m pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py engine/tests/test_bitcoin.py
+      - name: Refresh each source and compute official model forecasts
+        id: labs
+        continue-on-error: true
+        run: python scripts/refresh_forecast_labs.py
       - uses: actions/upload-artifact@v4
         with:
           name: forecast-comparison
-          path: web/public/studies/forecast-comparison.json
-      - name: Publish complete comparison
+          path: |
+            web/public/studies/forecast-comparison.json
+            web/public/studies/forecast-wind.json
+            web/public/studies/forecast-bitcoin.json
+      - name: Publish completed labs
+        if: ${{ !cancelled() && steps.labs.outcome != 'skipped' }}
         run: |
           git config user.name "onetil-bot"
           git config user.email "bot@onetil.de"
-          git add data/comparison web/public/studies/forecast-comparison.json
+          python - <<'PYCODE'
+          import json, subprocess
+          from pathlib import Path
+          from onetil_engine.comparison_series import SERIES
+          successes = json.loads(Path('/tmp/onetil-comparison-successes.json').read_text())
+          for name in successes:
+              p = SERIES[name]
+              subprocess.run(['git','add','data/comparison/'+p['sourceFile']+'.json','web/public/studies/'+p['artifact']+'.json'],check=True)
+          PYCODE
           if ! git diff --cached --quiet; then
             git commit -m "Publish genuine foundation model comparison"
             git pull --rebase origin master
             git push origin HEAD:master
           fi
+      - name: Report incomplete labs
+        if: ${{ steps.labs.outcome == 'failure' }}
+        run: exit 1

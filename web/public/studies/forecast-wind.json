@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "frequency": "daily",
+  "seriesId": "wind",
+  "title": "German wind-power generation",
+  "artifactUrl": "/studies/forecast-wind.json",
+  "seasonLength": 7,
+  "status": "pending",
+  "generatedAt": null,
+  "horizon": 28,
+  "contextLimit": 512,
+  "observations": [],
+  "checkpoints": [],
+  "models": [],
+  "source": {
+    "source": "Bundesnetzagentur / SMARD",
+    "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
+    "retrievedAt": "",
+    "units": "GWh"
+  }
+}

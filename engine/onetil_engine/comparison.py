@@ -40,12 +40,14 @@ def validate(rows):
         raise ValueError("Expected 28 finite, ordered q10/q50/q90 rows")
 
 
-def score(context, actual, rows):
+def score(context, actual, rows, season_length=7):
     validate(rows)
     if len(actual) != HORIZON:
         return None
+    if not 1 <= season_length < len(context):
+        raise ValueError("Invalid training scale lag")
     errors = [abs(a["value"] - r[1]) for a, r in zip(actual, rows)]
-    scale = sum(abs(a["value"] - b["value"]) for a, b in zip(context[7:], context[:-7])) / (len(context)-7)
+    scale = sum(abs(a["value"] - b["value"]) for a, b in zip(context[season_length:], context[:-season_length])) / (len(context)-season_length)
     pinball = sum(max(q*(a["value"]-v), (q-1)*(a["value"]-v)) for a, row in zip(actual, rows) for q, v in zip(LEVELS, row)) / (HORIZON*3)
     return {"mae": sum(errors)/HORIZON, "mase": sum(errors)/HORIZON/scale if scale else None,
             "pinball": pinball, "coverage": sum(r[0] <= a["value"] <= r[2] for a, r in zip(actual, rows))/HORIZON,
