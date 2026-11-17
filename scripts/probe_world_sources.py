@@ -18,6 +18,8 @@ urls={
  'stack-info':'https://api.stackexchange.com/2.3/info?site=stackoverflow',
  'ice-index':'https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/',
  'ice-v4':'https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv',
+ 'fraser-inline-current':'https://wateroffice.ec.gc.ca/services/real_time_graph/json/inline?station=08MF005&start_date=2026-11-15&end_date=2026-11-16&param1=47',
+ 'fraser-inline-archive':'https://wateroffice.ec.gc.ca/services/real_time_graph/json/inline?station=08MF005&start_date=2025-03-01&end_date=2025-03-03&param1=47',
  'fraser-code':'https://wateroffice.ec.gc.ca/js/dist/real_time_graph.bundle.min.js',
  'fraser-form':'https://wateroffice.ec.gc.ca/js/real_time_modify.js',
  'fraser-page':'https://wateroffice.ec.gc.ca/report/real_time_e.html?stn=08MF005',
