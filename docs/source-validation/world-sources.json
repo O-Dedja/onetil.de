@@ -36,6 +36,26 @@
     "tail": "C-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\"\n2026,    11,  15,      8.999,      0.000, ['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\n2026,    11,  16,      9.019,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261116_v2.0.nc']\"\n"
   },
   {
+    "source": "fraser-inline-current",
+    "status": 200,
+    "bytes": 53827,
+    "head": "{\"47\":{\"final\":[],\"provisional\":[[\"2026-11-15 00:00:00\",1240.5558887573433821671642363071441650390625,\"1\",null,null,null,\"\"],[\"2026-11-15 00:05:00\",1243.90043240623026576940901577472686767578125,\"1\",null,null,null,\"\"],[\"2026-11-15 00:10:00\",1249.764194393004572702920995652675628662109375,\"1\",null,null,null,\"\"],[\"2026-11-15 00:15:00\",1244.73727030756754174944944679737091064453125,\"1\",null,null,null,\"\"],[\"2026-11-15 00:20:00\",1240.55588875734338216",
+    "tail": "071901391827850602567195892333984375,\"1\",null,null,null,\"\"],[\"2026-11-16 23:45:00\",1551.136864126552836751216091215610504150390625,\"1\",null,null,null,\"\"],[\"2026-11-16 23:50:00\",1552.071114446357341876137070357799530029296875,\"1\",null,null,null,\"\"],[\"2026-11-16 23:55:00\",1556.746575969621744661708362400531768798828125,\"1\",null,null,null,\"\"]],\"measurements\":[],\"maximum\":[],\"minimum\":[],\"mean\":[],\"median\":[],\"upper_quartile\":[],\"lower_quartile\":[]}}",
+    "keys": [
+      "47"
+    ]
+  },
+  {
+    "source": "fraser-inline-archive",
+    "status": 200,
+    "bytes": 142,
+    "head": "{\"47\":{\"final\":[],\"provisional\":[],\"measurements\":[],\"maximum\":[],\"minimum\":[],\"mean\":[],\"median\":[],\"upper_quartile\":[],\"lower_quartile\":[]}}",
+    "tail": "{\"47\":{\"final\":[],\"provisional\":[],\"measurements\":[],\"maximum\":[],\"minimum\":[],\"mean\":[],\"median\":[],\"upper_quartile\":[],\"lower_quartile\":[]}}",
+    "keys": [
+      "47"
+    ]
+  },
+  {
     "source": "fraser-code",
     "status": 200,
     "matches": [
@@ -257,7 +277,7 @@
     "status": 200,
     "bytes": 1592,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-10-18T08:00:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-10-18T08:00:00Z\",\"DATETIME_LST\":\"2026-10-18T00:00:00-08:00\",\"LEVEL\":4.164,\"DISCHARGE\":1840.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
-    "tail": "=html&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=1&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:30:00.492506Z\"}",
+    "tail": "=html&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=1&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:33:02.685726Z\"}",
     "keys": [
       "type",
       "features",
@@ -866,7 +886,7 @@
     "status": 200,
     "bytes": 1990,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"id\":\"08MF005.2025-02-28\",\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45423889160156,49.38595962524414]},\"properties\":{\"IDENTIFIER\":\"08MF005.2025-02-28\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"STATION_NUMBER\":\"08MF005\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATE\":\"2025-02-28\",\"LEVEL\":null,\"DISCHARGE\":null,\"DISCHARGE_SYMBOL_EN\":null,\"DISCHARGE_SYMBOL_FR\":null,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\"",
-    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:30:00.575365Z\"}",
+    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:33:02.807993Z\"}",
     "keys": [
       "type",
       "features",
@@ -908,8 +928,8 @@
     "source": "fraser-realtime",
     "status": 200,
     "bytes": 2076,
-    "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-11-17T18:10:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-11-17T18:10:00Z\",\"DATETIME_LST\":\"2026-11-17T10:10:00-08:00\",\"LEVEL\":3.838,\"DISCHARGE\":1530.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
-    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:30:00.657101Z\"}",
+    "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-11-17T19:10:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-11-17T19:10:00Z\",\"DATETIME_LST\":\"2026-11-17T11:10:00-08:00\",\"LEVEL\":3.836,\"DISCHARGE\":1530.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
+    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:33:02.929144Z\"}",
     "keys": [
       "type",
       "features",
@@ -920,13 +940,13 @@
     ],
     "properties": [
       {
-        "IDENTIFIER": "08MF005.2026-11-17T18:10:00Z",
+        "IDENTIFIER": "08MF005.2026-11-17T19:10:00Z",
         "STATION_NUMBER": "08MF005",
         "STATION_NAME": "FRASER RIVER AT HOPE",
         "PROV_TERR_STATE_LOC": "BC",
-        "DATETIME": "2026-11-17T18:10:00Z",
-        "DATETIME_LST": "2026-11-17T10:10:00-08:00",
-        "LEVEL": 3.838,
+        "DATETIME": "2026-11-17T19:10:00Z",
+        "DATETIME_LST": "2026-11-17T11:10:00-08:00",
+        "LEVEL": 3.836,
         "DISCHARGE": 1530.0,
         "LEVEL_SYMBOL_EN": null,
         "LEVEL_SYMBOL_FR": null,
@@ -934,13 +954,13 @@
         "DISCHARGE_SYMBOL_FR": null
       },
       {
-        "IDENTIFIER": "08MF005.2026-11-17T18:05:00Z",
+        "IDENTIFIER": "08MF005.2026-11-17T19:05:00Z",
         "STATION_NUMBER": "08MF005",
         "STATION_NAME": "FRASER RIVER AT HOPE",
         "PROV_TERR_STATE_LOC": "BC",
-        "DATETIME": "2026-11-17T18:05:00Z",
-        "DATETIME_LST": "2026-11-17T10:05:00-08:00",
-        "LEVEL": 3.831,
+        "DATETIME": "2026-11-17T19:05:00Z",
+        "DATETIME_LST": "2026-11-17T11:05:00-08:00",
+        "LEVEL": 3.832,
         "DISCHARGE": 1520.0,
         "LEVEL_SYMBOL_EN": null,
         "LEVEL_SYMBOL_FR": null,
