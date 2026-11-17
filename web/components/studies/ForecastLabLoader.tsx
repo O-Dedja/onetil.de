@@ -38,7 +38,7 @@ export function ForecastLabLoader({summary}:{summary:LabSummary}) {
   return <section aria-label="Comparison data">
     <p>Last observation: {summary.lastObservation ?? "Pending"} · Units: {summary.source.units}</p>
     <p>Chronos-2 · TimesFM 2.5 · Timestral 209M · AutoARIMA (fitted)</p>
-    <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? "The first complete model comparison is being computed. No simulated observations or forecasts are shown." : "Loading observed history and genuine model forecasts…"}</p>
+    <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? "Forecasts will appear after 680 consecutive complete daily observations have been verified and all four models have finished. Source collection resumes automatically; see the publication status above." : "Loading observed history and genuine model forecasts…"}</p>
     <a href={summary.artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a>
   </section>;
 }
