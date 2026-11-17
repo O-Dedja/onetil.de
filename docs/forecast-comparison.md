@@ -50,3 +50,20 @@ TEST_BASE_URL=https://onetil.de node tests/verify-deployment.mjs
 ```
 
 The browser test needs Playwright in the tooling environment (`PLAYWRIGHT_MODULE` can point to it). It exercises desktop/mobile layout, hydration, visibility controls, genuine drag zoom, reset, pan mode, checkpoint selection, scores and table access. `--fixture` uses synthetic in-memory quantiles only for component interaction tests and never writes public model artifacts. The deployment verifier compares the exact public JSON with the checkout and runs all functional smoke tests; a successful GitHub deployment workflow uploads a verification receipt.
+
+## Additional labs
+
+The lab navigation now includes German wind-power generation and Bitcoin alongside electricity demand:
+
+- `/studies/forecast-comparison/wind` reads `/studies/forecast-wind.json`: SMARD daily onshore (4067) plus offshore (1225) observations, in GWh. The components must have identical complete Europe/Berlin delivery dates. Zero generation is valid; missing components are not treated as zero.
+- `/studies/forecast-comparison/bitcoin` reads `/studies/forecast-bitcoin.json`: Coinbase Exchange BTC-USD daily candle closes, in USD per bitcoin. The closing trade is the candle's close field, not its opening price or volume. Only complete UTC days are used. This is a single exchange's price, not a global market fixing.
+
+Each lab uses the same three genuine pretrained models, 512 observations and 28-day horizon with six matched historical holdouts and an unscored live origin. Wind and demand use a training-only lag-seven MASE scale. Bitcoin uses the daily naive lag-one scale. Scores remain specific to their series and units.
+
+The Bitcoin adapter uses public, unauthenticated historical candles in windows below the 300-candle limit. Initial setup retrieves four years; later updates retain older observations and refetch the last week for corrections. It rejects missing dates, invalid candles and a missing yesterday close. It does not manufacture candles or substitute another market.
+
+The six-hour workflow runs `scripts/refresh_forecast_labs.py`. Sources refresh independently; only successful source/forecast pairs are staged and committed. If a lab fails, other successful labs publish and the job still fails visibly. The failed lab keeps its previous public artifact. No paid inference endpoint or new credentials are introduced.
+
+To refresh one lab manually, pass `--series demand`, `--series wind` or `--series bitcoin` to both source refresh and model computation scripts. Client polling and downloads use each lab's own artifact URL and reject a mismatched series identity.
+
+Production smoke tests cover all three routes, units, scoring lags and ready/pending states. The deployment verifier checks all three exact public artifacts; set `REQUIRE_COMPLETE_LABS=1` to require successful inference for every lab. For browser tests, set `LAB_PATH`, `LAB_FILE` and `LAB_HEADING` to select a lab. The common tests check zoom, reset, pan, hover, model visibility, historical checkpoint controls and correct polling endpoints on desktop and mobile.

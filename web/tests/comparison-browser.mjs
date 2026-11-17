@@ -95,5 +95,25 @@ try {
     assert.ok(polled.every(path=>path===artifactPath),'A lab must only poll its own data feed');
     await page.close();
   }
+  if (!fixtureServer && labPath === '/studies/forecast-comparison') {
+    const page = await browser.newPage({viewport:{width:1280,height:900}});
+    const errors=[];
+    page.on('pageerror',error=>errors.push(String(error)));
+    await page.goto(`${base}/studies/forecast-comparison`,{waitUntil:'networkidle'});
+    for (const [link,title,unit,file] of [
+      ['Wind generation','When the wind turns.','GWh','/studies/forecast-wind.json'],
+      ['Bitcoin','A market that never sleeps.','USD','/studies/forecast-bitcoin.json'],
+      ['Electricity demand','An economy in the meter.','GWh','/studies/forecast-comparison.json'],
+    ]) {
+      await page.getByRole('navigation',{name:'Forecast lab series'}).getByRole('link',{name:link,exact:true}).click();
+      await page.getByRole('heading',{name:title,exact:true}).waitFor();
+      await page.locator('[data-testid=forecast-plot][data-ready=true]').waitFor();
+      assert.match(await page.locator('body').innerText(),new RegExp(`Units: ${unit}`));
+      assert.equal(await page.getByRole('navigation',{name:'Forecast lab series'}).locator('[aria-current=page]').innerText(),link);
+      assert.equal(await page.getByRole('link',{name:'Download observations, forecasts & provenance ↓'}).getAttribute('href'),file);
+    }
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
 } finally { await browser.close(); if (fixtureServer) await new Promise(resolve => fixtureServer.close(resolve)); }
 console.log('Comparison controls, accessible table, hydration and responsive layout passed.');
