@@ -13,11 +13,17 @@ MANIFEST = Path('/tmp/onetil-comparison-successes.json')
 def main():
     successes, failures = [], []
     for series in SERIES:
+        source_ready=False
         try:
             subprocess.run([sys.executable,str(ROOT/'scripts/refresh_comparison_source.py'),'--series',series],check=True)
+            source_ready=True
             subprocess.run([sys.executable,str(ROOT/'scripts/compare_foundation_models.py'),'--series',series],check=True)
             successes.append(series)
         except subprocess.CalledProcessError:
+            if source_ready:
+                status=ROOT/'web/public/studies'/(SERIES[series]['artifact']+'-status.json')
+                report=json.loads(status.read_text());report.update(condition='model-failed',message='Model computation failed; the previous complete comparison is retained.')
+                status.write_text(json.dumps(report,indent=2)+'\n')
             failures.append(series)
     MANIFEST.write_text(json.dumps(successes))
     print('Published-ready labs:', ', '.join(successes))

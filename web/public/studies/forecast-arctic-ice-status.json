@@ -1,0 +1,7 @@
+{
+  "condition": "pending",
+  "checkedAt": null,
+  "lastAvailableDate": null,
+  "requiredDate": null,
+  "message": "Awaiting the first validated source history."
+}

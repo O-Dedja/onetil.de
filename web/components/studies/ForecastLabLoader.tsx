@@ -3,7 +3,9 @@ import {useEffect,useState} from "react";
 import {hasLabModels} from "@/lib/lab-models";
 import {ForecastComparison,type Comparison} from "./ForecastComparison";
 
+export type Publication = {condition:string;checkedAt?:string|null;lastAvailableDate?:string|null;requiredDate?:string|null;message?:string;historyCount?:number|null};
 export type LabSummary = {
+  publication?:Publication|null;
   seriesId:string;title:string;status:string;generatedAt:string|null;lastObservation:string|null;artifactUrl:string;
   source:Comparison["source"];
 };

@@ -1,6 +1,5 @@
-"""The three independently refreshed forecast labs and their evaluation scales."""
-SERIES = {
-    "demand": {"name": "German electricity demand", "sourceFile": "germany-daily-demand", "artifact": "forecast-comparison", "seasonLength": 7},
-    "wind": {"name": "German wind-power generation", "sourceFile": "germany-daily-wind", "artifact": "forecast-wind", "seasonLength": 7},
-    "bitcoin": {"name": "Bitcoin daily dollar closing price", "sourceFile": "bitcoin-usd-close", "artifact": "forecast-bitcoin", "seasonLength": 1},
-}
+"""Shared catalogue of independently refreshed forecast labs."""
+import json
+from pathlib import Path
+
+SERIES = json.loads((Path(__file__).resolve().parents[2]/"data/forecast-labs.json").read_text())

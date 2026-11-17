@@ -14,6 +14,7 @@ def test_failed_source_is_excluded_while_other_labs_continue(monkeypatch, tmp_pa
     spec.loader.exec_module(module)
     manifest=tmp_path/'successes.json'
     monkeypatch.setattr(module,'MANIFEST',manifest)
+    monkeypatch.setattr(module,'SERIES',{k:v for k,v in module.SERIES.items() if k in ['demand','wind','bitcoin']})
     calls=[]
 
     def run(command,check):

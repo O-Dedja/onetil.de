@@ -11,6 +11,8 @@
 .sources li { margin: .6rem 0; }
 @media(max-width:750px) { .grid { grid-template-columns: 1fr; gap: .3rem; } .wrap { padding: 1rem .85rem 2rem; } }
 
-.labs { display: flex; flex-wrap: wrap; gap: .4rem; padding: .1rem 0 .8rem; }
-.labs a { padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 3px; text-decoration: none; font-size: .85rem; }
+.labs { display: flex; flex-wrap: nowrap; gap: .4rem; padding: .1rem 0 .8rem; overflow-x: auto; max-width: 100%; }
+.labs a { flex-shrink: 0; white-space: nowrap; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 3px; text-decoration: none; font-size: .85rem; }
 .labs a[aria-current="page"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.publication { border-left: 3px solid var(--warning); background: var(--warning-bg); padding: .65rem .9rem; margin: .6rem 0; font-size: .85rem; }

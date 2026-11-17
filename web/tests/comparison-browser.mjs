@@ -94,7 +94,7 @@ try {
     assert.equal(await page.locator('details table tbody tr').count(), artifact.horizon);
     if (process.env.BROWSER_ARTIFACT_DIR) await page.screenshot({path:`${process.env.BROWSER_ARTIFACT_DIR}/comparison-${width}.png`,fullPage:true});
     assert.deepEqual(errors,[]);
-    assert.ok(polled.every(path=>path===artifactPath),'A lab must only poll its own data feed');
+    assert.ok(polled.every(path=>path===artifactPath || path===artifactPath.replace('.json','-status.json')),'A lab must only poll its own data feed');
     await page.close();
   }
   if (!fixtureServer && labPath === '/studies/forecast-comparison') {

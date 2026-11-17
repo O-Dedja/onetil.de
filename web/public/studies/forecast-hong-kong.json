@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "frequency": "daily",
+  "seriesId": "hong-kong",
+  "title": "Daily visitor arrivals in Hong Kong",
+  "artifactUrl": "/studies/forecast-hong-kong.json",
+  "seasonLength": 7,
+  "status": "pending",
+  "generatedAt": null,
+  "horizon": 28,
+  "contextLimit": 512,
+  "observations": [],
+  "checkpoints": [],
+  "models": [],
+  "source": {
+    "source": "Hong Kong Immigration Department",
+    "sourceUrl": "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
+    "units": "visitors",
+    "retrievedAt": ""
+  }
+}

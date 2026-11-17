@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "frequency": "daily",
+  "seriesId": "stackoverflow",
+  "title": "New Stack Overflow questions per day",
+  "artifactUrl": "/studies/forecast-stackoverflow.json",
+  "seasonLength": 7,
+  "status": "pending",
+  "generatedAt": null,
+  "horizon": 28,
+  "contextLimit": 512,
+  "observations": [],
+  "checkpoints": [],
+  "models": [],
+  "source": {
+    "source": "Stack Exchange API / Stack Overflow",
+    "sourceUrl": "https://api.stackexchange.com/docs/questions",
+    "units": "questions",
+    "retrievedAt": ""
+  }
+}

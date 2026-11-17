@@ -175,3 +175,44 @@ for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bit
     if (series === "bitcoin") assert.match(html,/completed UTC day/);
   });
 }
+
+const worldCatalog=JSON.parse(await readFile(new URL('../../data/forecast-labs.json',import.meta.url),'utf8'));
+for (const id of ['stackoverflow','arctic-ice','fraser','hong-kong','nyc-noise']) {
+  const profile=worldCatalog[id];
+  test(`world lab ${id}: route, source status and honest forecast readiness`,async()=>{
+    const response=await fetch(new URL(profile.href,base));
+    assert.equal(response.status,200);
+    const html=await response.text();
+    assert.ok(html.includes(profile.pageTitle));
+    assert.ok(html.includes(profile.units));
+    assert.ok(new TextEncoder().encode(html).length<120000);
+    const dataResponse=await fetch(new URL(`/studies/${profile.artifact}.json`,base));
+    assert.equal(dataResponse.status,200);
+    const artifact=await dataResponse.json();
+    assert.equal(artifact.seriesId,id);
+    assert.equal(artifact.source.units,profile.units);
+    const statusResponse=await fetch(new URL(`/studies/${profile.artifact}-status.json`,base));
+    assert.equal(statusResponse.status,200);
+    const status=await statusResponse.json();
+    assert.ok(typeof status.condition==='string');
+    if (artifact.status!=='ready') {
+      assert.equal(artifact.models.length,0);
+      assert.equal(artifact.observations.length,0);
+      assert.ok(status.message.length>0);
+      return;
+    }
+    assert.ok(artifact.observations.length>=680);
+    for (let i=1;i<artifact.observations.length;i++) assert.equal(Date.parse(artifact.observations[i].date)-Date.parse(artifact.observations[i-1].date),86400000);
+    assert.equal(artifact.models.length,4);
+    assert.equal(artifact.checkpoints.length,7);
+    assert.equal(artifact.source.dayTimeZone,profile.timeZone);
+    for (const model of artifact.models) {
+      assert.equal(model.entries.length,7);
+      for (const entry of model.entries) {
+        assert.equal(entry.inputHash,artifact.checkpoints.find(c=>c.origin===entry.origin).inputHash);
+        assert.equal(entry.quantiles.length,28);
+        assert.ok(entry.quantiles.every(row=>row.length===3 && row.every(Number.isFinite) && row[0]<=row[1] && row[1]<=row[2]));
+      }
+    }
+  });
+}
