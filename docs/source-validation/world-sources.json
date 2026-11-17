@@ -15,6 +15,7 @@
   },
   {
     "source": "stack-info",
+    "key_configured": false,
     "quota_max": 300,
     "quota_remaining": 299,
     "backoff": null
@@ -33,6 +34,61 @@
     "bytes": 1914973,
     "head": "Year, Month, Day,     Extent,    Missing, Source Data\nYYYY,    MM,  DD, 10^6 sq km, 10^6 sq km, Source data product web sites: http://nsidc.org/data/nsidc-0081.html and http://nsidc.org/data/nsidc-0051.html\n1978,    10,  26,     10.231,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.26/nt_19781026_n07_v1.1_n.bin']\n1978,    10,  28,     10.420,      0.000, ['/ecs/DP1/PM/NSIDC-0051.001/1978.10.28/nt_19781028_n07_v1.1_n.bin']\n1978,    10,  30,    ",
     "tail": "C-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\"\n2026,    11,  15,      8.999,      0.000, ['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc']\n2026,    11,  16,      9.019,      0.000,\"['/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261115_v2.0.nc', '/disks/sidads_ftp/DATASETS/nsidc0803_daily_a2_seaice_conc_v2/NSIDC-0803_SEAICE_AMSR2_N_20261116_v2.0.nc']\"\n"
+  },
+  {
+    "source": "fraser-page",
+    "status": 200,
+    "scriptUrls": [
+      "https://www.googletagmanager.com/gtag/js?id=G-CS8ZLP6TEM",
+      "/vendor/js/jquery-2.2.4.min.js",
+      "/vendor/wet/v13.4.0/wet-boew/js/wet-boew.min.js",
+      "/vendor/wet/v13.4.0/GCWeb/js/theme.min.js",
+      "/vendor/js/moment.js",
+      "/js/translations.js",
+      "/js/application.js",
+      "/js/contact_us.js",
+      "/js/real_time_modify.js",
+      "/js/dist/real_time_graph.bundle.min.js"
+    ],
+    "dataLines": [
+      "<a lang=\"fr\" hreflang=\"fr\" href=\"//eau.ec.gc.ca/report/real_time_f.html?stn=08MF005&amp;mode=Graph&amp;startDate=2026-11-10&amp;endDate=2026-11-17\">",
+      "<p>Disclaimer for Near Real-Time and historical water level and streamflow Information</p>",
+      "<p>Official data Products are Water Level and Discharge. Any other available parameters are categorized as data Outputs and do not receive a standardized level of quality assurance.</p>",
+      "<h3>Historical Data</h3>",
+      "<li><a href=\"/search/historical_e.html\">Historical Station Search</a></li>",
+      "<li><a href=\"/map/index_e.html?type=historical\">Historical Map Search</a></li>"
+    ]
+  },
+  {
+    "source": "fraser-history-page",
+    "status": 200,
+    "scriptUrls": [
+      "https://www.googletagmanager.com/gtag/js?id=G-CS8ZLP6TEM",
+      "/vendor/js/jquery-2.2.4.min.js",
+      "/vendor/wet/v13.4.0/wet-boew/js/wet-boew.min.js",
+      "/vendor/wet/v13.4.0/GCWeb/js/theme.min.js",
+      "/vendor/js/moment.js",
+      "/js/translations.js",
+      "/js/application.js",
+      "/js/contact_us.js"
+    ],
+    "dataLines": [
+      "<a lang=\"fr\" hreflang=\"fr\" href=\"//eau.ec.gc.ca/report/historical_f.html?stn=08MF005&amp;page=historical\">",
+      "<li><a href=\"http://www.canada.ca/en/index.html\">Home</a></li><li><a href=\"http://www.canada.ca/en/services/environment/index.html\">Environment and natural resources</a></li><li><a href=\"/index_e.html\">Water level and flow</a></li><li><a href=\"/mainmenu/historical_data_index_e.html\">Historical Data</a></li><li><a href=\"/search/historical_e.html\">Hydrometric Data Search</a></li>\t\t</ol>",
+      "<p>Disclaimer for Near Real-Time and historical water level and streamflow Information</p>",
+      "<p>Official data Products are Water Level and Discharge. Any other available parameters are categorized as data Outputs and do not receive a standardized level of quality assurance.</p>",
+      "<h3>Historical Data</h3>",
+      "<li><a href=\"/search/historical_e.html\">Historical Station Search</a></li>",
+      "<li><a href=\"/map/index_e.html?type=historical\">Historical Map Search</a></li>"
+    ]
+  },
+  {
+    "source": "canada-docs",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "source": "canada-csv-index",
+    "error": "HTTP Error 404: Not Found"
   },
   {
     "source": "canada-collections",
@@ -186,7 +242,7 @@
     "status": 200,
     "bytes": 1592,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-10-18T08:00:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-10-18T08:00:00Z\",\"DATETIME_LST\":\"2026-10-18T00:00:00-08:00\",\"LEVEL\":4.164,\"DISCHARGE\":1840.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
-    "tail": "=html&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=1&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:25:15.916097Z\"}",
+    "tail": "=html&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=1&STATION_NUMBER=08MF005&limit=1&sortby=DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:28:02.568253Z\"}",
     "keys": [
       "type",
       "features",
@@ -795,7 +851,7 @@
     "status": 200,
     "bytes": 1990,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"id\":\"08MF005.2025-02-28\",\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45423889160156,49.38595962524414]},\"properties\":{\"IDENTIFIER\":\"08MF005.2025-02-28\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"STATION_NUMBER\":\"08MF005\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATE\":\"2025-02-28\",\"LEVEL\":null,\"DISCHARGE\":null,\"DISCHARGE_SYMBOL_EN\":null,\"DISCHARGE_SYMBOL_FR\":null,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\"",
-    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:25:16.053021Z\"}",
+    "tail": "by=-DATE\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATE\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Historical Data (HYDAT) - Daily Mean of Water Level or Flow\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-daily-mean\"}],\"timeStamp\":\"2026-11-17T19:28:02.728037Z\"}",
     "keys": [
       "type",
       "features",
@@ -838,7 +894,7 @@
     "status": 200,
     "bytes": 2076,
     "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"geometry\":{\"type\":\"Point\",\"coordinates\":[-121.45424,49.38596]},\"properties\":{\"IDENTIFIER\":\"08MF005.2026-11-17T18:10:00Z\",\"STATION_NUMBER\":\"08MF005\",\"STATION_NAME\":\"FRASER RIVER AT HOPE\",\"PROV_TERR_STATE_LOC\":\"BC\",\"DATETIME\":\"2026-11-17T18:10:00Z\",\"DATETIME_LST\":\"2026-11-17T10:10:00-08:00\",\"LEVEL\":3.838,\"DISCHARGE\":1530.0,\"LEVEL_SYMBOL_EN\":null,\"LEVEL_SYMBOL_FR\":null,\"DISCHARGE_SYMBOL_EN\":",
-    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:25:16.172703Z\"}",
+    "tail": "tml&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/geo+json\",\"rel\":\"next\",\"title\":\"Items (next)\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime/items?offset=2&STATION_NUMBER=08MF005&limit=2&sortby=-DATETIME\"},{\"type\":\"application/json\",\"title\":\"Hydrometric Data - Real-time\",\"rel\":\"collection\",\"href\":\"https://api.weather.gc.ca/collections/hydrometric-realtime\"}],\"timeStamp\":\"2026-11-17T19:28:02.767625Z\"}",
     "keys": [
       "type",
       "features",
