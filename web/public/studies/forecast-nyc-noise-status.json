@@ -1,8 +1,8 @@
 {
   "condition": "delayed",
-  "checkedAt": "2026-11-17T19:46:19.075886+00:00",
+  "checkedAt": "2026-11-18T00:50:48.499800+00:00",
   "requiredDate": "2026-11-16",
   "lastAvailableDate": "2026-11-15",
-  "message": "Awaiting the complete local-calendar observation for 2026-11-16; last available complete day is 2026-11-15. Initial forecasts use only this verified historical cutoff.",
-  "historyCount": 1463
+  "message": "Awaiting the complete local-calendar observation for 2026-11-16; last available complete day is 2026-11-15.",
+  "historyCount": 1462
 }
