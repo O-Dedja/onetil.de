@@ -1,11 +1,10 @@
-from datetime import UTC, date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
 from onetil_engine.acquisition import world_stack
 from onetil_engine.acquisition.world_common import SourcePending, complete_history
 from onetil_engine.acquisition.world_daily import parse_ice, parse_noise, parse_visitors
-from onetil_engine.acquisition.world_fraser import complete_realtime_days
 
 
 def test_only_trailing_consecutive_observations_are_eligible():
@@ -34,13 +33,6 @@ def test_visitors_exclude_residents_departures_and_aggregate_totals():
 
 def test_noise_watermark_excludes_partial_last_day():
     assert parse_noise([{'day':'2026-11-15T00:00:00','value':'500'},{'day':'2026-11-16T00:00:00','value':'25'}],date(2026,11,15))==[{'date':'2026-11-15','value':500}]
-
-
-def test_fraser_daily_mean_requires_all_288_samples():
-    start=datetime(2026,11,16,tzinfo=timezone(timedelta(hours=-8)))
-    rows=[{'STATION_NUMBER':'08MF005','DATETIME_LST':(start+timedelta(minutes=5*i)).isoformat(),'DISCHARGE':1000+i} for i in range(288)]
-    assert complete_realtime_days(rows)==[{'date':'2026-11-16','value':1143.5}]
-    assert complete_realtime_days(rows[:-1])==[]
 
 
 def test_stack_budget_persists_and_explicit_zero_is_a_valid_count(monkeypatch,tmp_path):

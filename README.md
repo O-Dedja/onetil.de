@@ -33,7 +33,7 @@ calls. MDX notes compile before development/build commands; after editing a note
 in an already running dev session, restart the server or run
 `node scripts/build-notes.mjs` from `web`.
 
-The home page and `/data` combine those five records with all eight forecasting
+The home page and `/data` combine those five records with all seven forecasting
 lab series in one observation register. Build-generated summaries contain only
 source metadata, actual last-observed dates and at most 48 genuine preview
 readings per series. Full model artifacts remain static downloads, outside

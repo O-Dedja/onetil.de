@@ -1,0 +1,20 @@
+name: Inspect hourly source readiness
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect public hourly histories and publication lag
+        run: python scripts/inspect_hourly_sources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hourly-source-assessment
+          path: /tmp/hourly-source-assessment.json

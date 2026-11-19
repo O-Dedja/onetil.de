@@ -79,22 +79,6 @@
     "sourceNotes": "NSIDC Sea Ice Index v4 daily Northern Hemisphere extent, in millions of square kilometres. Missing or flagged coverage is excluded; no alternate-day interpolation is used. The complete CSV is re-fetched for revisions.",
     "href": "/studies/forecast-comparison/arctic-ice"
   },
-  "fraser": {
-    "name": "Fraser River discharge at Hope",
-    "label": "Fraser River",
-    "sourceFile": "fraser-discharge-hope",
-    "artifact": "forecast-fraser",
-    "seasonLength": 1,
-    "timeZone": "Etc/GMT+8",
-    "units": "m³/s",
-    "sourceName": "Water Survey of Canada / ECCC",
-    "sourceUrl": "https://wateroffice.ec.gc.ca/report/real_time_e.html?stn=08MF005",
-    "pageTitle": "A river in motion.",
-    "question": "How much water will the Fraser carry past Hope?",
-    "intro": "Official discharge observations at station 08MF005, with any historical gaps made visible.",
-    "sourceNotes": "Published HYDAT daily mean discharge joined to complete provisional days at Hope. Source days use station local standard time (UTC−8 year-round). Current and incomplete days are excluded. A forecast requires 680 consecutive measured days; gaps are never bridged with invented flows.",
-    "href": "/studies/forecast-comparison/fraser"
-  },
   "hong-kong": {
     "name": "Daily visitor arrivals in Hong Kong",
     "label": "Hong Kong visitors",

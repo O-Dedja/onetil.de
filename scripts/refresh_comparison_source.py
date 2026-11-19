@@ -27,9 +27,6 @@ def fetch(series,target):
     if series=='stackoverflow':
         from onetil_engine.acquisition.world_stack import fetch_stack
         return fetch_stack()
-    if series=='fraser':
-        from onetil_engine.acquisition.world_fraser import fetch_fraser
-        return fetch_fraser()
     from onetil_engine.acquisition.world_daily import (
         fetch_ice,
         fetch_noise,

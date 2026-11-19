@@ -1,6 +1,6 @@
 // Only this build step reads complete artifacts. Browse pages receive small,
 // measured previews, never model tensors, historical fits or full histories.
-const categories={sunspots:'Sun & space','co2-mauna-loa':'Atmosphere','nile-water-level':'Water','rhine-kaub-water-level':'Water','germany-electricity-demand':'Energy',demand:'Energy',wind:'Energy',bitcoin:'Markets',stackoverflow:'Technology','arctic-ice':'Climate',fraser:'Water','hong-kong':'Travel','nyc-noise':'Urban life'};
+const categories={sunspots:'Sun & space','co2-mauna-loa':'Atmosphere','nile-water-level':'Water','rhine-kaub-water-level':'Water','germany-electricity-demand':'Energy',demand:'Energy',wind:'Energy',bitcoin:'Markets',stackoverflow:'Technology','arctic-ice':'Climate','hong-kong':'Travel','nyc-noise':'Urban life'};
 const shortUnits={'sunspot number (Wolf number)':'sunspots','ppm (dry-air mole fraction)':'ppm','terawatt-hours (TWh)':'TWh','water level (dataset units)':'dataset units'};
 const zones={sunspots:'UTC','rhine-kaub-water-level':'Europe/Berlin'};
 function yesterday(now,zone) {

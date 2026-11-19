@@ -28,7 +28,7 @@ test('source and model failures remain distinct from publication lag while retai
 });
 
 test('pending labs expose progress and actual dates without inventing a reading or forecast',()=>{
-  const summary=observationSummary({...daily(),status:'pending',observations:[],models:[]},{id:'lab-fraser',profile:{timeZone:'Etc/GMT+8'},publication:{condition:'insufficient-history',historyCount:14,lastAvailableDate:'2026-11-16'},now});
+  const summary=observationSummary({...daily(),status:'pending',observations:[],models:[]},{id:'lab-stackoverflow',profile:{timeZone:'UTC'},publication:{condition:'insufficient-history',historyCount:14,lastAvailableDate:'2026-11-16'},now});
   assert.equal(summary.state,'collecting');assert.equal(summary.observationCount,14);
   assert.equal(summary.latest,null);assert.equal(summary.forecastCount,0);
   assert.equal(summary.lastObservation,'2026-11-16');assert.deepEqual(summary.preview,[]);

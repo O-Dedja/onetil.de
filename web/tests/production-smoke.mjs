@@ -26,7 +26,8 @@ test('home and data expose the world catalogue without embedding full forecast h
     assert.ok(Buffer.byteLength(html)<150000,'Browse pages must remain lightweight');
     assert.doesNotMatch(html, /inputHash|contextCount|model tensors/);
   }
-  assert.match(data,/Collecting history/);
+  assert.equal(catalog.length,12);
+  assert.doesNotMatch(data,/lab-fraser|A river in motion/);
   assert.match(data,/Historical archive/);
 });
 
@@ -192,7 +193,7 @@ for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bit
 }
 
 const worldCatalog=JSON.parse(await readFile(new URL('../../data/forecast-labs.json',import.meta.url),'utf8'));
-for (const id of ['stackoverflow','arctic-ice','fraser','hong-kong','nyc-noise']) {
+for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise']) {
   const profile=worldCatalog[id];
   test(`world lab ${id}: route, source status and honest forecast readiness`,async()=>{
     const response=await fetch(new URL(profile.href,base));
@@ -231,3 +232,9 @@ for (const id of ['stackoverflow','arctic-ice','fraser','hong-kong','nyc-noise']
     }
   });
 }
+
+
+test('retired Fraser lab is removed from routes, assets and discovery',async()=>{
+  for(const path of ['/studies/forecast-comparison/fraser','/studies/forecast-fraser.json','/studies/forecast-fraser-status.json']) assert.equal((await fetch(new URL(path,base))).status,404);
+  for(const path of ['/sitemap.xml','/studies/forecast-comparison']) assert.doesNotMatch(await (await fetch(new URL(path,base))).text(),/forecast-comparison\/fraser/);
+});
