@@ -5865,7 +5865,7 @@
     "source": "NSIDC / NOAA Sea Ice Index v4",
     "datasetName": "Daily Arctic sea ice extent",
     "sourceUrl": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv",
-    "retrievedAt": "2026-11-19T12:36:32.693769+00:00",
+    "retrievedAt": "2026-11-19T18:34:18.764245+00:00",
     "frequency": "daily",
     "units": "million km\u00b2",
     "dayTimeZone": "UTC",

@@ -1,6 +1,6 @@
 {
   "condition": "insufficient-history",
-  "checkedAt": "2026-11-19T12:36:54.610999+00:00",
+  "checkedAt": "2026-11-19T18:34:29.229450+00:00",
   "requiredDate": "2026-11-18",
   "lastAvailableDate": "2026-11-18",
   "message": "Only 16 consecutive complete observations are available; 680 are required.",
