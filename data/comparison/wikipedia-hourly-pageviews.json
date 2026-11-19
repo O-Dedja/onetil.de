@@ -3343,19 +3343,23 @@
     {
       "date": "2026-11-19T18:00:00Z",
       "value": 8633725
+    },
+    {
+      "date": "2026-11-19T19:00:00Z",
+      "value": 8848668
     }
   ],
   "provenance": {
     "source": "Wikimedia Analytics",
     "datasetName": "English Wikipedia hourly readership",
     "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
-    "retrievedAt": "2026-11-19T23:09:06.512565Z",
+    "retrievedAt": "2026-11-19T23:23:00.885097Z",
     "frequency": "hourly",
     "units": "pageviews",
     "dayTimeZone": "UTC",
     "timeZone": "UTC",
     "timestampMeaning": "Start of each complete UTC hour",
-    "lastObservation": "2026-11-19T18:00:00Z",
+    "lastObservation": "2026-11-19T19:00:00Z",
     "expectedObservation": "2026-11-19T22:00:00Z",
     "publicationStatus": "delayed",
     "maxPublicationLagHours": 6,
