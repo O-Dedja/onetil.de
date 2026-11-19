@@ -17,7 +17,7 @@ export function PublicationNotice({initial,artifactUrl}:{initial?:Publication|nu
   },[artifactUrl]);
   if (!report || report.condition==='ok') return null;
   return <aside className={styles.publication} role="status"><strong>Publication status · </strong>{report.message}
-    {report.lastAvailableDate && <> Last available complete day: <strong>{report.lastAvailableDate}</strong>.</>}
+    {report.lastAvailableDate && <> Last available complete {report.frequency==="hourly"?"hour (UTC)":"day"}: <strong>{report.lastAvailableDate}</strong>.</>}
     {report.historyCount !== undefined && report.historyCount !== null && <> Consecutive observations collected: {report.historyCount}.</>}
   </aside>;
 }

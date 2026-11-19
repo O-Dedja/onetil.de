@@ -13,6 +13,14 @@ test('a recent source check never makes an old daily observation current',()=>{
   assert.equal(summary.latest.value,24);
 });
 
+test('hourly catalogue entries preserve their cadence, observed time and required history',()=>{
+  const data={...daily(),status:'ready',models:[{id:'a'}],observations:[{date:'2026-11-17T18:00:00Z',value:123}]};
+  const summary=observationSummary(data,{id:'lab-wikipedia',profile:{frequency:'hourly',horizon:48},now});
+  assert.equal(summary.frequency,'hourly');assert.equal(summary.minimumHistory,824);
+  assert.equal(summary.stateLabel,'Latest complete hour');
+  assert.equal(summary.lastObservation,'2026-11-17T18:00:00Z');
+});
+
 test('publication freshness follows the source local calendar',()=>{
   const data={...daily(),models:[{id:'a'},{id:'b'},{id:'c'},{id:'d'}],status:'ready',observations:[{date:'2026-11-16',value:100}]};
   assert.equal(observationSummary(data,{id:'lab-hong-kong',profile:{timeZone:'Asia/Hong_Kong'},now}).state,'delayed');

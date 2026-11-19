@@ -26,7 +26,7 @@ test('home and data expose the world catalogue without embedding full forecast h
     assert.ok(Buffer.byteLength(html)<150000,'Browse pages must remain lightweight');
     assert.doesNotMatch(html, /inputHash|contextCount|model tensors/);
   }
-  assert.equal(catalog.length,12);
+  assert.equal(catalog.length,14);
   assert.doesNotMatch(data,/lab-fraser|A river in motion/);
   assert.match(data,/Historical archive/);
 });
@@ -193,7 +193,7 @@ for (const [series, file, units, lag] of [["wind","forecast-wind","GWh",7],["bit
 }
 
 const worldCatalog=JSON.parse(await readFile(new URL('../../data/forecast-labs.json',import.meta.url),'utf8'));
-for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise']) {
+for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise','wikipedia','san-francisco']) {
   const profile=worldCatalog[id];
   test(`world lab ${id}: route, source status and honest forecast readiness`,async()=>{
     const response=await fetch(new URL(profile.href,base));
@@ -217,8 +217,11 @@ for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise']) {
       assert.ok(status.message.length>0);
       return;
     }
-    assert.ok(artifact.observations.length>=680);
-    for (let i=1;i<artifact.observations.length;i++) assert.equal(Date.parse(artifact.observations[i].date)-Date.parse(artifact.observations[i-1].date),86400000);
+    const hourly=profile.frequency==='hourly';
+    assert.ok(artifact.observations.length>=(hourly?824:680));
+    assert.equal(artifact.frequency,profile.frequency);
+    assert.equal(artifact.horizon,profile.horizon);
+    for (let i=1;i<artifact.observations.length;i++) assert.equal(Date.parse(artifact.observations[i].date)-Date.parse(artifact.observations[i-1].date),hourly?3600000:86400000);
     assert.equal(artifact.models.length,4);
     assert.equal(artifact.checkpoints.length,7);
     assert.equal(artifact.source.dayTimeZone,profile.timeZone);
@@ -226,7 +229,7 @@ for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise']) {
       assert.equal(model.entries.length,7);
       for (const entry of model.entries) {
         assert.equal(entry.inputHash,artifact.checkpoints.find(c=>c.origin===entry.origin).inputHash);
-        assert.equal(entry.quantiles.length,28);
+        assert.equal(entry.quantiles.length,profile.horizon);
         assert.ok(entry.quantiles.every(row=>row.length===3 && row.every(Number.isFinite) && row[0]<=row[1] && row[1]<=row[2]));
       }
     }

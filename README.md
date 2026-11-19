@@ -33,7 +33,7 @@ calls. MDX notes compile before development/build commands; after editing a note
 in an already running dev session, restart the server or run
 `node scripts/build-notes.mjs` from `web`.
 
-The home page and `/data` combine those five records with all seven forecasting
+The home page and `/data` combine those five records with all nine forecasting
 lab series in one observation register. Build-generated summaries contain only
 source metadata, actual last-observed dates and at most 48 genuine preview
 readings per series. Full model artifacts remain static downloads, outside
@@ -164,3 +164,9 @@ The default forecasting architecture now uses scheduled GitHub computation; see
 ## Economic forecast comparison
 
 The [forecast comparison](docs/forecast-comparison.md) overlays genuine Chronos-2, Google TimesFM 2.5 and Mistral Timestral predictions of Germany electricity demand, with common historical checkpoints and distribution scores. Its dedicated GitHub Actions job publishes complete static artifacts for `/studies/forecast-comparison`.
+
+Hourly Wikipedia readership and San Francisco sea level use 512 hours of context,
+a 48-hour horizon, and six matched 48-hour holdouts anchored to UTC days. Their
+source checks and model updates run hourly; daily labs keep the six-hour schedule.
+Wikimedia's publication delay is displayed explicitly. NOAA inputs are complete
+hourly means of observed six-minute readings, not tide predictions.

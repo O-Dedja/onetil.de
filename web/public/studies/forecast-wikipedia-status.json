@@ -1,0 +1,7 @@
+{
+  "condition": "pending",
+  "frequency": "hourly",
+  "message": "Initial verified history and four-model computation are being prepared. No simulated observations or forecasts are shown.",
+  "lastAvailableDate": null,
+  "historyCount": 0
+}

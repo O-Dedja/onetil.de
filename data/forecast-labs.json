@@ -13,7 +13,9 @@
     "question": "How much electricity will Germany need next?",
     "intro": "Live daily demand from SMARD. Three pretrained models plus fitted AutoARIMA, a shared history, and uncertainty you can explore.",
     "sourceNotes": "Daily realised consumption, SMARD filter 410. Complete Europe/Berlin delivery dates. Bundesnetzagentur / SMARD, CC BY 4.0; provisional values may be revised.",
-    "href": "/studies/forecast-comparison"
+    "href": "/studies/forecast-comparison",
+    "frequency": "daily",
+    "horizon": 28
   },
   "wind": {
     "name": "German wind-power generation",
@@ -29,7 +31,9 @@
     "question": "How much electricity will Germany’s wind farms generate next?",
     "intro": "Onshore and offshore wind, together. Three pretrained models plus fitted AutoARIMA forecast the next four weeks.",
     "sourceNotes": "Sum of observed onshore (4067) and offshore (1225) generation on matching complete Europe/Berlin delivery dates. Bundesnetzagentur / SMARD, CC BY 4.0.",
-    "href": "/studies/forecast-comparison/wind"
+    "href": "/studies/forecast-comparison/wind",
+    "frequency": "daily",
+    "horizon": 28
   },
   "bitcoin": {
     "name": "Bitcoin daily dollar closing price",
@@ -45,7 +49,9 @@
     "question": "Where might Bitcoin’s daily closing price go next?",
     "intro": "One market, every calendar day. Four models compare against Coinbase’s actual BTC-USD closing trades.",
     "sourceNotes": "Closing trade of each completed UTC day on Coinbase Exchange. The current day is excluded. One exchange’s price, not a global fixing.",
-    "href": "/studies/forecast-comparison/bitcoin"
+    "href": "/studies/forecast-comparison/bitcoin",
+    "frequency": "daily",
+    "horizon": 28
   },
   "stackoverflow": {
     "name": "New Stack Overflow questions per day",
@@ -61,7 +67,9 @@
     "question": "How many new questions will developers ask next?",
     "intro": "The daily pulse of public programming questions, compared with four forecasting models.",
     "sourceNotes": "Explicit API totals by creation date, in completed UTC days. Counts cover currently public questions and can change after deletion or moderation. Recent dates are re-fetched; quota-limited initial backfill is shown openly.",
-    "href": "/studies/forecast-comparison/stackoverflow"
+    "href": "/studies/forecast-comparison/stackoverflow",
+    "frequency": "daily",
+    "horizon": 28
   },
   "arctic-ice": {
     "name": "Daily Arctic sea ice extent",
@@ -77,7 +85,9 @@
     "question": "How will Arctic sea ice extent change over the next four weeks?",
     "intro": "A daily satellite-derived record of the Northern Hemisphere’s changing ice cover.",
     "sourceNotes": "NSIDC Sea Ice Index v4 daily Northern Hemisphere extent, in millions of square kilometres. Missing or flagged coverage is excluded; no alternate-day interpolation is used. The complete CSV is re-fetched for revisions.",
-    "href": "/studies/forecast-comparison/arctic-ice"
+    "href": "/studies/forecast-comparison/arctic-ice",
+    "frequency": "daily",
+    "horizon": 28
   },
   "hong-kong": {
     "name": "Daily visitor arrivals in Hong Kong",
@@ -93,7 +103,9 @@
     "question": "How many visitors will arrive in Hong Kong next?",
     "intro": "Travel rhythms, calendar effects and shocks, measured through daily border arrivals.",
     "sourceNotes": "Mainland Visitors plus Other Visitors on Arrival rows across individual control points. Returning Hong Kong residents, departures and aggregate total rows are excluded. Arrival/departure control-point coverage must match. Complete Hong Kong calendar days only; full CSV revision checks.",
-    "href": "/studies/forecast-comparison/hong-kong"
+    "href": "/studies/forecast-comparison/hong-kong",
+    "frequency": "daily",
+    "horizon": 28
   },
   "nyc-noise": {
     "name": "Daily NYC noise complaints",
@@ -109,6 +121,44 @@
     "question": "How many noise complaints will New Yorkers report next?",
     "intro": "A daily count of published 311 noise reports, with reporting delays and revisions kept in view.",
     "sourceNotes": "Count of published 311 records whose complaint type contains NOISE, grouped by New York creation date. Only dates strictly before the latest record date are treated as complete. Counts remain provisional and are re-queried for revisions. No addresses or individual complaint details are retained.",
-    "href": "/studies/forecast-comparison/nyc-noise"
+    "href": "/studies/forecast-comparison/nyc-noise",
+    "frequency": "daily",
+    "horizon": 28
+  },
+  "wikipedia": {
+    "name": "English Wikipedia hourly readership",
+    "label": "Wikipedia readership",
+    "sourceFile": "wikipedia-hourly-pageviews",
+    "artifact": "forecast-wikipedia",
+    "frequency": "hourly",
+    "horizon": 48,
+    "seasonLength": 24,
+    "timeZone": "UTC",
+    "units": "pageviews",
+    "sourceName": "Wikimedia Analytics",
+    "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
+    "pageTitle": "The world, reading.",
+    "question": "How many pages will English Wikipedia readers view over the next two days?",
+    "intro": "Hourly readership across English Wikipedia. Four models follow the daily rhythm of a global audience, with uncertainty kept in view.",
+    "sourceNotes": "Hourly pageviews across all access methods, agent=user. These are pageviews, not unique people. Wikimedia commonly publishes a few hours behind the clock; each forecast uses the latest complete published hour, with a maximum six-hour publication window. The last 35 days are re-fetched for revisions.",
+    "href": "/studies/forecast-comparison/wikipedia"
+  },
+  "san-francisco": {
+    "name": "San Francisco hourly sea level",
+    "label": "San Francisco sea level",
+    "sourceFile": "san-francisco-hourly-sea-level",
+    "artifact": "forecast-san-francisco",
+    "frequency": "hourly",
+    "horizon": 48,
+    "seasonLength": 24,
+    "timeZone": "UTC",
+    "units": "m above MLLW",
+    "sourceName": "NOAA CO-OPS",
+    "sourceUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290",
+    "pageTitle": "Where the ocean meets the shore.",
+    "question": "How will the measured sea level at San Francisco change over the next two days?",
+    "intro": "A coastal tide gauge, every hour. Four models learn from observed water levels, rather than an astronomical tide forecast.",
+    "sourceNotes": "NOAA station 9414290. Mean of all ten observed six-minute readings in each complete UTC hour. Metres relative to local Mean Lower Low Water (MLLW); negative values are possible. Preliminary observations can be revised. Missing readings are never replaced with predicted tides, and incomplete hours are excluded.",
+    "href": "/studies/forecast-comparison/san-francisco"
   }
 }

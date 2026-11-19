@@ -96,3 +96,22 @@ Every source check writes an independent public publication-status file. Failure
 - **NYC:** grouped counts of published 311 records with NOISE in the complaint type, by New York creation date. The date containing the latest record is excluded, because one early record does not prove a complete day. The full historical grouping is re-fetched for revisions. These are provisional published reports, not a census of noise events. No addresses or individual complaint details are stored.
 
 An isolated failure or bootstrap leaves other successful labs publishing normally. The workflow stages source/forecast pairs only after model success, and always retains publication status and genuine bootstrap observations. A partially successful workflow fails visibly after publishing its successes. World-lab smoke tests accept explicitly pending states and validate all four models only when real inference is ready.
+
+## Hourly labs
+
+English Wikipedia aggregate pageviews and San Francisco observed sea level use
+512 hourly inputs and a 48-hour forecast horizon. Six non-overlapping 48-hour
+holdouts are anchored to the latest observed UTC day, so unchanged historical
+fits can be reused during the day. The live origin advances hourly. All four
+models use the same cutoff and cohort. A conservative 824-hour source gate
+includes a day-alignment margin; no hours are interpolated. MASE and AutoARIMA
+use a lag/season of 24 hours.
+
+Hourly source jobs run at minute 17; daily labs retain their six-hour schedule.
+Manual dispatch supports all, hourly or daily series. Wikimedia commonly trails
+real time by a few hours: the actual published cutoff is shown, and a six-hour
+publication limit prevents stale updates. NOAA station 9414290 uses all ten
+published six-minute numerical water-level readings per UTC hour, in metres
+relative to MLLW. Missing/incomplete hours and the open hour are excluded. NOAA
+tide predictions are never used as observations. Both sources re-fetch the last
+35 days to detect revisions, including historical changes that invalidate fits.

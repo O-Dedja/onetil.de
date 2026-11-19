@@ -1,5 +1,6 @@
 """Refresh labs independently; stage only source/forecast pairs that succeeded."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,7 +13,10 @@ MANIFEST = Path('/tmp/onetil-comparison-successes.json')
 
 def main():
     successes, failures = [], []
+    cadence=os.environ.get('FORECAST_FREQUENCY','all')
+    if cadence not in ('all','hourly','daily'): raise ValueError('Unknown refresh cadence')
     for series in SERIES:
+        if cadence!='all' and SERIES[series].get('frequency','daily')!=cadence: continue
         source_ready=False
         try:
             subprocess.run([sys.executable,str(ROOT/'scripts/refresh_comparison_source.py'),'--series',series],check=True)

@@ -6,7 +6,7 @@ import styles from './page.module.css';
 
 export default function Home() {
   const series:ObservationSummary[]=observations;
-  const featured=['lab-arctic-ice','lab-hong-kong','lab-bitcoin','lab-nyc-noise','rhine-kaub-water-level','sunspots']
+  const featured=['lab-wikipedia','lab-san-francisco','lab-arctic-ice','lab-hong-kong','lab-bitcoin','lab-nyc-noise']
     .map(id=>series.find(s=>s.id===id)).filter((s):s is ObservationSummary=>!!s);
   const forecasts=series.filter(s=>s.kind==='comparison'&&s.forecastCount>0).length;
   return <div className={styles.wrap}>
@@ -26,7 +26,7 @@ export default function Home() {
     </header>
     <section aria-labelledby="observations-heading" className={styles.observations}>
       <div className={styles.sectionHeading}><div><p className="eyebrow">The observation register</p><h2 id="observations-heading">Different worlds. One record.</h2></div><Link href="/data">All {series.length} series <span aria-hidden="true">→</span></Link></div>
-      <div className={styles.registerNote}><span>Recent observations · Solid lines show measured values</span><span>Sources checked every six hours · Publication times vary</span></div>
+      <div className={styles.registerNote}><span>Recent observations · Solid lines show measured values</span><span>Hourly & daily records · Publication times vary</span></div>
       <div className={styles.grid}>{featured.map(s=><ObservationCard key={s.id} series={s}/>)}</div>
       <p className={styles.dateNote}>The date belongs to the observation. A fresh source check can still return an older measurement. Delays and incomplete histories stay visible.</p>
     </section>

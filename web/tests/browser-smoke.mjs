@@ -51,8 +51,10 @@ try {
   await page.getByRole('link',{name:'Explore the data',exact:false}).click();
   await page.getByRole('heading',{name:'The world, in observations.'}).waitFor();
   const total=await page.locator('main [data-series-id]').count();
-  assert.equal(total,12,'All registry and comparison series must be discoverable together');
+  assert.equal(total,14,'All registry and comparison series must be discoverable together');
   assert.equal(await page.getByRole('navigation',{name:'Primary',exact:true}).getByRole('link',{name:'Data',exact:true}).getAttribute('aria-current'),'page');
+  await page.getByRole('button',{name:/^Hourly /}).click();
+  assert.equal(await page.locator('main [data-series-id]').count(),2);
   await page.getByRole('button',{name:/^Daily /}).click();
   assert.equal(await page.locator('main [data-series-id]').count(),9);
   const collectingButton=page.getByRole('button',{name:/^Collecting /});
@@ -256,7 +258,7 @@ try {
   await checkWidth(mobilePage);
   await mobile.close();
   assert.deepEqual(errors, [], "No browser or hydration errors should occur");
-  console.log("Browser smoke passed: 12-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, and math.");
+  console.log("Browser smoke passed: 14-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, and math.");
 } finally {
   await browser.close();
 }

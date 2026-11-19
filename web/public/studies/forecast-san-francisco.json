@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "seriesId": "san-francisco",
+  "title": "San Francisco hourly sea level",
+  "artifactUrl": "/studies/forecast-san-francisco.json",
+  "status": "pending",
+  "frequency": "hourly",
+  "seasonLength": 24,
+  "horizon": 48,
+  "contextLimit": 512,
+  "generatedAt": null,
+  "observations": [],
+  "models": [],
+  "checkpoints": [],
+  "source": {
+    "source": "NOAA CO-OPS",
+    "sourceUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290",
+    "units": "m above MLLW",
+    "frequency": "hourly",
+    "retrievedAt": null,
+    "dayTimeZone": "UTC"
+  }
+}

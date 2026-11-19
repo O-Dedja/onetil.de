@@ -1,8 +1,15 @@
 name: Forecast comparison
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      frequency:
+        description: Series cadence to refresh
+        default: all
+        type: choice
+        options: [all, hourly, daily]
   schedule:
     - cron: "27 */6 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [master]
     paths: ["scripts/compare_foundation_models.py", "scripts/requirements-comparison.txt", "engine/onetil_engine/comparison.py", "engine/onetil_engine/comparison_autoarima.py", ".github/workflows/forecast-comparison.yml", "scripts/refresh_comparison_source.py", "engine/onetil_engine/acquisition/smard.py", "engine/onetil_engine/acquisition/bitcoin.py", "engine/onetil_engine/comparison_series.py", "scripts/refresh_forecast_labs.py", "engine/onetil_engine/acquisition/world_*.py", "data/forecast-labs.json"]
@@ -17,6 +24,7 @@ jobs:
     timeout-minutes: 45
     env:
       STACKEXCHANGE_API_KEY: ${{ secrets.STACKEXCHANGE_API_KEY }}
+      FORECAST_FREQUENCY: ${{ github.event_name == 'schedule' && (github.event.schedule == '17 * * * *' && 'hourly' || 'daily') || inputs.frequency || 'all' }}
       HF_HOME: /tmp/comparison-hub
       NUMBA_CACHE_DIR: /tmp/onetil-numba
       OPENBLAS_NUM_THREADS: "2"
@@ -36,7 +44,7 @@ jobs:
           key: comparison-official-weights-v1
       - run: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -e './engine[dev]' -r scripts/requirements-comparison.txt
-      - run: python -m pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py engine/tests/test_bitcoin.py engine/tests/test_comparison_autoarima.py engine/tests/test_world_sources.py
+      - run: python -m pytest -q engine/tests/test_comparison.py engine/tests/test_smard.py engine/tests/test_bitcoin.py engine/tests/test_comparison_autoarima.py engine/tests/test_world_sources.py engine/tests/test_hourly_comparison.py
       - name: Refresh each source and compute official model forecasts
         id: labs
         continue-on-error: true

@@ -10,7 +10,7 @@ for (const [series,profile] of Object.entries(catalog)) {
   let publication=null;
   try { publication=JSON.parse(await readFile(new URL(`../public/studies/${file}-status.json`,import.meta.url),'utf8')); } catch { /* First build before source check. */ }
   const data=JSON.parse(await readFile(new URL(`../public/studies/${file}.json`,import.meta.url),'utf8'));
-  result[series]={seriesId:series,title:data.title ?? 'German electricity demand',status:data.status,generatedAt:data.generatedAt,source:data.source,publication,lastObservation:data.observations.at(-1)?.date ?? publication?.lastAvailableDate ?? null,artifactUrl:`/studies/${file}.json`};
+  result[series]={seriesId:series,frequency:profile.frequency??"daily",horizon:profile.horizon??28,minimumHistory:512+6*(profile.horizon??28)+(profile.frequency==="hourly"?24:0),title:data.title ?? 'German electricity demand',status:data.status,generatedAt:data.generatedAt,source:data.source,publication,lastObservation:data.observations.at(-1)?.date ?? publication?.lastAvailableDate ?? null,artifactUrl:`/studies/${file}.json`};
   observations.push(observationSummary(data,{id:`lab-${series}`,profile,publication}));
 }
 for (const file of (await readdir(new URL('../../data/registry/',import.meta.url))).filter(file=>file.endsWith('.json'))) {

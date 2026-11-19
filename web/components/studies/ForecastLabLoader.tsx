@@ -3,9 +3,10 @@ import {useEffect,useState} from "react";
 import {hasLabModels} from "@/lib/lab-models";
 import {ForecastComparison,type Comparison} from "./ForecastComparison";
 
-export type Publication = {condition:string;checkedAt?:string|null;lastAvailableDate?:string|null;requiredDate?:string|null;message?:string;historyCount?:number|null};
+export type Publication = {condition:string;frequency?:string;checkedAt?:string|null;lastAvailableDate?:string|null;requiredDate?:string|null;message?:string;historyCount?:number|null};
 export type LabSummary = {
   publication?:Publication|null;
+  frequency?:"hourly"|"daily";horizon?:number;minimumHistory?:number;
   seriesId:string;title:string;status:string;generatedAt:string|null;lastObservation:string|null;artifactUrl:string;
   source:Comparison["source"];
 };
@@ -38,7 +39,7 @@ export function ForecastLabLoader({summary}:{summary:LabSummary}) {
   return <section aria-label="Comparison data">
     <p>Last observation: {summary.lastObservation ?? "Pending"} · Units: {summary.source.units}</p>
     <p>Chronos-2 · TimesFM 2.5 · Timestral 209M · AutoARIMA (fitted)</p>
-    <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? "Forecasts will appear after 680 consecutive complete daily observations have been verified and all four models have finished. Source collection resumes automatically; see the publication status above." : "Loading observed history and genuine model forecasts…"}</p>
+    <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? `Forecasts will appear after ${summary.minimumHistory??680} consecutive complete ${summary.frequency??"daily"} observations have been verified and all four models have finished. Source collection resumes automatically; see the publication status above.` : "Loading observed history and genuine model forecasts…"}</p>
     <a href={summary.artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a>
   </section>;
 }

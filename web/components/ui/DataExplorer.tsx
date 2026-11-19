@@ -8,7 +8,7 @@ import {ObservationCard,ObservationSparkline,ObservationState} from './Observati
 import styles from './DataExplorer.module.css';
 
 const DEFAULTS={q:'',cadence:'all',theme:'all',sort:'recent',view:'list'};
-const CADENCES=[['all','All series'],['daily','Daily'],['monthly','Monthly'],['archive','Archive'],['collecting','Collecting']] as const;
+const CADENCES=[['all','All series'],['hourly','Hourly'],['daily','Daily'],['monthly','Monthly'],['archive','Archive'],['collecting','Collecting']] as const;
 const matchesCadence=(s:ObservationSummary,cadence:string)=>cadence==='all'||(cadence==='archive'?s.state==='archive':cadence==='collecting'?s.state==='collecting':s.frequency===cadence);
 
 export function DataExplorer({series}:{series:ObservationSummary[]}) {
@@ -55,7 +55,7 @@ export function DataExplorer({series}:{series:ObservationSummary[]}) {
         <Link href={s.href} prefetch={false} className={styles.row}>
           <div className={styles.identity}><div className={styles.eyebrow}><span>{s.category}</span><span>{s.frequency}</span>{s.kind==='comparison'&&s.forecastCount>0&&<span>{s.forecastCount} models</span>}</div><h2>{s.title}<span aria-hidden="true">→</span></h2><p>{s.source}</p></div>
           <div className={styles.chart}><ObservationSparkline series={s}/></div>
-          <div className={styles.value}>{s.latest?<><strong>{formatValue(s.latest.value)}</strong><span>{s.units}</span></>:<><strong>—</strong><span>{s.observationCount} / 680 days</span></>}</div>
+          <div className={styles.value}>{s.latest?<><strong>{formatValue(s.latest.value)}</strong><span>{s.units}</span></>:<><strong>—</strong><span>{s.observationCount} / {s.minimumHistory} {s.frequency==='hourly'?'hours':'days'}</span></>}</div>
           <div className={styles.dates}><time dateTime={s.lastObservation??undefined}>{s.lastObservation?observationDate(s.lastObservation,s.frequency):'Awaiting observations'}</time><ObservationState series={s}/><span className={styles.checked}>{s.checkedAt?`Checked ${shortDate(s.checkedAt)}`:'Awaiting source check'}</span></div>
           {s.state==='collecting'&&s.statusMessage&&<p className={styles.collectionNote}>{s.statusMessage}</p>}
         </Link>

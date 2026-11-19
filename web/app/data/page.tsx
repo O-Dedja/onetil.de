@@ -13,7 +13,7 @@ export default function DataIndex() {
       <p className="eyebrow">The observation register</p>
       <h1>The world, in observations.</h1>
       <p className={styles.lede}>Open records of the physical and human world, with their sources, dates, and forecasts. Choose a series to explore.</p>
-      <dl className={styles.facts}><div><dt>Series</dt><dd>{series.length}</dd></div><div><dt>Daily records</dt><dd>{series.filter(s=>s.frequency==='daily').length}</dd></div><div><dt>Collecting history</dt><dd>{collecting}</dd></div><div><dt>Source checks</dt><dd>Every 6 hours</dd></div></dl>
+      <dl className={styles.facts}><div><dt>Series</dt><dd>{series.length}</dd></div><div><dt>Daily records</dt><dd>{series.filter(s=>s.frequency==='daily').length}</dd></div><div><dt>Hourly records</dt><dd>{series.filter(s=>s.frequency==='hourly').length}</dd></div>{collecting>0&&<div><dt>Collecting history</dt><dd>{collecting}</dd></div>}<div><dt>Source checks</dt><dd>Hourly / 6-hourly</dd></div></dl>
     </header>
     <DataExplorer series={series}/>
     <aside className={styles.policy}><h2>A date is part of the evidence.</h2><p>Observation dates and source checks are different. Daily measurements can be published late; monthly records follow their own schedule. If a source is delayed, the last verified record stays visible. Incomplete histories wait for real observations.</p></aside>

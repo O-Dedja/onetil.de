@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "seriesId": "wikipedia",
+  "title": "English Wikipedia hourly readership",
+  "artifactUrl": "/studies/forecast-wikipedia.json",
+  "status": "pending",
+  "frequency": "hourly",
+  "seasonLength": 24,
+  "horizon": 48,
+  "contextLimit": 512,
+  "generatedAt": null,
+  "observations": [],
+  "models": [],
+  "checkpoints": [],
+  "source": {
+    "source": "Wikimedia Analytics",
+    "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
+    "units": "pageviews",
+    "frequency": "hourly",
+    "retrievedAt": null,
+    "dayTimeZone": "UTC"
+  }
+}
