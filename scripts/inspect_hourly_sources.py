@@ -9,7 +9,8 @@ import re
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
+from html.parser import HTMLParser
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -64,18 +65,31 @@ def wikipedia():
     return {'url': url, **summary({datetime.strptime(row['timestamp'][:10], '%Y%m%d%H').replace(tzinfo=UTC): row['views'] for row in result['items']})}
 
 
+def dwd(element,station,column):
+    points = {}
+    feeds = []
+    for folder,suffix in [('recent','akt'),('now','jetzt')]:
+        url = f'https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/{element}/{folder}/stundenwerte_{"TU" if element=="air_temperature" else "FF"}_{station}_{suffix}.zip'
+        with zipfile.ZipFile(io.BytesIO(get(url))) as archive:
+            name = next(name for name in archive.namelist() if name.startswith('produkt_'))
+            rows = csv.DictReader(io.StringIO(archive.read(name).decode('utf-8-sig')), delimiter=';')
+            parsed = {}
+            for original in rows:
+                row = {key.strip(): value.strip() for key, value in original.items()}
+                value = float(row[column])
+                if value != -999:
+                    parsed[datetime.strptime(row['MESS_DATUM'], '%Y%m%d%H').replace(tzinfo=UTC)] = value
+            points.update(parsed)
+            feeds.append({'url':url,**summary(parsed)})
+    return {'feeds':feeds,**summary(points)}
+
+
 def temperature():
-    url = 'https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/air_temperature/recent/stundenwerte_TU_00433_akt.zip'
-    with zipfile.ZipFile(io.BytesIO(get(url))) as archive:
-        name = next(name for name in archive.namelist() if name.startswith('produkt_tu_'))
-        rows = csv.DictReader(io.StringIO(archive.read(name).decode('utf-8-sig')), delimiter=';')
-        points = {}
-        for original in rows:
-            row = {key.strip(): value.strip() for key, value in original.items()}
-            value = float(row['TT_TU'])
-            if value != -999:
-                points[datetime.strptime(row['MESS_DATUM'], '%Y%m%d%H').replace(tzinfo=UTC)] = value
-    return {'url': url, **summary(points)}
+    return dwd('air_temperature','00433','TT_TU')
+
+
+def wind():
+    return dwd('wind','01975','F')
 
 
 def sea_level():
@@ -150,22 +164,91 @@ def text_evidence(url):
 
 
 def london_air():
-    return text_evidence(f'https://uk-air.defra.gov.uk/data_files/site_data/MY1_{NOW.year}.csv')
+    import pandas as pd
+    import rdata
+    url=f'https://uk-air.defra.gov.uk/openair/R_data/MY1_{NOW.year}.RData'
+    objects=rdata.read_rda(io.BytesIO(get(url)))
+    frames=[value for value in objects.values() if isinstance(value,pd.DataFrame)]
+    frame=next(value for value in frames if 'date' in value and 'no2' in value)
+    dates=pd.to_datetime(frame['date'],utc=True)
+    values=pd.to_numeric(frame['no2'],errors='coerce')
+    points={moment.to_pydatetime():float(value) for moment,value in zip(dates,values,strict=True) if pd.notna(value)}
+    return {'url':url,**summary(points)}
 
 
 def geomagnetism():
-    evidence = []
+    points={}
     for month in [START.strftime('%Y%m'), NOW.strftime('%Y%m')]:
-        evidence.append(text_evidence(f'https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/{month}/dst{month[2:]}.for.request'))
-    return {'monthlyFiles': evidence}
+        text=get(f'https://wdc.kugi.kyoto-u.ac.jp/dst_realtime/{month}/dst{month[2:]}.for.request').decode('ascii')
+        for line in text.splitlines():
+            if not line.startswith('DST') or len(line)<120:
+                continue
+            day=datetime(2000+int(line[3:5]),int(line[5:7]),int(line[8:10]),tzinfo=UTC)
+            base=int(line[16:20])*100
+            for hour in range(24):
+                value=int(line[20+hour*4:24+hour*4])
+                if value!=9999:
+                    points[day+timedelta(hours=hour)]=base+value
+    return summary(points)
+
+
+class Rows(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows=[]
+        self.row=None
+        self.cell=None
+
+    def handle_starttag(self,tag,attrs):
+        if tag=='tr':
+            self.row=[]
+        if tag in ('td','th') and self.row is not None:
+            self.cell=''
+
+    def handle_data(self,value):
+        if self.cell is not None:
+            self.cell+=value
+
+    def handle_endtag(self,tag):
+        if tag in ('td','th') and self.cell is not None:
+            self.row.append(self.cell.strip())
+            self.cell=None
+        if tag=='tr' and self.row:
+            self.rows.append(self.row)
+            self.row=None
 
 
 def tokyo_rain():
-    evidence = []
-    for day in [START.date(), NOW.date()]:
-        url = 'https://ds.data.jma.go.jp/stats/etrn/view/hourly_s1.php?'+urlencode({'prec_no': '44', 'block_no': '47662', 'year': day.year, 'month': day.month, 'day': day.day, 'view': ''})
-        evidence.append(text_evidence(url))
-    return {'hourlyTables': evidence}
+    zone=timezone(timedelta(hours=9))
+    day=START.astimezone(zone).date()
+    final_day=NOW.astimezone(zone).date()
+    points={}
+    sample=[]
+    while day<=final_day:
+        url='https://ds.data.jma.go.jp/stats/etrn/view/hourly_s1.php?'+urlencode({'prec_no':'44','block_no':'47662','year':day.year,'month':day.month,'day':day.day,'view':''})
+        parser=Rows()
+        parser.feed(get(url).decode('utf-8'))
+        if not sample:
+            sample=parser.rows[:4]
+        for row in parser.rows:
+            if len(row)<5 or not re.fullmatch(r'[0-9]{1,2}',row[0]):
+                continue
+            hour=int(row[0])
+            if not 1<=hour<=24:
+                continue
+            cell=row[3]
+            # JMA's '--' means no precipitation phenomenon, unlike missing/flagged data.
+            if cell=='--':
+                value=0.0
+            elif re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',cell):
+                value=float(cell)
+            else:
+                continue
+            instant=(datetime.combine(day,datetime.min.time(),zone)+timedelta(hours=hour-1)).astimezone(UTC)
+            points[instant]=value
+        day+=timedelta(days=1)
+        time.sleep(.1)
+    return {'headerSample':sample,**summary(points)}
 
 
 def inspect(item):
@@ -179,7 +262,7 @@ def inspect(item):
 
 
 def main():
-    candidates = [('English Wikipedia pageviews', wikipedia), ('Berlin Tempelhof air temperature', temperature), ('San Francisco sea level', sea_level), ('Global M4+ earthquakes', earthquakes), ('Great Britain carbon intensity', carbon), ('Ethereum dollar hourly close', ethereum), ('Colorado River at Lees Ferry', colorado), ('London Marylebone Road NO2', london_air), ('Kyoto hourly Dst', geomagnetism), ('Tokyo hourly rainfall', tokyo_rain)]
+    candidates = [('English Wikipedia pageviews', wikipedia), ('Berlin Tempelhof air temperature', temperature), ('San Francisco sea level', sea_level), ('Global M4+ earthquakes', earthquakes), ('Great Britain carbon intensity', carbon), ('Ethereum dollar hourly close', ethereum), ('Colorado River at Lees Ferry', colorado), ('London Marylebone Road NO2', london_air), ('Kyoto hourly Dst', geomagnetism), ('Tokyo hourly rainfall', tokyo_rain), ('Hamburg Fuhlsbuettel wind speed', wind)]
     with ThreadPoolExecutor(max_workers=5) as pool:
         result = list(pool.map(inspect, candidates))
     with open('/tmp/hourly-source-assessment.json', 'w') as handle:

@@ -12,6 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install rdata pandas
       - name: Inspect public hourly histories and publication lag
         run: python scripts/inspect_hourly_sources.py
       - uses: actions/upload-artifact@v4
