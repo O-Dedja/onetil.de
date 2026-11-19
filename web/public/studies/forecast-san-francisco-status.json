@@ -1,7 +1,7 @@
 {
   "condition": "ok",
   "frequency": "hourly",
-  "checkedAt": "2026-11-19T23:00:08.455972+00:00",
+  "checkedAt": "2026-11-19T23:10:19.838228+00:00",
   "requiredDate": "2026-11-19T22:00:00Z",
   "lastAvailableDate": "2026-11-19T22:00:00Z",
   "message": "",

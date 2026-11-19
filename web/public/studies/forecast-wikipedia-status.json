@@ -1,9 +1,9 @@
 {
-  "condition": "failed",
+  "condition": "delayed",
   "frequency": "hourly",
-  "checkedAt": "2026-11-19T23:00:08.356011+00:00",
+  "checkedAt": "2026-11-19T23:09:06.512345+00:00",
   "requiredDate": "2026-11-19T22:00:00Z",
-  "lastAvailableDate": null,
-  "message": "Source validation failed (HTTP 429); previous forecasts retained.",
-  "historyCount": 0
+  "lastAvailableDate": "2026-11-19T18:00:00Z",
+  "message": "The latest complete published hour is 2026-11-19T18:00:00Z. This source publishes behind real time; forecasts use that actual cutoff and refresh hourly. Initial forecasts use only this verified historical cutoff.",
+  "historyCount": 836
 }
