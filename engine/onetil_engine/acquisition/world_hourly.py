@@ -1,13 +1,20 @@
 """Observed hourly Wikimedia readership and NOAA sea level. Never fills gaps."""
 from __future__ import annotations
 
+import json
 import math
+import os
+import time
 from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 from onetil_engine.acquisition.world_common import SourcePending, read_json
 
 MINIMUM = 824  # 512 context + six 48-hour holdouts + UTC-day alignment margin.
+CACHE=Path(__file__).resolve().parents[3]/'data/comparison-bootstrap/wikipedia.json'
 
 
 def hour_floor(now):
@@ -81,12 +88,37 @@ def result(points,now,*,source,name,url,units,transformation,lag,**extra):
         'missingValueTreatment':'No imputation. Only a continuous trailing record of complete observed hours is modelled; current and incomplete hours are excluded.',**extra}}
 
 
+def pageview_response(url,now):
+    cache=json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    if cache.get('resumeAfter') and datetime.fromisoformat(cache['resumeAfter'])>now:
+        raise SourcePending('Wikimedia requested a backoff. The next permitted source check will resume automatically.',condition='rate-limited')
+    for attempt in range(3):
+        try:
+            response=read_json(url,user_agent='onetil.de/1.0 (+https://onetil.de; hourly forecasting)')
+            if CACHE.exists(): CACHE.unlink()
+            return response
+        except HTTPError as error:
+            if error.code not in (429,503): raise
+            retry=error.headers.get('Retry-After') if error.headers else None
+            if retry and retry.isdigit(): delay=int(retry)
+            elif retry: delay=max(0,(parsedate_to_datetime(retry)-datetime.now(UTC)).total_seconds())
+            else: delay=30*(attempt+1)
+            resume=datetime.now(UTC)+timedelta(seconds=delay)
+            CACHE.parent.mkdir(parents=True,exist_ok=True)
+            temporary=CACHE.with_suffix('.tmp')
+            temporary.write_text(json.dumps({'resumeAfter':iso(resume)})+'\n');os.replace(temporary,CACHE)
+            if delay>90 or attempt==2:
+                raise SourcePending('Wikimedia is temporarily rate limited; its retry deadline is saved and the previous complete forecast is retained.',condition='rate-limited') from None
+            time.sleep(delay)
+    raise RuntimeError('Unreachable retry state')
+
+
 def fetch_wikipedia(now=None):
     now=now or datetime.now(UTC)
     end=hour_floor(now)-timedelta(hours=1)
     start=hour_floor(now)-timedelta(days=35)
     url='https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/hourly/'+start.strftime('%Y%m%d%H')+'/'+end.strftime('%Y%m%d%H')
-    points=parse_pageviews(read_json(url)['items'])
+    points=parse_pageviews(pageview_response(url,now)['items'])
     return result(points,now,source='Wikimedia Analytics',name='English Wikipedia hourly readership',url='https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html',units='pageviews',lag=6,
                   transformation='English Wikipedia, all access methods, agent=user. Explicit hourly pageviews, not unique readers. Automated-agent filtering follows Wikimedia methodology. Missing hours are never counted as zero.',
                   geography='Global / English Wikipedia',revisionPolicy='The full rolling 35-day window is re-fetched for revisions. Wikimedia commonly publishes a few hours behind real time; forecasts advance with the latest complete published hour within a six-hour limit.')

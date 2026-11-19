@@ -17,15 +17,15 @@ class SourcePending(RuntimeError):
         self.condition=condition
 
 
-def text(url):
-    with urlopen(Request(url,headers={'User-Agent':'onetil.de public forecasting laboratory','Accept-Encoding':'identity'}),timeout=90) as response:
+def text(url, *, user_agent='onetil.de public forecasting laboratory'):
+    with urlopen(Request(url,headers={'User-Agent':user_agent,'Accept-Encoding':'identity'}),timeout=90) as response:
         body=response.read()
     if body[:2]==b'\x1f\x8b': body=gzip.decompress(body)
     return body.decode('utf-8-sig')
 
 
-def read_json(url):
-    return json.loads(text(url))
+def read_json(url, **options):
+    return json.loads(text(url,**options))
 
 
 def local_yesterday(now, zone):

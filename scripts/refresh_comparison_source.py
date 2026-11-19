@@ -75,7 +75,7 @@ def main():
         write(status,report)
         print(f"{profile['name']}: {len(source['observations'])} complete observations through {latest}")
     except SourcePending as error:
-        report.update(condition=error.condition,message=str(error),lastAvailableDate=error.last,historyCount=error.count)
+        report.update(condition=error.condition,message=str(error),lastAvailableDate=error.last or prior_report.get('lastAvailableDate'),historyCount=error.count if error.count is not None else prior_report.get('historyCount'))
         write(status,report)
         raise SystemExit(str(error)) from None
     except Exception as error:  # noqa: BLE001 - isolate external-provider failures and publish an honest failure status.

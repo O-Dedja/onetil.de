@@ -106,3 +106,39 @@ def test_native_hourly_autoarima_returns_48_ordered_intervals():
     validate(rows,48)
     assert len(fit['order'])==3
     assert fit['seasonalOrder'][-1]==24
+
+
+def test_wikimedia_identification_and_retry_after_are_respected(monkeypatch,tmp_path):
+    from urllib.error import HTTPError
+
+    from onetil_engine.acquisition import world_hourly
+
+    monkeypatch.setattr(world_hourly,'CACHE',tmp_path/'cooldown.json')
+    calls=[]
+    sleeps=[]
+    def response(url,**options):
+        calls.append(options)
+        if len(calls)==1: raise HTTPError(url,429,'rate limited',{'Retry-After':'2'},None)
+        return {'items':[]}
+    monkeypatch.setattr(world_hourly,'read_json',response)
+    monkeypatch.setattr(world_hourly.time,'sleep',sleeps.append)
+    assert world_hourly.pageview_response('https://example.test',NOW)=={'items':[]}
+    assert sleeps==[2]
+    assert all('https://onetil.de' in call['user_agent'] for call in calls)
+    assert not world_hourly.CACHE.exists()
+
+
+def test_long_provider_cooldown_is_persisted_without_retrying_early(monkeypatch,tmp_path):
+    from urllib.error import HTTPError
+
+    from onetil_engine.acquisition import world_hourly
+
+    monkeypatch.setattr(world_hourly,'CACHE',tmp_path/'cooldown.json')
+    calls=[]
+    def unavailable(url,**options):
+        calls.append(url)
+        raise HTTPError(url,429,'rate limited',{'Retry-After':'7200'},None)
+    monkeypatch.setattr(world_hourly,'read_json',unavailable)
+    with pytest.raises(SourcePending): world_hourly.pageview_response('https://example.test',datetime.now(UTC))
+    with pytest.raises(SourcePending): world_hourly.pageview_response('https://example.test',datetime.now(UTC))
+    assert len(calls)==1
