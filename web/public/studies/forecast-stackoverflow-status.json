@@ -1,8 +1,8 @@
 {
-  "condition": "backfilling",
-  "checkedAt": "2026-11-18T18:31:27.391339+00:00",
-  "requiredDate": "2026-11-17",
-  "lastAvailableDate": "2026-11-17",
-  "message": "Stack Overflow history is backfilling within the API quota: 484 of 680 daily counts collected. A free Stack Exchange API key can accelerate the initial backfill.",
-  "historyCount": 484
+  "condition": "ok",
+  "checkedAt": "2026-11-19T00:48:05.164507+00:00",
+  "requiredDate": "2026-11-18",
+  "lastAvailableDate": "2026-11-18",
+  "message": "",
+  "historyCount": 680
 }

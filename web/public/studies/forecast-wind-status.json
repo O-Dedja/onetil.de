@@ -1,8 +1,8 @@
 {
-  "condition": "ok",
-  "checkedAt": "2026-11-18T18:31:02.959450+00:00",
-  "requiredDate": "2026-11-17",
+  "condition": "failed",
+  "checkedAt": "2026-11-19T00:47:35.758149+00:00",
+  "requiredDate": "2026-11-18",
   "lastAvailableDate": "2026-11-17",
-  "message": "",
+  "message": "Source validation failed (ValueError); previous forecasts retained.",
   "historyCount": 1782
 }
