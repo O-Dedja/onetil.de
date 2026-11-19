@@ -1,7 +1,9 @@
 {
-  "condition": "pending",
+  "condition": "ok",
   "frequency": "hourly",
-  "message": "Initial verified history and four-model computation are being prepared. No simulated observations or forecasts are shown.",
-  "lastAvailableDate": null,
-  "historyCount": 0
+  "checkedAt": "2026-11-19T23:00:08.455972+00:00",
+  "requiredDate": "2026-11-19T22:00:00Z",
+  "lastAvailableDate": "2026-11-19T22:00:00Z",
+  "message": "",
+  "historyCount": 840
 }

@@ -1,7 +1,9 @@
 {
-  "condition": "pending",
+  "condition": "failed",
   "frequency": "hourly",
-  "message": "Initial verified history and four-model computation are being prepared. No simulated observations or forecasts are shown.",
+  "checkedAt": "2026-11-19T23:00:08.356011+00:00",
+  "requiredDate": "2026-11-19T22:00:00Z",
   "lastAvailableDate": null,
+  "message": "Source validation failed (HTTP 429); previous forecasts retained.",
   "historyCount": 0
 }
