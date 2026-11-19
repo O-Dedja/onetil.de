@@ -45,6 +45,14 @@ try {
     const artifact = await (await page.request.get(`${base}${artifactPath}`)).json();
     const plot = page.getByTestId('forecast-plot');
     await page.locator('[data-testid=forecast-plot][data-ready=true]').waitFor();
+    if(artifact.frequency==='hourly') {
+      await page.getByText('Two days ahead.',{exact:false}).waitFor();
+      const dates=await plot.evaluate(el=>el.data[2].x);
+      assert.equal(dates.length,48);
+      for(let i=1;i<dates.length;i++) assert.equal(Date.parse(dates[i])-Date.parse(dates[i-1]),3600000);
+      assert.match(await page.getByLabel('Forecast origin',{exact:true}).innerText(),/UTC/);
+      assert.deepEqual(await plot.evaluate(el=>el._fullLayout.xaxis.rangeselector.buttons.map(b=>b.label)),['1d','7d','All']);
+    }
     assert.equal(await page.getByRole('checkbox').count(),4);
     await page.getByRole('checkbox',{name:/AutoARIMA/}).waitFor();
     for (const checkbox of await page.getByRole('checkbox').all()) {

@@ -41,6 +41,9 @@ test("eclipse study serves actual observations, initial calculations and source 
   assert.match(html, /not a confidence interval/);
   assert.match(html, /time zone and averaging convention/);
   assert.match(html, /crlsierra\/Eclipse2015/);
+  assert.equal([...html.matchAll(/<figure(?![^>]*hidden)/g)].length,1);
+  assert.match(html,/More comparison options/);
+  assert.match(html,/Source, method/);
 });
 
 test("eclipse observations and settings are downloadable without repository access", async () => {

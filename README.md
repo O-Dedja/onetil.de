@@ -108,7 +108,7 @@ No paid cloud resources or billing settings are enabled by this repository.
 
 `/studies/eclipse` is a historical natural-experiment case study using ten-minute
 incoming sunlight measurements from Jena around 20 March 2015. It includes
-linked observation/difference charts, reference-day selection, an optional
+one visible observation/difference plot at a time, results first, reference-day selection, an optional
 outside-window fit, a non-eclipse placebo, keyboard inspection, and CSV/table
 access. Comparison calculations run in the browser from an immutable snapshot;
 no API key, forecast model or live source call is needed.

@@ -205,3 +205,13 @@ tooling. The browser check covers reference/adjustment switching, placebo,
 keyboard inspection, zoom, CSV, the data table, themes, 320–1440px layouts and
 navigation to the top of the study. The current Workers router retains scroll
 on some client transitions; study entry/exit links use document navigation.
+
+## Compact reading view
+
+The page now leads with the two comparison-based results and shows one plot at
+a time. Sunlight and Difference views share the same inspected clock time.
+Reference selection remains visible; the no-eclipse check and fitting switch
+are under More comparison options. Calculation details, the full analysis-window
+table, source attribution and limitations are disclosed on demand. The
+observations, numerical methods, sensitivity range and CSV exports are unchanged.
+The page distinguishes incoming solar energy from electricity generation.

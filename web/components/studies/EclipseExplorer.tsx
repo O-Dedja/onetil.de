@@ -14,6 +14,7 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
   const [fit, setFit] = useState(true);
   const [placebo, setPlacebo] = useState(false);
   const [closeup, setCloseup] = useState(false);
+  const [chartView,setChartView]=useState<"sunlight"|"difference">("sunlight");
   const [minute, setMinute] = useState(650);
   const [width, setWidth] = useState(900);
   const container = useRef<HTMLDivElement>(null);
@@ -38,9 +39,9 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
   const left = width < 420 ? 44 : 56;
   const right = width - 16;
   const top = 28;
-  const height = width < 500 ? 260 : 340;
+  const height = width < 500 ? 240 : 300;
   const bottom = height - 32;
-  const differenceHeight = width < 500 ? 190 : 220;
+  const differenceHeight = height;
   const differenceBottom = differenceHeight - 32;
   const x = (m: number) => left + (m - start) / (end - start) * (right - left);
   const yMax = Math.ceil(Math.max(...points.flatMap(p => [p.observed, p.baseline])) / 200) * 200;
@@ -78,27 +79,44 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
     <section aria-labelledby="explorer-title" className={styles.explorer}>
       <div className={styles.sectionHeading}>
         <div>
-          <p className="eyebrow">The experiment</p>
-          <h2 id="explorer-title">Read the interruption.</h2>
+          <h2 id="explorer-title">Compare the sunlight.</h2>
         </div>
-        <a href="#method" className={styles.methodLink}>How the comparison works ↗</a>
+
       </div>
 
-      <fieldset className={styles.controls}>
-        <legend className="visually-hidden">Build the comparison</legend>
-        <div>
-          <label htmlFor={`${id}-day`}>Day to examine</label>
-          <select id={`${id}-day`} value={placebo ? "placebo" : "eclipse"} onChange={event => setPlacebo(event.target.value === "placebo")}>
-            <option value="eclipse">20 March · eclipse</option>
-            <option value="placebo">19 March · no eclipse</option>
-          </select>
-        </div>
+      <div className={styles.resultHeading}>
+        <h3>Under this comparison</h3>
+        <span>09:00–12:00 · {dayName(result.target)} 2015</span>
+      </div>
+      <dl className={styles.results} aria-label="Comparison results">
+        <div><dt>Estimated energy shortfall</dt><dd><span className={styles.resultValue} data-testid="energy">{number(result.deficitEnergy)}</span> <span>Wh/m²</span><small>Relative to the chosen reference</small></dd></div>
+        <div><dt>Share of comparison energy</dt><dd><span className={styles.resultValue} data-testid="percent">{result.percent === null ? "—" : number(result.percent, 1)}</span><span>%</span><small>Across the analysis window</small></dd></div>
+
+      </dl>
+      <p className={styles.interpretation}>
+        {sensitivity
+          ? <>Reference-day range: {number(sensitivity[0])}–{number(sensitivity[1])} Wh/m² with this adjustment; not a confidence interval.</>
+          : <>A negative integrated shortfall means the measured day received more energy than its comparison. The method retains that result rather than forcing an apparent loss.</>}
+        {" "}Weather differences remain uncontrolled.
+      </p>
+
+      <div className={styles.controls}>
         <div>
           <label htmlFor={`${id}-reference`}>Reference day</label>
           <select id={`${id}-reference`} value={placebo ? "2015-03-18" : reference} disabled={placebo} onChange={event => setReference(event.target.value as Reference)}>
             <option value="mean">Mean of 18 + 19 March</option>
             <option value="2015-03-18">18 March</option>
             <option value="2015-03-19">19 March</option>
+          </select>
+        </div>
+        <details className={styles.options}>
+          <summary>More comparison options</summary>
+          <fieldset><legend className="visually-hidden">Build the comparison</legend>
+        <div>
+          <label htmlFor={`${id}-day`}>Day to examine</label>
+          <select id={`${id}-day`} value={placebo ? "placebo" : "eclipse"} onChange={event => setPlacebo(event.target.value === "placebo")}>
+            <option value="eclipse">20 March · eclipse</option>
+            <option value="placebo">19 March · no eclipse</option>
           </select>
         </div>
         <div>
@@ -108,27 +126,28 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
             <option value="raw">None · original readings</option>
           </select>
         </div>
-      </fieldset>
-
-      <div className={styles.experimentNote} role="status">
-        {placebo
-          ? "Placebo check: apply the same method to 19 March, when there was no eclipse. A difference here reflects ordinary day-to-day variation or comparison error."
-          : "Eclipse day: compare the measured sunlight with nearby days. Change the reference to see how much the estimated shortfall depends on the comparison."}
+          </fieldset>
+        </details>
       </div>
+      {placebo&&<p className={styles.experimentNote} role="status">No-eclipse check: 19 March against 18 March. A difference can arise from weather or comparison error.</p>}
 
       <div className={styles.plotToolbar}>
-        <div className={styles.legend} aria-label="Chart legend">
-          <span><i className={styles.observedKey} />Measured · {dayName(result.target)}</span>
-          <span><i className={styles.comparisonKey} />{fit ? "Fitted comparison" : "Unadjusted comparison"}</span>
+        <div className={styles.view} role="group" aria-label="Chart view">
+          <button type="button" aria-pressed={chartView==='sunlight'} onClick={()=>setChartView('sunlight')}>Sunlight</button>
+          <button type="button" aria-pressed={chartView==='difference'} onClick={()=>setChartView('difference')}>Difference</button>
         </div>
-        <button type="button" aria-pressed={closeup} onClick={() => setCloseup(value => !value)}>
-          {closeup ? "Show surrounding hours" : "Zoom to 09:00–12:00"}
+        <div className={styles.legend} aria-label="Chart legend">
+          {chartView==='sunlight'?<><span><i className={styles.observedKey} />Measured · {dayName(result.target)}</span>
+          <span><i className={styles.comparisonKey} />{fit ? "Fitted comparison" : "Unadjusted comparison"}</span></>:<span><i className={styles.differenceKey}/>Comparison minus measured</span>}
+        </div>
+        <button type="button" aria-label={closeup?"Show surrounding hours":"Zoom to 09:00–12:00"} aria-pressed={closeup} onClick={() => setCloseup(value => !value)}>
+          {closeup ? "Full window" : "09:00–12:00"}
         </button>
       </div>
 
       <div ref={container} className={styles.plots}>
-        <figure className={styles.figure}>
-          <figcaption><span>01</span> Incoming sunlight <small>W/m²</small></figcaption>
+        <figure className={styles.figure} hidden={chartView!=="sunlight"}>
+          <figcaption>Incoming sunlight <small>W/m²</small></figcaption>
           <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img"
             aria-labelledby={`${id}-record-title ${id}-record-desc`} onPointerMove={inspect} onPointerDown={inspect}>
             <title id={`${id}-record-title`}>{`Measured sunlight and ${fit ? "fitted" : "unadjusted"} comparison on ${dayName(result.target)} 2015`}</title>
@@ -149,8 +168,8 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
           </svg>
         </figure>
 
-        <figure className={styles.figure}>
-          <figcaption><span>02</span> Comparison minus measured <small>W/m² · positive = less sunlight received</small></figcaption>
+        <figure className={styles.figure} hidden={chartView!=="difference"}>
+          <figcaption>Comparison minus measured <small>W/m² · positive = less sunlight received</small></figcaption>
           <svg width="100%" height={differenceHeight} viewBox={`0 0 ${width} ${differenceHeight}`} role="img"
             aria-labelledby={`${id}-difference-title ${id}-difference-desc`} onPointerMove={inspect} onPointerDown={inspect}>
             <title id={`${id}-difference-title`}>Signed difference between comparison and observed sunlight</title>
@@ -180,27 +199,12 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
           <div><dt>Difference</dt><dd>{number(selected.deficit, 1)} <span>W/m²</span></dd></div>
         </dl>
       </div>
-      <p className={styles.clockNote}>All times follow the original source clock. Its time zone and averaging convention have not been independently verified; the shaded window follows the original analysis.</p>
-
-      <div className={styles.resultHeading}>
-        <h3>Under this comparison</h3>
-        <span>09:00–12:00 · {dayName(result.target)} 2015</span>
-      </div>
-      <dl className={styles.results} aria-label="Comparison results">
-        <div><dt>Integrated shortfall</dt><dd><span className={styles.resultValue} data-testid="energy">{number(result.deficitEnergy)}</span> <span>Wh/m²</span><small>Signed energy difference</small></dd></div>
-        <div><dt>Share of comparison energy</dt><dd><span className={styles.resultValue} data-testid="percent">{result.percent === null ? "—" : number(result.percent, 1)}</span><span>%</span><small>Across the analysis window</small></dd></div>
-        <div><dt>Largest sampled shortfall</dt><dd><span className={styles.resultValue}>{number(result.maximum.deficit)}</span> <span>W/m²</span><small>At {clock(result.maximum.minute)} in the source clock</small></dd></div>
-      </dl>
-      <p className={styles.interpretation}>
-        {sensitivity
-          ? <>Using each reference day separately gives {number(sensitivity[0])}–{number(sensitivity[1])} Wh/m² with the same adjustment. This is a comparison sensitivity range, not a confidence interval.</>
-          : <>A negative integrated shortfall means the measured day received more energy than its comparison. The method retains that result rather than forcing an apparent loss.</>}
-        {" "}These are comparison-based estimates; weather differences are not isolated.
-      </p>
+      <p className={styles.clockNote}>Source clock: its time zone and averaging convention are unverified. The shaded window is the original 09:00–12:00 analysis window.</p>
 
       <details className={styles.details}>
         <summary>Inspect the calculation</summary>
         <div className={styles.calculation}>
+          <p>Largest sampled shortfall: <strong>{number(result.maximum.deficit)} W/m²</strong> at {clock(result.maximum.minute)} in the source clock.</p>
           <p>The reference is {refLabel} 2015{result.referenceDates.length > 1 ? ", averaged at each clock time" : ""}. {fit
             ? <>A single scale factor of <strong>{number(result.scale, 4)}</strong> matches the target day in 07:30–08:50 and 12:10–13:30, outside the analysis window. No 09:00–12:00 target values enter the fit.</>
             : <>No adjustment is applied; the scale factor is 1.</>}</p>

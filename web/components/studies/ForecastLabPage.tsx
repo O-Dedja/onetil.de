@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ForecastLabLoader, type LabSummary } from "./ForecastLabLoader";
 import catalog from "../../../data/forecast-labs.json";
 import { PublicationNotice } from "./PublicationNotice";
+import {LabSeriesNav} from './LabSeriesNav';
 import styles from "@/app/studies/forecast-comparison/page.module.css";
 
 export const LABS = Object.entries(catalog).map(([id,p])=>({id,name:p.label,href:p.href}));
@@ -12,7 +13,7 @@ export function ForecastLabPage({series,comparison}:{series:keyof typeof TEXT;co
   const scale=text.seasonLength===24?"lag-24 hourly differences (the same hour on the previous day)":text.seasonLength===1?"daily naive differences":"lag-seven differences";
   return <div className={styles.wrap}>
     <Link href="/data" className={styles.back}>← All observations</Link>
-    <nav className={styles.labs} aria-label="Forecast lab series">{LABS.map(lab=><Link key={lab.id} href={lab.href} aria-current={lab.id===series ? "page" : undefined}>{lab.name}</Link>)}</nav>
+    <LabSeriesNav labs={LABS} active={series}/>
     <header className={styles.hero}><p className="eyebrow">Forecasting laboratory</p><h1>{text.pageTitle}</h1><p className={styles.lead}>{text.question}</p><p>{text.intro}</p></header>
     <PublicationNotice initial={comparison.publication} artifactUrl={comparison.artifactUrl}/>
     <ForecastLabLoader key={series} summary={comparison}/>

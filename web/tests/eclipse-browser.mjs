@@ -41,12 +41,20 @@ try {
   assert.equal(await page.evaluate(() => scrollY), 0, "Entering from the homepage opens the study at its beginning");
   assert.equal(await page.getByTestId("energy").textContent(), "581");
   assert.equal(await page.getByTestId("percent").textContent(), "34.1");
+  assert.equal(await page.locator('main svg[role="img"]:visible').count(),1,'Only one plot should be visible at a time');
+  assert.ok((await page.getByTestId('energy').boundingBox()).y<650,'The result should precede the chart and be visible near the top');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<2200),'The default study should stay concise');
+  await page.getByRole('button',{name:'Difference',exact:true}).click();
+  assert.equal(await page.locator('main svg[role="img"]:visible').count(),1);
+  await page.getByRole('img',{name:/Signed difference/}).waitFor();
+  await page.getByRole('button',{name:'Sunlight',exact:true}).click();
   await checkWidth();
   await checkPaths();
   await screenshot("eclipse-desktop.png");
 
   await page.getByLabel("Reference day", { exact: true }).selectOption("2015-03-18");
   assert.equal(await page.getByTestId("energy").textContent(), "559");
+  await page.getByText('More comparison options',{exact:true}).click();
   await page.getByLabel("Adjustment", { exact: true }).selectOption("raw");
   assert.equal(await page.getByTestId("energy").textContent(), "485");
   await page.getByLabel("Reference day", { exact: true }).selectOption("mean");
