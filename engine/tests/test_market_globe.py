@@ -1,6 +1,6 @@
 """Market color must never be based on a still-open session."""
 import importlib.util
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -12,7 +12,7 @@ spec.loader.exec_module(globe)
 
 
 def utc(day, hour):
-    return datetime(2026, 11, day, hour, tzinfo=timezone.utc)
+    return datetime(2026, 11, day, hour, tzinfo=UTC)
 
 
 def test_completed_sessions_and_exchange_clock():
