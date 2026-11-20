@@ -5,12 +5,12 @@
   "provenance": {
     "source": "German Federal Waterways and Shipping Administration (WSV), PEGELONLINE",
     "datasetName": "Rhine at Kaub: daily mean gauge water level",
-    "retrievedAt": "2026-11-19T18:23:40Z",
+    "retrievedAt": "2026-11-20T00:38:00Z",
     "frequency": "daily",
     "units": "cm above gauge zero",
     "geography": "Rhine at Kaub, Germany",
     "sourceUrl": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/measurements.json?start=P31D",
-    "transformation": "Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. Gauge height above local gauge zero, not absolute elevation or river discharge. Provisional source observations; rolling 31-day feed accumulated across refreshes. Source sample range: 5.0 to 123.0 cm.",
+    "transformation": "Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. Gauge height above local gauge zero, not absolute elevation or river discharge. Provisional source observations; rolling 31-day feed accumulated across refreshes. Source sample range: 5.0 to 132.0 cm.",
     "missingValueTreatment": "Current day, partial boundary days and days with missing sample intervals excluded. DST days require their actual 23/25-hour sample counts. No observation interpolation.; model input only: forward-filled 3 missing daily point(s). Published observations contain no filled values."
   },
   "observations": [
@@ -213,6 +213,10 @@
     {
       "date": "2026-11-18",
       "value": 94.5625
+    },
+    {
+      "date": "2026-11-19",
+      "value": 116.95833333333333
     }
   ],
   "illustrative": false,
@@ -229,67 +233,67 @@
   },
   "forecast": [
     {
-      "date": "2026-11-19",
-      "median": 96.3926,
-      "lower": 85.6449,
-      "upper": 107.1403
-    },
-    {
       "date": "2026-11-20",
-      "median": 98.2228,
-      "lower": 82.8805,
-      "upper": 113.565
+      "median": 119.1765,
+      "lower": 107.9246,
+      "upper": 130.4284
     },
     {
       "date": "2026-11-21",
-      "median": 100.0529,
-      "lower": 81.0894,
-      "upper": 119.0164
+      "median": 121.3947,
+      "lower": 105.3354,
+      "upper": 137.4539
     },
     {
       "date": "2026-11-22",
-      "median": 101.883,
-      "lower": 79.7877,
-      "upper": 123.9784
+      "median": 123.6128,
+      "lower": 103.7664,
+      "upper": 143.4593
     },
     {
       "date": "2026-11-23",
-      "median": 103.7131,
-      "lower": 78.7902,
-      "upper": 128.6361
+      "median": 125.831,
+      "lower": 102.7106,
+      "upper": 148.9514
     },
     {
       "date": "2026-11-24",
-      "median": 105.5433,
-      "lower": 78.0031,
-      "upper": 133.0834
+      "median": 128.0491,
+      "lower": 101.974,
+      "upper": 154.1243
     },
     {
       "date": "2026-11-25",
-      "median": 107.3734,
-      "lower": 77.3713,
-      "upper": 137.3755
+      "median": 130.2673,
+      "lower": 101.4582,
+      "upper": 159.0764
+    },
+    {
+      "date": "2026-11-26",
+      "median": 132.4855,
+      "lower": 101.1055,
+      "upper": 163.8654
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 26.583,
+      "value": 36.5597,
       "description": "Mean absolute error on 12 observed holdout points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 32.2446,
+      "value": 46.9939,
       "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 6.3301,
+      "value": 8.5992,
       "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 0.4167,
+      "value": 0.3333,
       "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
