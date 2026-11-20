@@ -5,7 +5,7 @@
   "provenance": {
     "source": "NOAA Global Monitoring Laboratory",
     "datasetName": "Mauna Loa monthly mean atmospheric CO2",
-    "retrievedAt": "2026-11-20T00:38:03Z",
+    "retrievedAt": "2026-11-20T06:28:49Z",
     "frequency": "monthly",
     "units": "ppm (dry-air mole fraction)",
     "geography": "Mauna Loa Observatory, Hawaii",
@@ -812,7 +812,7 @@
     },
     {
       "date": "1974-10-01",
-      "value": 327.28
+      "value": 327.27
     },
     {
       "date": "1974-11-01",
@@ -1152,7 +1152,7 @@
     },
     {
       "date": "1981-11-01",
-      "value": 338.58
+      "value": 338.57
     },
     {
       "date": "1981-12-01",
@@ -1724,7 +1724,7 @@
     },
     {
       "date": "1993-10-01",
-      "value": 354.23
+      "value": 354.22
     },
     {
       "date": "1993-11-01",
@@ -1892,7 +1892,7 @@
     },
     {
       "date": "1997-04-01",
-      "value": 366.49
+      "value": 366.48
     },
     {
       "date": "1997-05-01",
@@ -2040,7 +2040,7 @@
     },
     {
       "date": "2000-05-01",
-      "value": 371.75
+      "value": 371.74
     },
     {
       "date": "2000-06-01",
@@ -2128,7 +2128,7 @@
     },
     {
       "date": "2002-03-01",
-      "value": 374.3
+      "value": 374.29
     },
     {
       "date": "2002-04-01",
@@ -2300,7 +2300,7 @@
     },
     {
       "date": "2005-10-01",
-      "value": 377.19
+      "value": 377.2
     },
     {
       "date": "2005-11-01",
@@ -2308,7 +2308,7 @@
     },
     {
       "date": "2005-12-01",
-      "value": 380.31
+      "value": 380.3
     },
     {
       "date": "2006-01-01",
@@ -2432,7 +2432,7 @@
     },
     {
       "date": "2008-07-01",
-      "value": 386.62
+      "value": 386.61
     },
     {
       "date": "2008-08-01",
@@ -2732,7 +2732,7 @@
     },
     {
       "date": "2014-10-01",
-      "value": 396.16
+      "value": 396.17
     },
     {
       "date": "2014-11-01",
@@ -3305,6 +3305,10 @@
     {
       "date": "2026-09-01",
       "value": 426.07
+    },
+    {
+      "date": "2026-10-01",
+      "value": 426.69
     }
   ],
   "illustrative": false,
@@ -3320,12 +3324,6 @@
     "evaluationMethodology": "Single fixed-origin holdout over the final 12 calendar periods. Fit on preceding history and score only actual observed dates, excluding model-input fills. This small sample does not establish long-run calibration."
   },
   "forecast": [
-    {
-      "date": "2026-10-01",
-      "median": 424.87,
-      "lower": 422.4759,
-      "upper": 427.2641
-    },
     {
       "date": "2026-11-01",
       "median": 426.46,
@@ -3391,27 +3389,33 @@
       "median": 426.07,
       "lower": 423.6759,
       "upper": 428.4641
+    },
+    {
+      "date": "2027-10-01",
+      "median": 426.69,
+      "lower": 424.2959,
+      "upper": 429.0841
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 1.965,
+      "value": 1.9092,
       "description": "Mean absolute error on 12 observed holdout points (seasonal-naive)."
     },
     {
       "metric": "RMSE",
-      "value": 1.9996,
+      "value": 1.9385,
       "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 1.1728,
+      "value": 1.1388,
       "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 0.8333,
+      "value": 0.9167,
       "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
