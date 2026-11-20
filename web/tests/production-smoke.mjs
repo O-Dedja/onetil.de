@@ -31,6 +31,13 @@ test('home and data expose the world catalogue without embedding full forecast h
   assert.match(data,/Historical archive/);
 });
 
+test("glass frame controls render their eight accessible tooltips on first load", async () => {
+  const response = await fetch(new URL("/studies/stained-glass", base));
+  const html = await response.text();
+  assert.equal([...html.matchAll(/<title>[^<]+ · switch temperature<\/title>/g)].length, 8);
+  assert.doesNotMatch(html, /<title><\/title>/);
+});
+
 test("eclipse study serves actual observations, initial calculations and source limitations", async () => {
   const response = await fetch(new URL("/studies/eclipse", base));
   assert.equal(response.status, 200);

@@ -95,7 +95,7 @@ export function GlassPane({ angles, frame, probe, path, traceId, setProbe, flip 
         {DIRECTIONS.map((name, i) => <g key={name} role="button" tabIndex={0} aria-label={`${name} frame, ${frame[i] ? 40 : 0} °C`}
           aria-pressed={frame[i]} className={styles.arc} onClick={() => flip(i)}
           onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(i); } }}>
-          <title>{name} · {frame[i] ? 40 : 0} °C · switch temperature</title>
+          <title>{`${name} · ${frame[i] ? 40 : 0} °C · switch temperature`}</title>
           <path d={arc(i)} fill="none" stroke="transparent" strokeWidth="23" />
           <path d={arc(i)} fill="none" stroke={frame[i] ? '#c76b45' : '#397890'} strokeWidth="7" strokeDasharray="77.5 1.04" />
         </g>)}
