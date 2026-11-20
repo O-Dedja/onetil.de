@@ -1,0 +1,41 @@
+name: World market closes
+on:
+  schedule:
+    - cron: '43 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['scripts/refresh_market_globe.py', '.github/workflows/market-globe.yml']
+permissions:
+  contents: write
+concurrency:
+  group: world-market-closes
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Fetch benchmarks and related headlines
+        id: sources
+        continue-on-error: true
+        run: python3 scripts/refresh_market_globe.py
+      - name: Publish observed closes
+        run: |
+          file=web/public/studies/market-closes.json
+          test -s "$file"
+          git add "$file"
+          if ! git diff --cached --quiet; then
+            git config user.name onetil-bot
+            git config user.email bot@onetil.de
+            git commit -m "Refresh world market closes"
+            git pull --rebase origin master
+            git push origin HEAD:master
+          fi
+      - name: Report incomplete refreshes
+        if: steps.sources.outcome == 'failure'
+        run: exit 1
