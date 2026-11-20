@@ -1,0 +1,1474 @@
+{
+  "checked": "2026-11-20T21:05:26.998054+00:00",
+  "markets": [
+    {
+      "id": "840",
+      "name": "United States",
+      "benchmark": "S&P 500",
+      "zone": "America/New_York",
+      "source": "https://finance.yahoo.com/quote/%5EGSPC/history/",
+      "history": [
+        {
+          "date": "2026-10-21",
+          "value": 7757.169921875
+        },
+        {
+          "date": "2026-10-22",
+          "value": 7663.43017578125
+        },
+        {
+          "date": "2026-10-23",
+          "value": 7623.68017578125
+        },
+        {
+          "date": "2026-10-26",
+          "value": 7676.77001953125
+        },
+        {
+          "date": "2026-10-27",
+          "value": 7722.60009765625
+        },
+        {
+          "date": "2026-10-28",
+          "value": 7743.97998046875
+        },
+        {
+          "date": "2026-10-29",
+          "value": 7720.39013671875
+        },
+        {
+          "date": "2026-10-30",
+          "value": 7580.06982421875
+        },
+        {
+          "date": "2026-11-02",
+          "value": 7541.39990234375
+        },
+        {
+          "date": "2026-11-03",
+          "value": 7568.919921875
+        },
+        {
+          "date": "2026-11-04",
+          "value": 7688.6201171875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 7353.72998046875
+        },
+        {
+          "date": "2026-11-06",
+          "value": 7376.85986328125
+        },
+        {
+          "date": "2026-11-09",
+          "value": 7549.93994140625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 7520.93017578125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 7619.3798828125
+        },
+        {
+          "date": "2026-11-12",
+          "value": 7592.39990234375
+        },
+        {
+          "date": "2026-11-13",
+          "value": 7561.669921875
+        },
+        {
+          "date": "2026-11-16",
+          "value": 7416.58984375
+        },
+        {
+          "date": "2026-11-17",
+          "value": 7340.52978515625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 7323.6298828125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 7175.830078125
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "S&P 500 Is Set for Longest Losing Run Since 2020: Markets Wrap",
+          "publisher": "Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUE9Bem9kWjBIcUtfa0xHOW0yQm1mV3A0VFVFZlh4X0hvWjlmckZSTDNGWlB1NGtzWFkyTTVSc0tNNW9tbUxGNURvNExmRTdTYnJyTTJtUGd1dkEyZklWR2xOSkphQ2s1d0NjZE9CRDc4SWtreWJxbDVoOFFnM2toQldLUHR5VUZFTDk4bDBXaWdodTh1?oc=5",
+          "date": "2026-11-20T20:43:11+00:00"
+        },
+        {
+          "title": "S&P 500 Top Movers: Today's Biggest Gainers and Losers",
+          "publisher": "ChartMill",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPMmVxYmJPb3BocjY2LS1sSHltcTduNC13UFVJVFRSXzQ4RmFoMFJoTm1VOHpTZDk0TEswdE1BMk9Da0MycXpBY0d2NHRzcmxMOWQwelRTSEp2RU9jU1lsVDJVQzdrVWVRbGJtakd1MXN5SlJuRDQ4dTVVM0UwYXp3b3hGNlBWR3c0V1JwaFRpTEkyOFBZXzhBOWtReFh0TU53eTNj?oc=5",
+          "date": "2026-11-20T20:06:32+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "124",
+      "name": "Canada",
+      "benchmark": "S&P/TSX Composite",
+      "zone": "America/Toronto",
+      "source": "https://finance.yahoo.com/quote/%5EGSPTSE/history/",
+      "history": [
+        {
+          "date": "2026-10-21",
+          "value": 36325.0
+        },
+        {
+          "date": "2026-10-22",
+          "value": 35973.5
+        },
+        {
+          "date": "2026-10-23",
+          "value": 35788.19921875
+        },
+        {
+          "date": "2026-10-26",
+          "value": 35944.19921875
+        },
+        {
+          "date": "2026-10-27",
+          "value": 36171.5
+        },
+        {
+          "date": "2026-10-28",
+          "value": 36265.1015625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 36249.0
+        },
+        {
+          "date": "2026-10-30",
+          "value": 35620.0
+        },
+        {
+          "date": "2026-11-02",
+          "value": 35801.1015625
+        },
+        {
+          "date": "2026-11-03",
+          "value": 35532.30078125
+        },
+        {
+          "date": "2026-11-04",
+          "value": 36341.3984375
+        },
+        {
+          "date": "2026-11-05",
+          "value": 35605.30078125
+        },
+        {
+          "date": "2026-11-06",
+          "value": 35789.1015625
+        },
+        {
+          "date": "2026-11-09",
+          "value": 36446.30078125
+        },
+        {
+          "date": "2026-11-10",
+          "value": 36170.5
+        },
+        {
+          "date": "2026-11-11",
+          "value": 36411.69921875
+        },
+        {
+          "date": "2026-11-12",
+          "value": 36137.19921875
+        },
+        {
+          "date": "2026-11-13",
+          "value": 36105.8984375
+        },
+        {
+          "date": "2026-11-16",
+          "value": 35722.1015625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 35315.30078125
+        },
+        {
+          "date": "2026-11-18",
+          "value": 34578.1015625
+        },
+        {
+          "date": "2026-11-19",
+          "value": 34028.69921875
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "How Is Canadian Natural Resources Ltd. (TSX:CNQ) Positioned Amid Changing Signals Across the S&P/TSX Composite Index?",
+          "publisher": "Kalkine Media",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTE1iVWtaU05Jd2ZSN1dGUTNrZF9fUmtEb0dJeXZJUlRYYmhta19fekotVlBoWG5hcTFWb2lMak1KYk5CdllCZW1DWGxGaDBTODh3Z1ZXMGJkMzJqYWtlSWVmYXcyRW9pejlFNjEwTUY2NXVzbTY0b0FmdHV0S2xYZ21vNFVoTUR0aWpSUDlSVmNxNDhNN1phNlFzZ25iOTZscEZsZGNPTk05ZVZvQ1d0MUdQODl4dWgxUndRTjl6dGMxS18yZ28wY3VmZlRxQnlCSWpWcFhPbVRfNFlfWjd1QkNja0RKYlk?oc=5",
+          "date": "2026-11-20T18:42:00+00:00"
+        },
+        {
+          "title": "What Is Bringing Capital Power Corp (TSX:CPX) Into Focus Across the S&P/TSX Composite Index?",
+          "publisher": "Kalkine Media",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOR1NkME1ybVRkNGYydW1JaENvcThrSWt4NDR0N1NaN1JiTTlRMEVPREQ2eVBrMVdMa3NMYWxMVEpxa2xBYjZVOFpvblRFM0dYYTVZeUpjX01DdUx2cFQtZmhlLWNybXdGdnNzTnZCTUo5N0VYOTRMSFBUcFV5eGZHYTdZS2R0cjB4aFppVDVmT2lzVTNQaGNUQVVKWi1UUnZuVUNpXzdNd1otNTRaRkZvVENjaUluWDI0dHYxQ1pna2gtc2hEb1hVY0pB?oc=5",
+          "date": "2026-11-20T18:29:00+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "076",
+      "name": "Brazil",
+      "benchmark": "Ibovespa",
+      "zone": "America/Sao_Paulo",
+      "source": "https://finance.yahoo.com/quote/%5EBVSP/history/",
+      "history": [
+        {
+          "date": "2026-10-20",
+          "value": 208296.0
+        },
+        {
+          "date": "2026-10-21",
+          "value": 206495.0
+        },
+        {
+          "date": "2026-10-22",
+          "value": 204120.0
+        },
+        {
+          "date": "2026-10-23",
+          "value": 205083.0
+        },
+        {
+          "date": "2026-10-26",
+          "value": 176608.0
+        },
+        {
+          "date": "2026-10-27",
+          "value": 175710.0
+        },
+        {
+          "date": "2026-10-28",
+          "value": 171006.0
+        },
+        {
+          "date": "2026-10-29",
+          "value": 169186.0
+        },
+        {
+          "date": "2026-10-30",
+          "value": 167922.0
+        },
+        {
+          "date": "2026-11-03",
+          "value": 165529.0
+        },
+        {
+          "date": "2026-11-04",
+          "value": 167564.0
+        },
+        {
+          "date": "2026-11-05",
+          "value": 166192.0
+        },
+        {
+          "date": "2026-11-06",
+          "value": 168499.0
+        },
+        {
+          "date": "2026-11-09",
+          "value": 172236.0
+        },
+        {
+          "date": "2026-11-10",
+          "value": 171337.0
+        },
+        {
+          "date": "2026-11-11",
+          "value": 172060.0
+        },
+        {
+          "date": "2026-11-12",
+          "value": 171324.0
+        },
+        {
+          "date": "2026-11-13",
+          "value": 172458.0
+        },
+        {
+          "date": "2026-11-16",
+          "value": 169295.0
+        },
+        {
+          "date": "2026-11-17",
+          "value": 169817.0
+        },
+        {
+          "date": "2026-11-18",
+          "value": 167538.0
+        },
+        {
+          "date": "2026-11-19",
+          "value": 166376.0
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "Ibovespa Ends Thursday 0.74% Lower at 166,302 Points",
+          "publisher": "ad-hoc-news.de",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVnNsWi1MMUlJWnE5WGpfdXhrTmZpN21sdVd4N1JlOVNsN2Q5cS1pZklPR3h1RE5vYUJPVmdjMU9Fa3JXSmtUY2RRQnpBazVFSk5sMUtOWUk3Yk1Va29oY0xCUmlvOGVxMEFEVXFkVnVtRHE5NnNCUmJqcXU3U01mUmJsRmd4cVBST0gta3dMajFzNnhpSzlPRmRIU2hyZjE0XzhlTFVxR2EwSnVWRUhsM283QQ?oc=5",
+          "date": "2026-11-19T21:45:19+00:00"
+        },
+        {
+          "title": "Brazil stocks lower at close of trade; Bovespa down 0.87%",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYTRpT3k3aDh2LXdnT1czV0dVN1A4dzVBNXR4OElhMnBlLS1QQmIwZHVQVmVhVTMtMWw3amhfZHJXOWJ4aTE0TjFRQ3dsYTNOQ3lvZFQ2aFF2Z05kNC04T1VPcTFmaEpqekM1Q2xEUGxSY0d6bHBUQjg5NHdZeWhpVktyTkZqWGZiNHVyMktRaEJqR0xPQW53VW1sZW95MERpSUstQTRVVEVPaHZaem5jZw?oc=5",
+          "date": "2026-11-19T20:37:15+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "484",
+      "name": "Mexico",
+      "benchmark": "S&P/BMV IPC",
+      "zone": "America/Mexico_City",
+      "source": "https://finance.yahoo.com/quote/%5EMXX/history/",
+      "history": [
+        {
+          "date": "2026-10-20",
+          "value": 69258.578125
+        },
+        {
+          "date": "2026-10-21",
+          "value": 70249.5390625
+        },
+        {
+          "date": "2026-10-22",
+          "value": 69889.7265625
+        },
+        {
+          "date": "2026-10-23",
+          "value": 69879.6171875
+        },
+        {
+          "date": "2026-10-26",
+          "value": 69470.9921875
+        },
+        {
+          "date": "2026-10-27",
+          "value": 69711.8671875
+        },
+        {
+          "date": "2026-10-28",
+          "value": 69182.390625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 69787.40625
+        },
+        {
+          "date": "2026-10-30",
+          "value": 69779.203125
+        },
+        {
+          "date": "2026-11-03",
+          "value": 70184.328125
+        },
+        {
+          "date": "2026-11-04",
+          "value": 70819.796875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 71087.5625
+        },
+        {
+          "date": "2026-11-06",
+          "value": 71393.5703125
+        },
+        {
+          "date": "2026-11-09",
+          "value": 71855.640625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 71893.8828125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 72006.046875
+        },
+        {
+          "date": "2026-11-12",
+          "value": 71811.203125
+        },
+        {
+          "date": "2026-11-13",
+          "value": 71204.9765625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 70388.9609375
+        },
+        {
+          "date": "2026-11-18",
+          "value": 69154.171875
+        },
+        {
+          "date": "2026-11-19",
+          "value": 68713.6015625
+        },
+        {
+          "date": "2026-11-20",
+          "value": 68546.78125
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "Mexico shares lower at close of trade; S&P/BMV IPC down 0.61% By Investing.com",
+          "publisher": "Investing.com India",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbG1FUnVKSGtJSVJRN3BwVzNKNVoyQkhPeEVJaWJTUHlpUGV6Y2VzYW1VcllwVW1nbDc1TjhtZXdNZVRWWnlKN3ZEWHl1N2JWV1dKb09DWnItLWdyU1hWcXVZWXBKVzJ3VndqODR3RmRGVWQxY3huU3U5Qk0wdXpSdno2UUVsWTNVZ1Jfa1lkVGZpZWxKekFtUXBVV2xMOXlxRm1DdmV1Smg5R0MwV2Q0RG1n?oc=5",
+          "date": "2026-11-20T03:25:06+00:00"
+        },
+        {
+          "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.61%",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZTM1QXVieWlWREk4aHJ0SkxBdEFUQ0pFUXlsMU5lUjFGblpKVTJ5OC1MM18zVTFzNm5ZT3FubGpqa1FBT0sxUGt2cXZCbUxCNXpMNEtyOG53OGNNdlhyUzNQaTJxeXpsNFlNcElaWGZXQ0pxd19Ea2ZrZ3RhQjRoU3NOWjk2SWpYamdnNy16YXhnSERVaW5qSlA2Q1dFM2ZzNEpmTmFJdXJzMWVkazVRTGhlTQ?oc=5",
+          "date": "2026-11-20T01:16:14+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "826",
+      "name": "United Kingdom",
+      "benchmark": "FTSE 100",
+      "zone": "Europe/London",
+      "source": "https://finance.yahoo.com/quote/%5EFTSE/history/",
+      "history": [
+        {
+          "date": "2026-10-22",
+          "value": 10725.0
+        },
+        {
+          "date": "2026-10-23",
+          "value": 10690.400390625
+        },
+        {
+          "date": "2026-10-26",
+          "value": 10767.2998046875
+        },
+        {
+          "date": "2026-10-27",
+          "value": 10686.5
+        },
+        {
+          "date": "2026-10-28",
+          "value": 10694.5
+        },
+        {
+          "date": "2026-10-29",
+          "value": 10722.099609375
+        },
+        {
+          "date": "2026-10-30",
+          "value": 10729.7998046875
+        },
+        {
+          "date": "2026-11-02",
+          "value": 10761.2998046875
+        },
+        {
+          "date": "2026-11-03",
+          "value": 10638.400390625
+        },
+        {
+          "date": "2026-11-04",
+          "value": 10829.2001953125
+        },
+        {
+          "date": "2026-11-05",
+          "value": 10782.7001953125
+        },
+        {
+          "date": "2026-11-06",
+          "value": 10673.900390625
+        },
+        {
+          "date": "2026-11-09",
+          "value": 10782.900390625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 10751.599609375
+        },
+        {
+          "date": "2026-11-11",
+          "value": 10835.5
+        },
+        {
+          "date": "2026-11-12",
+          "value": 10863.099609375
+        },
+        {
+          "date": "2026-11-13",
+          "value": 10902.599609375
+        },
+        {
+          "date": "2026-11-16",
+          "value": 10881.599609375
+        },
+        {
+          "date": "2026-11-17",
+          "value": 10689.900390625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 10551.2001953125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 10452.7001953125
+        },
+        {
+          "date": "2026-11-20",
+          "value": 10346.33984375
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "FTSE 100 today: Stocks plunge to worst week since March on tech, metals rout",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOX1FjRVMyTXk5WE5ZcnFrLU5EcllUQUlNX2dLZlA3UVl6NU1md1hDZHJhMkZDWkhCY3IxYmN5VDN0d1FCQkFDeXQ4RGpQUFluRkhBNzlnV0Z1MTdHWUFOUUZfVFZhbEpNZnFSbmhDdlh1M2FJcmJBSU1sNUIwc1NwMTFZbmZsQVNrV015dmNCWVhSNGwweTF1U0lVUXQySkhVSjBSWlhwMTVYbFV6OFlZZ1NrR2t3T2hrUmpqSkgzUWozZk9F?oc=5",
+          "date": "2026-11-20T18:20:39+00:00"
+        },
+        {
+          "title": "FTSE 100 falls 5.1% in worst week for months as global tech sell-off deepens",
+          "publisher": "Share Talk",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPV0hhMVFQU29XbE1RcUhLUVBCQ2tXczFicHFOTDc2WXZNaFJwd2JjQjZZd0VxSlp4LUN5ZGVfUS1Tb3R2b3lPUUFBd2sxeTlybk8tcW1IOVBPZkRIcW5FZkZDTFFpNFRTcU8zMFFVT0Npa2Q1UTZqVzJ5dUFoTThLMktIeURnWHEwZFdZWE0tT0YtRDBaQzVoTmFsVW5zZlVqZDB4Umd3?oc=5",
+          "date": "2026-11-20T18:19:00+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "276",
+      "name": "Germany",
+      "benchmark": "DAX",
+      "zone": "Europe/Berlin",
+      "source": "https://finance.yahoo.com/quote/%5EGDAXI/history/",
+      "history": [
+        {
+          "date": "2026-10-22",
+          "value": 25371.75
+        },
+        {
+          "date": "2026-10-23",
+          "value": 25181.650390625
+        },
+        {
+          "date": "2026-10-26",
+          "value": 25410.83984375
+        },
+        {
+          "date": "2026-10-27",
+          "value": 25590.76953125
+        },
+        {
+          "date": "2026-10-28",
+          "value": 25704.01953125
+        },
+        {
+          "date": "2026-10-29",
+          "value": 26039.6796875
+        },
+        {
+          "date": "2026-10-30",
+          "value": 25818.2109375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 25981.08984375
+        },
+        {
+          "date": "2026-11-03",
+          "value": 25864.619140625
+        },
+        {
+          "date": "2026-11-04",
+          "value": 26437.669921875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 26325.009765625
+        },
+        {
+          "date": "2026-11-06",
+          "value": 25820.359375
+        },
+        {
+          "date": "2026-11-09",
+          "value": 26267.189453125
+        },
+        {
+          "date": "2026-11-10",
+          "value": 26347.44921875
+        },
+        {
+          "date": "2026-11-11",
+          "value": 26662.76953125
+        },
+        {
+          "date": "2026-11-12",
+          "value": 26771.880859375
+        },
+        {
+          "date": "2026-11-13",
+          "value": 26749.94921875
+        },
+        {
+          "date": "2026-11-16",
+          "value": 26598.640625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 26045.369140625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 25736.240234375
+        },
+        {
+          "date": "2026-11-19",
+          "value": 25463.810546875
+        },
+        {
+          "date": "2026-11-20",
+          "value": 24802.779296875
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "European stocks end a bruising week. German DAX falls 7.29%.",
+          "publisher": "investingLive",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQYmktQ0tmdzNobjZzSDJvcGxMNmg5cXdIcDFWbGVtMVA5RzRDWF9TSTJGRG5SYWM4LW5scDAzQllEQWlxMU1BbExmNmhZVkxxSEJDN0RIQWN4M2FwM0tRRlQ0a1FyeDBZVTlnMVFCX3NNSGViLXJwUmgyUXdhWHZ0anFVZllCa3NCc2RxdzZpZ2F5Skk?oc=5",
+          "date": "2026-11-20T18:12:25+00:00"
+        },
+        {
+          "title": "DAX drops 2.45% to 24,839.65 points as AI sell-off deepens",
+          "publisher": "ad-hoc-news.de",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOLUpyS1hpemNKY3dIYmZQMlVJdU03Sm1tYWZYWmxlWFNxa0U1SGZ1OGlMdURpeXNWTklOMWs4dmVvTDBRZzhBLTRmbVdZNlF0c0s5dnk0Yk1jeHFHTW11UnY0dFRxNVAzME5rRXlVVmliSGx3SldxQlFTYXdFMF9ZcGhCVURRQmFMbDlrSFBUS01pQWI5SzhhM0FlYnBqNjlTRmZoOTZETVlrb1Z4UVJPaHJkNkJxZWhSQTgw?oc=5",
+          "date": "2026-11-20T17:44:47+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "250",
+      "name": "France",
+      "benchmark": "CAC 40",
+      "zone": "Europe/Paris",
+      "source": "https://finance.yahoo.com/quote/%5EFCHI/history/",
+      "history": [
+        {
+          "date": "2026-10-22",
+          "value": 7811.259765625
+        },
+        {
+          "date": "2026-10-23",
+          "value": 7782.81982421875
+        },
+        {
+          "date": "2026-10-26",
+          "value": 7847.31982421875
+        },
+        {
+          "date": "2026-10-27",
+          "value": 7887.14013671875
+        },
+        {
+          "date": "2026-10-28",
+          "value": 7886.9599609375
+        },
+        {
+          "date": "2026-10-29",
+          "value": 7970.0
+        },
+        {
+          "date": "2026-10-30",
+          "value": 7969.419921875
+        },
+        {
+          "date": "2026-11-02",
+          "value": 8047.68994140625
+        },
+        {
+          "date": "2026-11-03",
+          "value": 8020.31005859375
+        },
+        {
+          "date": "2026-11-04",
+          "value": 8177.89013671875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 8205.3701171875
+        },
+        {
+          "date": "2026-11-06",
+          "value": 8139.0
+        },
+        {
+          "date": "2026-11-09",
+          "value": 8233.2998046875
+        },
+        {
+          "date": "2026-11-10",
+          "value": 8278.58984375
+        },
+        {
+          "date": "2026-11-11",
+          "value": 8332.8701171875
+        },
+        {
+          "date": "2026-11-12",
+          "value": 8361.3603515625
+        },
+        {
+          "date": "2026-11-13",
+          "value": 8368.91015625
+        },
+        {
+          "date": "2026-11-16",
+          "value": 8352.0
+        },
+        {
+          "date": "2026-11-17",
+          "value": 8216.7802734375
+        },
+        {
+          "date": "2026-11-18",
+          "value": 8146.830078125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 8080.740234375
+        },
+        {
+          "date": "2026-11-20",
+          "value": 7927.75
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "France stocks lower at close of trade; CAC 40 down 1.89%",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZkhXVy1HbTFaYmd6WVBtVXNpVmpYam1zQm9PenhkUXczcWc3QVRITDdRcFpKaVJLaXpWOVhIVXpNSThBdkExdWo5bnVEbjh2U1lSMjdxbG5CcXRPTDAxaFh2dDRWbHVBVm9vQldKTVo2aTItTG1kZ3Y2OWdmdzkwalkwbE4tcUJ2U2E3WVpYVlZUUllRQk05dEp4S1ZRV1lWTGhwdm5EeDh3UHgwSzI4?oc=5",
+          "date": "2026-11-20T17:10:47+00:00"
+        },
+        {
+          "title": "Pernod Ricard shares buck the CAC 40 trend, up 5.5% over one month",
+          "publisher": "Idéal Investisseur",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRzViazVrY2piRGlhUHAtSmh0OG11RWcxODhPN1V2OWtMMDlqa0FieENaVGhIZEl2WlllZ0p2LXBPcXB3cERwVmlZMW5WUTdNUlZCTEo4UWR6YmdxdDc4U2dvcmZMbTVrQm9QQnZUd1VXXzRWVDd0MGpMRDhfaHRSdnZGYllMcXBTNkF4ZXYwSEU1T3hCMFd3T0JVMWhtM2IwWllLSk90aFFqakFUTEZxazBuY2hFMGFiQlJiUHA3Tm8?oc=5",
+          "date": "2026-11-20T15:12:00+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "710",
+      "name": "South Africa",
+      "benchmark": "FTSE/JSE Top 40",
+      "zone": "Africa/Johannesburg",
+      "source": "https://finance.yahoo.com/quote/%5EJ200.JO/history/",
+      "history": [
+        {
+          "date": "2026-10-21",
+          "value": 101739.296875
+        },
+        {
+          "date": "2026-10-22",
+          "value": 100543.3984375
+        },
+        {
+          "date": "2026-10-23",
+          "value": 99990.8984375
+        },
+        {
+          "date": "2026-10-26",
+          "value": 100977.0
+        },
+        {
+          "date": "2026-10-27",
+          "value": 101609.0
+        },
+        {
+          "date": "2026-10-28",
+          "value": 101566.6015625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 101875.8984375
+        },
+        {
+          "date": "2026-10-30",
+          "value": 99412.296875
+        },
+        {
+          "date": "2026-11-02",
+          "value": 101438.703125
+        },
+        {
+          "date": "2026-11-03",
+          "value": 101192.296875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 105225.8984375
+        },
+        {
+          "date": "2026-11-06",
+          "value": 104714.0
+        },
+        {
+          "date": "2026-11-09",
+          "value": 107087.6015625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 106738.0
+        },
+        {
+          "date": "2026-11-11",
+          "value": 105558.3984375
+        },
+        {
+          "date": "2026-11-12",
+          "value": 104981.296875
+        },
+        {
+          "date": "2026-11-13",
+          "value": 104486.6015625
+        },
+        {
+          "date": "2026-11-16",
+          "value": 103629.0
+        },
+        {
+          "date": "2026-11-17",
+          "value": 102752.1015625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 98732.703125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 98385.1015625
+        },
+        {
+          "date": "2026-11-20",
+          "value": 96832.9765625
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "South African casino sold for R81 million, and Anthropic mints thousands of new millionaires",
+          "publisher": "Daily Investor",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdTZZR3RJQzZXdzFwakF0dTM4cGdaamhvUlh1Z0lYZXljLXM3OFdIWE9iUTlOV2lsWnRBTElidnFIemdFMkVwTnB0Mmhrc2FrdkZKU2wxNVdISzlib2ZOY2FRY0VEdUlwUE1yU3NKbmRmNnR3ZDBpd0pQQ2VHWWhCZV9aZUVpeXlUcE5VTTR4cVZXbmtkODVKWXNrcHlka1hpUmlfS0pwN2xkTzRSdUdLakRPUkJZNWduZ3NPQjhtUlpldkZxMHVONW8yX1k5amlx?oc=5",
+          "date": "2026-11-20T07:30:00+00:00"
+        },
+        {
+          "title": "The R600 million plan to end billionaire Christo Wiese’s hold on Shoprite",
+          "publisher": "Daily Investor",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcURtLVRjOE9SVGoyVlFKM1VGLUNONU5FOUR6SVhRR21OeEJ3bjd5TVlfZDRvbXE5cjVBVlZKTDF0dUJZYVlhcmZsYXJnRmhEd2dlUXdrQ3F3ZGNqOU9yR0ZvU05palZBX1Bic3R1MUlOOXRFZ2xXelV4ZjNFNGlIQWJqUERmeWR3LWNfYU12M1FEUXhDdHhUTVl1XzRkNkdac2dNUTQ4Z1VlVUtsSjJ5MlhBOA?oc=5",
+          "date": "2026-11-19T15:37:08+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "356",
+      "name": "India",
+      "benchmark": "BSE SENSEX",
+      "zone": "Asia/Kolkata",
+      "source": "https://finance.yahoo.com/quote/%5EBSESN/history/",
+      "history": [
+        {
+          "date": "2026-10-19",
+          "value": 73852.8984375
+        },
+        {
+          "date": "2026-10-21",
+          "value": 73709.6875
+        },
+        {
+          "date": "2026-10-22",
+          "value": 73249.390625
+        },
+        {
+          "date": "2026-10-23",
+          "value": 73123.828125
+        },
+        {
+          "date": "2026-10-26",
+          "value": 73606.75
+        },
+        {
+          "date": "2026-10-27",
+          "value": 73598.671875
+        },
+        {
+          "date": "2026-10-28",
+          "value": 73246.03125
+        },
+        {
+          "date": "2026-10-29",
+          "value": 74151.0390625
+        },
+        {
+          "date": "2026-10-30",
+          "value": 74459.53125
+        },
+        {
+          "date": "2026-11-02",
+          "value": 75692.78125
+        },
+        {
+          "date": "2026-11-03",
+          "value": 76917.8515625
+        },
+        {
+          "date": "2026-11-04",
+          "value": 77301.3984375
+        },
+        {
+          "date": "2026-11-05",
+          "value": 79310.0078125
+        },
+        {
+          "date": "2026-11-06",
+          "value": 81028.0234375
+        },
+        {
+          "date": "2026-11-09",
+          "value": 81106.6484375
+        },
+        {
+          "date": "2026-11-11",
+          "value": 81879.3984375
+        },
+        {
+          "date": "2026-11-12",
+          "value": 81911.0078125
+        },
+        {
+          "date": "2026-11-13",
+          "value": 81592.453125
+        },
+        {
+          "date": "2026-11-16",
+          "value": 82104.7890625
+        },
+        {
+          "date": "2026-11-17",
+          "value": 82532.1875
+        },
+        {
+          "date": "2026-11-18",
+          "value": 82031.8125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 83021.75
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "The Stock Market Is Flashing a Warning Seen Just 6 Times in 156 Years, and History Is Clear What Comes Next for Stocks",
+          "publisher": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbGtiYnNjaE1YZjd2eDU4MHBKaTltdTBaeW9EenFON24zZW9FYnBwTUJCaURtajkwdzlLS0ljVE9EY09hMkc3QXBTYTV1UTdxTS1aRjVYZHpqcFBfWU9DVWR2QjZSdnRwNWhUN0xOOFQ4SUtyTU5FVWNxRWUxWmhKcmotNVMxYnNZdENGckkyQm5DZXpSZzRVSDFVZVhtUlhIS1ZoVnRkOWstaGJ5Y2dCbnQxSzA1NmNtalF6cmNxUl96eFpDY0F1RjRZLWQzYkwxVGtENGFkelUzUDlTRmRNZEpTMTAzZTBTVFQzWTJyVjlNdw?oc=5",
+          "date": "2026-11-20T19:43:48+00:00"
+        },
+        {
+          "title": "U.S. stock market slumps amid rising tech and AI worries",
+          "publisher": "The Washington Post",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUmlPb2NNTTRIVWI5NXJFQUd2MXNkdkFtNzIxODZMZjdEbVFsUWQyWjRQT1AxMUE5YS1nRnZ6U21mN0J1V21IVFFRZEthZms4bkM0MDRNQlR6RkRtcUp2aUJqTnQ2YlloTU9ObkpmLUs1NWgyUXpubUxndklKTElFbExrY3ZtamdWNEpRUG5lNGd2VVZZdHVIUHp3eU1Wc0RzenQ0YQ?oc=5",
+          "date": "2026-11-20T19:37:31+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "156",
+      "name": "China",
+      "benchmark": "Shanghai Composite",
+      "zone": "Asia/Shanghai",
+      "source": "https://finance.yahoo.com/quote/000001.SS/history/",
+      "history": [
+        {
+          "date": "2026-10-21",
+          "value": 3713.028076171875
+        },
+        {
+          "date": "2026-10-22",
+          "value": 3658.02587890625
+        },
+        {
+          "date": "2026-10-23",
+          "value": 3690.47509765625
+        },
+        {
+          "date": "2026-10-26",
+          "value": 3697.52001953125
+        },
+        {
+          "date": "2026-10-27",
+          "value": 3648.301025390625
+        },
+        {
+          "date": "2026-10-28",
+          "value": 3681.468994140625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 3651.43408203125
+        },
+        {
+          "date": "2026-10-30",
+          "value": 3599.01708984375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 3638.031005859375
+        },
+        {
+          "date": "2026-11-03",
+          "value": 3608.097900390625
+        },
+        {
+          "date": "2026-11-04",
+          "value": 3686.173095703125
+        },
+        {
+          "date": "2026-11-05",
+          "value": 3689.910888671875
+        },
+        {
+          "date": "2026-11-06",
+          "value": 3649.177001953125
+        },
+        {
+          "date": "2026-11-09",
+          "value": 3660.7919921875
+        },
+        {
+          "date": "2026-11-10",
+          "value": 3663.722900390625
+        },
+        {
+          "date": "2026-11-11",
+          "value": 3680.64306640625
+        },
+        {
+          "date": "2026-11-12",
+          "value": 3655.830078125
+        },
+        {
+          "date": "2026-11-13",
+          "value": 3634.35302734375
+        },
+        {
+          "date": "2026-11-16",
+          "value": 3602.570068359375
+        },
+        {
+          "date": "2026-11-17",
+          "value": 3584.5791015625
+        },
+        {
+          "date": "2026-11-18",
+          "value": 3587.83203125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 3577.616943359375
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "Hong Kong Stocks Hit 19-Month Low as Anthropic IPO Fails to Dispel AI Jitters",
+          "publisher": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8xZWdJWnNzakt3a0x6QkUxVkZwMDdYcWk0TUptRlNaNmdjcmdFVHYwRjFWY21uakxHYnctMWxJZ1ozZE9wNW9PQ3pDSXJDa0tIYjRHV0l0cGJWZnVfeTR4RjVfMy1ld1ZlMWtxMVZUN3dqRmZxZ2c?oc=5",
+          "date": "2026-11-20T19:11:40+00:00"
+        },
+        {
+          "title": "SSE Composite Today: Shanghai Falls to 3,634.35 as AI Hardware Slumps and ChiNext Drops 3.32% Amid Nvidia's Turmoil",
+          "publisher": "BBN Times",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVTVpd3dSMkV3Nm9uT2d3SkhmVzFrdVdfNHROaUNRcFlUT01PbERnbEtIbHJpRXhVWmhWU3FQR2dCeXZxZFZpNXppeXdKaGxoVy1SaUwwWmFyaVhkbnZKSEZHWjZPZTljVURnb1g3c0FIZkZNYW5QRmlPeC00UE82N0tZTEdqWjBGRzBEUlZrV0V5WmFXWlpaZlQySVUxR3gyQnBWUkdmS1ByWEdjQlpnMDFxNmdNcWtMMGxtTjhyUjNlZVVMOHVIbHV4ZzJRZVBZaUl5Q1dfdTByRUc2eVk4NEFXZWRlcmxs?oc=5",
+          "date": "2026-11-20T17:06:39+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "392",
+      "name": "Japan",
+      "benchmark": "Nikkei 225",
+      "zone": "Asia/Tokyo",
+      "source": "https://finance.yahoo.com/quote/%5EN225/history/",
+      "history": [
+        {
+          "date": "2026-10-20",
+          "value": 64075.421875
+        },
+        {
+          "date": "2026-10-21",
+          "value": 64621.23828125
+        },
+        {
+          "date": "2026-10-22",
+          "value": 62907.83984375
+        },
+        {
+          "date": "2026-10-23",
+          "value": 62693.16015625
+        },
+        {
+          "date": "2026-10-26",
+          "value": 62189.6484375
+        },
+        {
+          "date": "2026-10-27",
+          "value": 63268.37109375
+        },
+        {
+          "date": "2026-10-28",
+          "value": 63954.19140625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 64659.46875
+        },
+        {
+          "date": "2026-10-30",
+          "value": 63290.109375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 63081.859375
+        },
+        {
+          "date": "2026-11-04",
+          "value": 62188.62890625
+        },
+        {
+          "date": "2026-11-05",
+          "value": 61077.8984375
+        },
+        {
+          "date": "2026-11-06",
+          "value": 57434.76953125
+        },
+        {
+          "date": "2026-11-09",
+          "value": 58775.5
+        },
+        {
+          "date": "2026-11-10",
+          "value": 60459.578125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 61248.58984375
+        },
+        {
+          "date": "2026-11-12",
+          "value": 60819.359375
+        },
+        {
+          "date": "2026-11-13",
+          "value": 61142.3515625
+        },
+        {
+          "date": "2026-11-16",
+          "value": 59662.01953125
+        },
+        {
+          "date": "2026-11-17",
+          "value": 58860.4296875
+        },
+        {
+          "date": "2026-11-18",
+          "value": 59024.28125
+        },
+        {
+          "date": "2026-11-19",
+          "value": 59444.2109375
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "Nikkei 225 drops 4.5%, SoftBank plunges 15% ami...",
+          "publisher": "Pluang",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWWk1Wlphb0VXc1haNm1zRVpTeTRXWXR2SW5rc1gtQTF4VmlnZ2xwQ1V5MGpTVENSVlQ2TV9CblhhazlNV1Vsbmt5ZXJoTlAyVnlEQ0RsYXFZbDg0My1XTHMxOHNxdkpYU1FUc0FseEg5ZEdaZHF5a29Za0t2MERqSFVnWkZQalRPOC1YeG41TElDT1VWYmJ3bg?oc=5",
+          "date": "2026-11-20T15:21:57+00:00"
+        },
+        {
+          "title": "Dow Futures Today: Stock Futures Fall as Nikkei 225 Crashes 5% Amid AI Sell-Off",
+          "publisher": "Coinpedia",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcnVUb2pOQ0tQMktzSERFcXA4c2VBV1JQSUgyakVoVDd0WTBnRXVLYXhnQTNZTXI5R19kWjBEV2hWUk1kR1A1MF9jTmlsRlczQmJDUUZXQi15aThZUGZQblZKbzNRdDdMaXlkZzNuUWExaktTY0t1NkpEdV9oYnRKOGRJMXFSQ0JFRXVGc2trNkdBVjlNTGNTOVdpZkRqWWxLc3BlRnQ0bGlmb2tiX3QtSWtHQmM2WmtWR3fSAb8BQVVfeXFMUG9sQnJHdHZRSGh1SzhuUGZ3bGl6c1BpMkdKSEpQN3hJcE5iaGJUWkxfYmIzRWt5c05KaU10Y2tOc0hLU0ZkNGNjWWQ1Si1Vbk45NmNjNVhld2dHYWFrOUhmRXpQWDk0amRXWTZIendVSXUzeUpfLW1BREFCUjg5QV9NQW9yZHkxdnRnajN2WENjV2lMbmFTTVJDaGNtR2p3TXFZdE9ldHpkeDZkU2t1QXEwM19hamd1Wmkyd3BQR1E?oc=5",
+          "date": "2026-11-20T13:33:32+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "410",
+      "name": "South Korea",
+      "benchmark": "KOSPI",
+      "zone": "Asia/Seoul",
+      "source": "https://finance.yahoo.com/quote/%5EKS11/history/",
+      "history": [
+        {
+          "date": "2026-10-21",
+          "value": 5735.66015625
+        },
+        {
+          "date": "2026-10-22",
+          "value": 5533.77001953125
+        },
+        {
+          "date": "2026-10-23",
+          "value": 5550.2998046875
+        },
+        {
+          "date": "2026-10-26",
+          "value": 5469.47021484375
+        },
+        {
+          "date": "2026-10-27",
+          "value": 5638.33984375
+        },
+        {
+          "date": "2026-10-28",
+          "value": 6012.43994140625
+        },
+        {
+          "date": "2026-10-29",
+          "value": 5937.66015625
+        },
+        {
+          "date": "2026-10-30",
+          "value": 5730.740234375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 5859.080078125
+        },
+        {
+          "date": "2026-11-03",
+          "value": 5648.7900390625
+        },
+        {
+          "date": "2026-11-04",
+          "value": 5683.7998046875
+        },
+        {
+          "date": "2026-11-05",
+          "value": 5383.7998046875
+        },
+        {
+          "date": "2026-11-06",
+          "value": 5059.68994140625
+        },
+        {
+          "date": "2026-11-09",
+          "value": 5018.85009765625
+        },
+        {
+          "date": "2026-11-10",
+          "value": 5239.1298828125
+        },
+        {
+          "date": "2026-11-11",
+          "value": 5375.35986328125
+        },
+        {
+          "date": "2026-11-12",
+          "value": 5342.72998046875
+        },
+        {
+          "date": "2026-11-13",
+          "value": 5290.52978515625
+        },
+        {
+          "date": "2026-11-16",
+          "value": 5100.5
+        },
+        {
+          "date": "2026-11-17",
+          "value": 4968.47998046875
+        },
+        {
+          "date": "2026-11-18",
+          "value": 5067.43994140625
+        },
+        {
+          "date": "2026-11-19",
+          "value": 5137.89013671875
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "South Korea’s Stock Market Falls 5.2% After US Chip Selloff",
+          "publisher": "JournalArta",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZlY3cktOa2psQ1J2VXI5NjlmMnBFUUhqYmRiOEduV1RFRGhYNlZNLUFyb3J4blpMZ1pXeHVIY1ZRbllGdlMxbHp3bGZtYzF4MU1pNGRHWG1felVTMUVwd21haXNrN1Y2NkVybE9SSmVFQjlSbFhWdjYxMzRKcUdxS0ZOc3Y?oc=5",
+          "date": "2026-11-20T20:12:45+00:00"
+        },
+        {
+          "title": "“June Feels Like a Dream, Will a Rescue Team Come?”... A Sigh as the KOSPI Falls Below the 5,000 Mark Again [World of Retail Investors]",
+          "publisher": "파이낸셜뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45c2FHSE4yT2xWbW1leE54UXRoNzNjZ2l0eUpMbTd6c2tvSjdfd29fU0VpazZHTXROM1VlU3g5SDVMWnpnaE1tVnRBM0hXRVZxeURRdjdxX2s?oc=5",
+          "date": "2026-11-20T20:00:00+00:00"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "036",
+      "name": "Australia",
+      "benchmark": "S&P/ASX 200",
+      "zone": "Australia/Sydney",
+      "source": "https://finance.yahoo.com/quote/%5EAXJO/history/",
+      "history": [
+        {
+          "date": "2026-10-22",
+          "value": 8793.2001953125
+        },
+        {
+          "date": "2026-10-23",
+          "value": 8795.2001953125
+        },
+        {
+          "date": "2026-10-26",
+          "value": 8809.900390625
+        },
+        {
+          "date": "2026-10-27",
+          "value": 8850.099609375
+        },
+        {
+          "date": "2026-10-28",
+          "value": 8847.2998046875
+        },
+        {
+          "date": "2026-10-29",
+          "value": 8891.7998046875
+        },
+        {
+          "date": "2026-10-30",
+          "value": 8908.099609375
+        },
+        {
+          "date": "2026-11-02",
+          "value": 8856.5
+        },
+        {
+          "date": "2026-11-03",
+          "value": 8886.7998046875
+        },
+        {
+          "date": "2026-11-04",
+          "value": 8834.5
+        },
+        {
+          "date": "2026-11-05",
+          "value": 9065.099609375
+        },
+        {
+          "date": "2026-11-06",
+          "value": 9020.7998046875
+        },
+        {
+          "date": "2026-11-09",
+          "value": 9029.7001953125
+        },
+        {
+          "date": "2026-11-10",
+          "value": 9129.0
+        },
+        {
+          "date": "2026-11-11",
+          "value": 9153.2001953125
+        },
+        {
+          "date": "2026-11-12",
+          "value": 9146.7998046875
+        },
+        {
+          "date": "2026-11-13",
+          "value": 9082.2001953125
+        },
+        {
+          "date": "2026-11-16",
+          "value": 9044.7001953125
+        },
+        {
+          "date": "2026-11-17",
+          "value": 8883.2001953125
+        },
+        {
+          "date": "2026-11-18",
+          "value": 8821.7998046875
+        },
+        {
+          "date": "2026-11-19",
+          "value": 8730.400390625
+        },
+        {
+          "date": "2026-11-20",
+          "value": 8592.599609375
+        }
+      ],
+      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "news": [
+        {
+          "title": "3 most popular ASX ETFs for international investing as Aussie shares underperform",
+          "publisher": "The Motley Fool Australia",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOS2U5ZzZ3M2NFNjdkd1RCbjNVZUU3OFlfa2VuZXZDN0NuUUkxM1Q5UFE4LUFVaFF5Nm1xUWViMmRvcDJnbUltakJoNFctem1mRUNkekdlY1dDU1AxMXBwUXR0U1BIaUVYNWZFVEh2em9ucW94Ty1SVVl0TTNCYkxla2hTcUxnZTRWb2s4REZ1RW9SbTF6ZmZ6SThTYjd1Tnp6QnRrRmw5RE1DRUtWS1g5M1FIVUlvcW5V?oc=5",
+          "date": "2026-11-20T20:30:00+00:00"
+        },
+        {
+          "title": "Seven Straight Losses: How Bad Is the ASX 200 (ASX:XJO) Losing Streak?",
+          "publisher": "Kalkine Media",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRDg5cU1aMUx2cHhTOUtUVmVRejc4Y0ZPTC1PM0wtZzhjZ3dueGdLcUp3RzN6U3RDWmlqMFg3cDBnX3lEU3daQU9PT3dYVlB0MTlwZFdQQWtiNXpHSHh4X1d3R0hYRm9CbmY4Nll4Nl8xaS10OUVuRFhUMElOdktZa21DcU1SdjBiS29QN0kwbXVwVW5RNFN3YVNnV1dmam1EQTUxSmhzQ0pnZjBsYzhCSktfS0NFWHVQbG5j?oc=5",
+          "date": "2026-11-20T10:24:00+00:00"
+        }
+      ],
+      "status": "ok"
+    }
+  ]
+}
