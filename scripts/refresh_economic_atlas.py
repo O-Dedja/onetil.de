@@ -67,12 +67,12 @@ def bis(flow, now):
         with archive.open(name) as stream:
             reader = csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig"))
             fields = reader.fieldnames or []
-            print(flow, "columns", fields[:14], "last", fields[-2:], flush=True)
+            print("::notice::", flow, "columns", fields[:14], "last", fields[-2:], flush=True)
             values = {}
             ids = {row[0] for row in ECONOMIES}
             for i, row in enumerate(reader):
                 if i < 2:
-                    print(flow, "dimensions", [str(row[k])[:90] for k in fields[:10]], flush=True)
+                    print("::notice::", flow, "dimensions", [str(row[k])[:90] for k in fields[:10]], flush=True)
                 dims = {k.upper().split(":")[0].strip(): (v or "").split(":")[0].strip() for k,v in row.items() if k and not k[:1].isdigit()}
                 if dims.get("FREQ") != "M":
                     continue
