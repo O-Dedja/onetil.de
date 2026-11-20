@@ -107,7 +107,8 @@ try {
   await visit("/");
   await checkWidth();
   await screenshot("home-study-mobile.png");
-  await page.getByRole("link", { name: "Study", exact: true }).click();
+  await page.getByRole("link", { name: "Studies", exact: true }).click();
+  await page.getByRole("link", { name: "A shadow in daylight." }).click();
   await page.getByRole("heading", { level: 1, name: "A shadow in daylight." }).waitFor();
   assert.deepEqual(errors, [], "No hydration or browser errors");
   console.log("Eclipse browser checks passed: calculations, references, fitting, placebo, keyboard inspection, zoom, CSV, table, themes, mobile widths, and navigation.");

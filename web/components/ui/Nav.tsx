@@ -8,14 +8,17 @@ import styles from "./Nav.module.css";
 const LINKS = [
   { href: "/data", label: "Data" },
   { href: "/studies/forecast-comparison", label: "Forecast lab" },
-  { href: "/studies/eclipse", label: "Study" },
+  { href: "/studies", label: "Studies" },
   { href: "/notes", label: "Notes" },
   { href: "/colophon", label: "Colophon" },
 ];
 
 export function Nav() {
   const pathname=usePathname();
-  const current=(href:string)=>pathname===href||pathname.startsWith(href+'/');
+  const current = (href: string) => {
+    if (href === '/studies' && pathname.startsWith('/studies/forecast-comparison')) return false;
+    return pathname === href || pathname.startsWith(href + '/');
+  };
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
@@ -31,7 +34,7 @@ export function Nav() {
             <ul className={styles.links}>
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  {link.href === "/studies/eclipse" ? (
+                  {link.href === "/studies" ? (
                     // A document navigation also resets scroll reliably in the
                     // current Workers router when entering a long-form study.
                     <a href={link.href} aria-current={current(link.href)?'page':undefined}>{link.label}</a>
