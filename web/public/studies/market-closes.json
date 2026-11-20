@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-20T21:05:26.998054+00:00",
+  "checked": "2026-11-20T21:07:23.252867+00:00",
   "markets": [
     {
       "id": "840",
@@ -97,7 +97,7 @@
           "value": 7175.830078125
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "S&P 500 Is Set for Longest Losing Run Since 2020: Markets Wrap",
@@ -210,19 +210,19 @@
           "value": 34028.69921875
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
-          "title": "How Is Canadian Natural Resources Ltd. (TSX:CNQ) Positioned Amid Changing Signals Across the S&P/TSX Composite Index?",
-          "publisher": "Kalkine Media",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTE1iVWtaU05Jd2ZSN1dGUTNrZF9fUmtEb0dJeXZJUlRYYmhta19fekotVlBoWG5hcTFWb2lMak1KYk5CdllCZW1DWGxGaDBTODh3Z1ZXMGJkMzJqYWtlSWVmYXcyRW9pejlFNjEwTUY2NXVzbTY0b0FmdHV0S2xYZ21vNFVoTUR0aWpSUDlSVmNxNDhNN1phNlFzZ25iOTZscEZsZGNPTk05ZVZvQ1d0MUdQODl4dWgxUndRTjl6dGMxS18yZ28wY3VmZlRxQnlCSWpWcFhPbVRfNFlfWjd1QkNja0RKYlk?oc=5",
-          "date": "2026-11-20T18:42:00+00:00"
+          "title": "S&P/TSX composite down more than 350 points as tech and base metal stocks sink",
+          "publisher": "BNN Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRmZ2LXB6d20xUmMyTGhmTDNwWW5xU0NURGUtcnU2NVFUMC0xZVBrOTROSk9ZYlAzTHM2TmRBSzdrUng2OFdkVG1RbjJCZ29HOEU1MXFmaDBjWlVSSEthWGhCQ0tISGw4SkxIV0hueGx3SUM4UkpMRGF0VjFOWmRaeHVQc083MWgtMVhqMThLVFlDandfck13S25OajVXOG9uUG9wVVl5Q1VFWXN3U0h6SU1DbE03VXJDc290aVI3MXp3Zw?oc=5",
+          "date": "2026-11-20T16:53:28+00:00"
         },
         {
-          "title": "What Is Bringing Capital Power Corp (TSX:CPX) Into Focus Across the S&P/TSX Composite Index?",
-          "publisher": "Kalkine Media",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOR1NkME1ybVRkNGYydW1JaENvcThrSWt4NDR0N1NaN1JiTTlRMEVPREQ2eVBrMVdMa3NMYWxMVEpxa2xBYjZVOFpvblRFM0dYYTVZeUpjX01DdUx2cFQtZmhlLWNybXdGdnNzTnZCTUo5N0VYOTRMSFBUcFV5eGZHYTdZS2R0cjB4aFppVDVmT2lzVTNQaGNUQVVKWi1UUnZuVUNpXzdNd1otNTRaRkZvVENjaUluWDI0dHYxQ1pna2gtc2hEb1hVY0pB?oc=5",
-          "date": "2026-11-20T18:29:00+00:00"
+          "title": "S&P/TSX Composite: First Majestic Silver Corp. (TSX:AG) — Mid Cap Growth Stock in Focus as Investors Track the Next Catalyst",
+          "publisher": "kalkine.ca",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPa2g0RHNtVVpQRUhSMG5iOWtrdUUwQXduMS1BdGFXUlBwUWh4U2UxbWprV0ZBZDJMd0pHbWdEQm5Zcl9mbEVRZGVaS2F6cmRhZ3k3dXhZQ0NDaFJHVElTMmlvd2VZNVUzR2JmVHZWV0t5dnZMM21Mdi01dWFUcE5IZk0xV0IzMUZ4NjdMa3ZfUWYxZHkwZm5lY3JwODZjWWgzNlh1Ul84el95UnFGV0dkdW5pR0wtXzJpZVdXU3N1NzNmaWVPZ21XcWtQbGd5UjFGZGY3TzlrRzRNQ0k1Zm5CeURvN0xJdGNHeUtMaQ?oc=5",
+          "date": "2026-11-20T15:38:00+00:00"
         }
       ],
       "status": "ok"
@@ -323,7 +323,7 @@
           "value": 166376.0
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "Ibovespa Ends Thursday 0.74% Lower at 166,302 Points",
@@ -433,10 +433,10 @@
         },
         {
           "date": "2026-11-20",
-          "value": 68546.78125
+          "value": 68651.046875
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "Mexico shares lower at close of trade; S&P/BMV IPC down 0.61% By Investing.com",
@@ -549,7 +549,7 @@
           "value": 10346.33984375
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "FTSE 100 today: Stocks plunge to worst week since March on tech, metals rout",
@@ -662,7 +662,7 @@
           "value": 24802.779296875
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "European stocks end a bruising week. German DAX falls 7.29%.",
@@ -775,7 +775,7 @@
           "value": 7927.75
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "France stocks lower at close of trade; CAC 40 down 1.89%",
@@ -888,21 +888,8 @@
           "value": 96832.9765625
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
-      "news": [
-        {
-          "title": "South African casino sold for R81 million, and Anthropic mints thousands of new millionaires",
-          "publisher": "Daily Investor",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdTZZR3RJQzZXdzFwakF0dTM4cGdaamhvUlh1Z0lYZXljLXM3OFdIWE9iUTlOV2lsWnRBTElidnFIemdFMkVwTnB0Mmhrc2FrdkZKU2wxNVdISzlib2ZOY2FRY0VEdUlwUE1yU3NKbmRmNnR3ZDBpd0pQQ2VHWWhCZV9aZUVpeXlUcE5VTTR4cVZXbmtkODVKWXNrcHlka1hpUmlfS0pwN2xkTzRSdUdLakRPUkJZNWduZ3NPQjhtUlpldkZxMHVONW8yX1k5amlx?oc=5",
-          "date": "2026-11-20T07:30:00+00:00"
-        },
-        {
-          "title": "The R600 million plan to end billionaire Christo Wiese’s hold on Shoprite",
-          "publisher": "Daily Investor",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcURtLVRjOE9SVGoyVlFKM1VGLUNONU5FOUR6SVhRR21OeEJ3bjd5TVlfZDRvbXE5cjVBVlZKTDF0dUJZYVlhcmZsYXJnRmhEd2dlUXdrQ3F3ZGNqOU9yR0ZvU05palZBX1Bic3R1MUlOOXRFZ2xXelV4ZjNFNGlIQWJqUERmeWR3LWNfYU12M1FEUXhDdHhUTVl1XzRkNkdac2dNUTQ4Z1VlVUtsSjJ5MlhBOA?oc=5",
-          "date": "2026-11-19T15:37:08+00:00"
-        }
-      ],
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
+      "news": [],
       "status": "ok"
     },
     {
@@ -1001,19 +988,19 @@
           "value": 83021.75
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
-          "title": "The Stock Market Is Flashing a Warning Seen Just 6 Times in 156 Years, and History Is Clear What Comes Next for Stocks",
-          "publisher": "The Motley Fool",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPbGtiYnNjaE1YZjd2eDU4MHBKaTltdTBaeW9EenFON24zZW9FYnBwTUJCaURtajkwdzlLS0ljVE9EY09hMkc3QXBTYTV1UTdxTS1aRjVYZHpqcFBfWU9DVWR2QjZSdnRwNWhUN0xOOFQ4SUtyTU5FVWNxRWUxWmhKcmotNVMxYnNZdENGckkyQm5DZXpSZzRVSDFVZVhtUlhIS1ZoVnRkOWstaGJ5Y2dCbnQxSzA1NmNtalF6cmNxUl96eFpDY0F1RjRZLWQzYkwxVGtENGFkelUzUDlTRmRNZEpTMTAzZTBTVFQzWTJyVjlNdw?oc=5",
-          "date": "2026-11-20T19:43:48+00:00"
+          "title": "Why is the Stock Market Up Today? Sensex Soars Close to 700 Pts, Nifty Surpasses 25,700: Reasons for Market Rally",
+          "publisher": "Kotak Neo",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSFhuSkJiQ1p6aHRjNlNGeERnd1dVTlB1S1V3YTE1aDFLdjl0VHBSVkRneGdaVzUtVjZzSzRIVVB0OXhsVlFhbDY5dW54cTdjRTk2SlhJbUhYcDZtcDFobzNXZGl1S3FUMlFzZ2RmRmZKZjNhajRrUkdIV0ViNnI0Nw?oc=5",
+          "date": "2026-11-20T16:49:56+00:00"
         },
         {
-          "title": "U.S. stock market slumps amid rising tech and AI worries",
-          "publisher": "The Washington Post",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUmlPb2NNTTRIVWI5NXJFQUd2MXNkdkFtNzIxODZMZjdEbVFsUWQyWjRQT1AxMUE5YS1nRnZ6U21mN0J1V21IVFFRZEthZms4bkM0MDRNQlR6RkRtcUp2aUJqTnQ2YlloTU9ObkpmLUs1NWgyUXpubUxndklKTElFbExrY3ZtamdWNEpRUG5lNGd2VVZZdHVIUHp3eU1Wc0RzenQ0YQ?oc=5",
-          "date": "2026-11-20T19:37:31+00:00"
+          "title": "Closing Bell: Banking Stocks Drive Market Rally as Sensex Climbs 900 Points, Nifty 50 Reclaims 25,800 Mark",
+          "publisher": "Dalal Street Investment Journal",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQzRCdjQ3STg4UndzS1JnTks1NVduNWVaTjk0WGFndjlmMFROTWlqZ0JBTGlGd0NfcW0zMGhETjhydTNEZVZXbG5rYy1wRV9TNUpCOFJ5VFZTZ3NKNk1yQjFBY2pveGxzMllIc0dvXzFBSXpYbXBnTjJPZXZkeFVCeGpSUFh4VkxDRExQbHdkMUg3QXAxVy1jSE1tejUzOVBMSFg5Y3ZOLTRucWQxVmlVQzdpX2ctVW5rRmF2S3pmaHFhOWRIZWlFWXB5WkJVMzl4Skd5M1BIVFpxNU8wNTZIdEtRT28wcmM?oc=5",
+          "date": "2026-11-20T16:20:57+00:00"
         }
       ],
       "status": "ok"
@@ -1114,19 +1101,19 @@
           "value": 3577.616943359375
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
-        {
-          "title": "Hong Kong Stocks Hit 19-Month Low as Anthropic IPO Fails to Dispel AI Jitters",
-          "publisher": "BigGo Finance",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8xZWdJWnNzakt3a0x6QkUxVkZwMDdYcWk0TUptRlNaNmdjcmdFVHYwRjFWY21uakxHYnctMWxJZ1ozZE9wNW9PQ3pDSXJDa0tIYjRHV0l0cGJWZnVfeTR4RjVfMy1ld1ZlMWtxMVZUN3dqRmZxZ2c?oc=5",
-          "date": "2026-11-20T19:11:40+00:00"
-        },
         {
           "title": "SSE Composite Today: Shanghai Falls to 3,634.35 as AI Hardware Slumps and ChiNext Drops 3.32% Amid Nvidia's Turmoil",
           "publisher": "BBN Times",
           "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVTVpd3dSMkV3Nm9uT2d3SkhmVzFrdVdfNHROaUNRcFlUT01PbERnbEtIbHJpRXhVWmhWU3FQR2dCeXZxZFZpNXppeXdKaGxoVy1SaUwwWmFyaVhkbnZKSEZHWjZPZTljVURnb1g3c0FIZkZNYW5QRmlPeC00UE82N0tZTEdqWjBGRzBEUlZrV0V5WmFXWlpaZlQySVUxR3gyQnBWUkdmS1ByWEdjQlpnMDFxNmdNcWtMMGxtTjhyUjNlZVVMOHVIbHV4ZzJRZVBZaUl5Q1dfdTByRUc2eVk4NEFXZWRlcmxs?oc=5",
           "date": "2026-11-20T17:06:39+00:00"
+        },
+        {
+          "title": "Shanghai Composite Slumps 1.23% as Technology Shares Lead Decline",
+          "publisher": "ad-hoc-news.de",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPc3A0ZDJhU2ZURGczZ2FfX00zWVIxcDRqX3VfWmJLQzM0Zm5xM2VlRjhxclA1QTYtNEZ1MldLRnR2di1oMlBFX0wzQjJkc3l1a3o3enJKVVMzaVdZNVR6aGJZMHhSQkFQa2kxMi1pcHJfRFpkS0pZeV9lMGtXVUljRHhxaTR6M1dlZVBNV2xtZmhxdDk1Xzhfb01nQThDem4yMW9hRkk0dFR5di1mbDNyUDdadFRhVU9tSjhhaFZDQjJfeG5D?oc=5",
+          "date": "2026-11-20T12:23:41+00:00"
         }
       ],
       "status": "ok"
@@ -1227,19 +1214,19 @@
           "value": 59444.2109375
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
-        {
-          "title": "Nikkei 225 drops 4.5%, SoftBank plunges 15% ami...",
-          "publisher": "Pluang",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNWWk1Wlphb0VXc1haNm1zRVpTeTRXWXR2SW5rc1gtQTF4VmlnZ2xwQ1V5MGpTVENSVlQ2TV9CblhhazlNV1Vsbmt5ZXJoTlAyVnlEQ0RsYXFZbDg0My1XTHMxOHNxdkpYU1FUc0FseEg5ZEdaZHF5a29Za0t2MERqSFVnWkZQalRPOC1YeG41TElDT1VWYmJ3bg?oc=5",
-          "date": "2026-11-20T15:21:57+00:00"
-        },
         {
           "title": "Dow Futures Today: Stock Futures Fall as Nikkei 225 Crashes 5% Amid AI Sell-Off",
           "publisher": "Coinpedia",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcnVUb2pOQ0tQMktzSERFcXA4c2VBV1JQSUgyakVoVDd0WTBnRXVLYXhnQTNZTXI5R19kWjBEV2hWUk1kR1A1MF9jTmlsRlczQmJDUUZXQi15aThZUGZQblZKbzNRdDdMaXlkZzNuUWExaktTY0t1NkpEdV9oYnRKOGRJMXFSQ0JFRXVGc2trNkdBVjlNTGNTOVdpZkRqWWxLc3BlRnQ0bGlmb2tiX3QtSWtHQmM2WmtWR3fSAb8BQVVfeXFMUG9sQnJHdHZRSGh1SzhuUGZ3bGl6c1BpMkdKSEpQN3hJcE5iaGJUWkxfYmIzRWt5c05KaU10Y2tOc0hLU0ZkNGNjWWQ1Si1Vbk45NmNjNVhld2dHYWFrOUhmRXpQWDk0amRXWTZIendVSXUzeUpfLW1BREFCUjg5QV9NQW9yZHkxdnRnajN2WENjV2lMbmFTTVJDaGNtR2p3TXFZdE9ldHpkeDZkU2t1QXEwM19hamd1Wmkyd3BQR1E?oc=5",
           "date": "2026-11-20T13:33:32+00:00"
+        },
+        {
+          "title": "Sensex-Nifty vs Kospi, Nikkei 225, Hang Seng: Why Is India Defying Global Stock Market Weakness? 5 Reasons",
+          "publisher": "Goodreturns",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOS2kxUUZfdXpLSURTVEdzVnkxVXE1cGp3aEZQZl9STXBTQU1vQk5XY0dSYTVycEt6NWdxcWoxamoxV0ZLQkhJek01cTFLQ3VoWmFfdFgxYnJtdVJ3OTVOcG02WUlFdlYxblVsX3RmcXlsam9FSG5SWWVuT2lFZ2huSEdUNzdSUlZYYThUM2hmc1Vnbk9ONXk2aGQtR1o3U1pUalB6bTh1MWlWTGpSRVZ6UHVOSzIwTFRxalAwTXQzTkVXcDRVZ3dXYTJtUER5R0NqTW4wdmROSmJDZWY2?oc=5",
+          "date": "2026-11-20T12:21:11+00:00"
         }
       ],
       "status": "ok"
@@ -1340,7 +1327,7 @@
           "value": 5137.89013671875
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "South Korea’s Stock Market Falls 5.2% After US Chip Selloff",
@@ -1453,7 +1440,7 @@
           "value": 8592.599609375
         }
       ],
-      "retrieved": "2026-11-20T21:05:26.998054+00:00",
+      "retrieved": "2026-11-20T21:07:23.252867+00:00",
       "news": [
         {
           "title": "3 most popular ASX ETFs for international investing as Aussie shares underperform",
