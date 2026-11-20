@@ -64,7 +64,26 @@ def closes(chart, symbol, zone, now):
     return [{"date": d, "value": history[d]} for d in sorted(history)[-22:]]
 
 
-def headlines(rss, now):
+# Google News may match a term only in the article body. Require a visible
+# market reference in the headline before placing it next to a benchmark.
+NEWS_TERMS = {
+    "840": r"S&P.{0,2}500|Wall Street|U\.S\. stocks",
+    "124": r"TSX|Canadian (?:shares|stocks|market)",
+    "076": r"Ibovespa|Bovespa|Brazil(?:ian)? (?:shares|stocks|market)",
+    "484": r"BMV|Mexic(?:o|an) (?:shares|stocks|market)",
+    "826": r"FTSE|UK stocks|UK shares",
+    "276": r"\bDAX\b|German (?:shares|stocks|market)",
+    "250": r"CAC.{0,2}40|French (?:shares|stocks|market)",
+    "710": r"\bJSE\b|South African (?:shares|stocks|market)",
+    "356": r"Sensex|Nifty|Indian (?:shares|stocks|market)",
+    "156": r"Shanghai|SSE Composite|China(?:'s)? (?:shares|stocks|market)",
+    "392": r"Nikkei|Japanese (?:shares|stocks|market)",
+    "410": r"KOSPI|Korea.{0,8}(?:stock|share|market)",
+    "036": r"\bASX\b|Australian (?:shares|stocks|market)",
+}
+
+
+def headlines(rss, now, market_id):
     items = []
     seen = set()
     for item in ET.fromstring(rss).findall("./channel/item"):
@@ -81,11 +100,20 @@ def headlines(rss, now):
         if url.scheme != "https" or url.netloc != "news.google.com":
             continue
         title = re.sub(r"<[^>]+>", "", title.removesuffix(" - " + publisher)).strip()
-        if not title or title.casefold() in seen:
+        if not re.search(NEWS_TERMS[market_id], title, re.I) or title.casefold() in seen:
             continue
         seen.add(title.casefold())
         items.append({"title": title, "publisher": publisher, "url": link, "date": published.isoformat()})
-    return sorted(items, key=lambda h: h["date"], reverse=True)[:2]
+    result = []
+    publishers = set()
+    for item in sorted(items, key=lambda h: h["date"], reverse=True):
+        publisher = item["publisher"].casefold()
+        if publisher not in publishers:
+            result.append(item)
+            publishers.add(publisher)
+        if len(result) == 2:
+            break
+    return result
 
 
 def main():
@@ -111,7 +139,7 @@ def main():
             print(f"::warning::{name} price: {exc}", flush=True)
         try:
             params = urlencode({"q": query + " when:5d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
-            row["news"] = headlines(fetch("https://news.google.com/rss/search?" + params), now)
+            row["news"] = headlines(fetch("https://news.google.com/rss/search?" + params), now, id_)
         except Exception as exc:
             print(f"::warning::{name} news: {exc}", flush=True)
             row["news"] = [h for h in archived.get("news", []) if datetime.fromisoformat(h["date"]) >= now - timedelta(days=5)]
