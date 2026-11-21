@@ -7,7 +7,7 @@ on:
   # The refresh job commits with GITHUB_TOKEN. Such commits do not trigger
   # another Actions push workflow, so listen to its completion explicitly.
   workflow_run:
-    workflows: ["Refresh data", "Compute forecasts", "Forecast comparison", "World market closes", "Economic atlas"]
+    workflows: ["Refresh data", "Compute forecasts", "Forecast comparison"]
     types: [completed]
     branches: [master]
   workflow_dispatch:

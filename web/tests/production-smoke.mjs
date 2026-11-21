@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/stained-glass", "/studies/market-globe", "/studies/economic-atlas", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/stained-glass", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -252,21 +252,19 @@ test('retired Fraser lab is removed from routes, assets and discovery',async()=>
   for(const path of ['/sitemap.xml','/studies/forecast-comparison']) assert.doesNotMatch(await (await fetch(new URL(path,base))).text(),/forecast-comparison\/fraser/);
 });
 
-test("economic atlas exposes monthly and annual observations through the public snapshot", async () => {
-  const response = await fetch(new URL("/studies/economic-indicators.json", base));
-  assert.equal(response.status, 200);
-  const snapshot = await response.json();
-  assert.equal(snapshot.economies.length, 32);
-  for (const indicator of ["prices", "rates", "growth", "jobs"]) {
-    const release = snapshot.indicators[indicator];
-    assert.ok(release?.checked);
-    assert.ok(Object.keys(release.series).length >= 16);
-    const period = ["prices", "rates"].includes(indicator) ? /^\d{4}-\d{2}$/ : /^\d{4}$/;
-    for (const readings of Object.values(release.series)) {
-      for (const [key, value] of Object.entries(readings)) {
-        assert.match(key, period);
-        assert.ok(Number.isFinite(value));
-      }
-    }
+test("retired studies and downloads are gone from production and discovery", async () => {
+  const removed = ["/studies/economic-atlas", "/studies/market-globe",
+    "/studies/economic-indicators.json", "/studies/market-closes.json"];
+  for (const path of removed) {
+    const response = await fetch(new URL(path, base));
+    assert.equal(response.status, 404, path);
+  }
+  for (const path of ["/", "/studies", "/sitemap.xml"]) {
+    const response = await fetch(new URL(path, base));
+    assert.equal(response.status, 200, path);
+    const content = await response.text();
+    for (const retired of removed) assert.ok(!content.includes(retired), `${path} links to ${retired}`);
+    assert.ok(content.includes("/studies/eclipse"));
+    assert.ok(content.includes("/studies/stained-glass"));
   }
 });
