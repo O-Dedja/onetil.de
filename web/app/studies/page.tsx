@@ -11,6 +11,11 @@ export default function Studies() {
   return <section className={styles.page}>
     <h1>Studies</h1>
     <article>
+      <p className="eyebrow">Macroeconomics</p>
+      <h2><Link href="/studies/economic-atlas">The economic atlas.</Link></h2>
+      <p>Compare inflation, GDP growth, unemployment and central bank rates across economies and over time.</p>
+    </article>
+    <article>
       <p className="eyebrow">Equity markets · Closing sessions</p>
       <h2><Link href="/studies/market-globe">The market globe.</Link></h2>
       <p>Turn the globe to compare local equity benchmarks and read the reporting from each market.</p>

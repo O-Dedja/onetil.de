@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/stained-glass", "/studies/market-globe", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/stained-glass", "/studies/market-globe", "/studies/economic-atlas", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -250,4 +250,23 @@ for (const id of ['stackoverflow','arctic-ice','hong-kong','nyc-noise','wikipedi
 test('retired Fraser lab is removed from routes, assets and discovery',async()=>{
   for(const path of ['/studies/forecast-comparison/fraser','/studies/forecast-fraser.json','/studies/forecast-fraser-status.json']) assert.equal((await fetch(new URL(path,base))).status,404);
   for(const path of ['/sitemap.xml','/studies/forecast-comparison']) assert.doesNotMatch(await (await fetch(new URL(path,base))).text(),/forecast-comparison\/fraser/);
+});
+
+test("economic atlas exposes monthly and annual observations through the public snapshot", async () => {
+  const response = await fetch(new URL("/studies/economic-indicators.json", base));
+  assert.equal(response.status, 200);
+  const snapshot = await response.json();
+  assert.equal(snapshot.economies.length, 32);
+  for (const indicator of ["prices", "rates", "growth", "jobs"]) {
+    const release = snapshot.indicators[indicator];
+    assert.ok(release?.checked);
+    assert.ok(Object.keys(release.series).length >= 16);
+    const period = ["prices", "rates"].includes(indicator) ? /^\d{4}-\d{2}$/ : /^\d{4}$/;
+    for (const readings of Object.values(release.series)) {
+      for (const [key, value] of Object.entries(readings)) {
+        assert.match(key, period);
+        assert.ok(Number.isFinite(value));
+      }
+    }
+  }
 });
