@@ -66,20 +66,15 @@ def bis(flow, now):
         name = next(n for n in archive.namelist() if n.lower().endswith(".csv"))
         with archive.open(name) as stream:
             reader = csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig"))
-            fields = reader.fieldnames or []
-            print("::notice::", flow, "columns", fields[:14], "last", fields[-2:], flush=True)
             values = {}
             ids = {row[0] for row in ECONOMIES}
-            for i, row in enumerate(reader):
-                if i < 2:
-                    print("::notice::", flow, "dimensions", [str(row[k])[:90] for k in fields[:10]], flush=True)
-                dims = {k.upper().split(":")[0].strip(): (v or "").split(":")[0].strip() for k,v in row.items() if k and not k[:1].isdigit()}
-                if dims.get("FREQUENCY", dims.get("FREQ")) != "M":
+            for row in reader:
+                if row["FREQ"] != "M":
                     continue
-                region = dims.get("REFERENCE AREA", dims.get("REF_AREA"))
+                region = row["REF_AREA"]
                 if region not in ids and region != "XM":
                     continue
-                if flow == "WS_LONG_CPI" and dims.get("UNIT OF MEASURE", dims.get("UNIT_MEASURE")) != "771":
+                if flow == "WS_LONG_CPI" and row["UNIT_MEASURE"] != "771":
                     continue
                 series = {}
                 for period, value in row.items():
