@@ -1,5 +1,6 @@
 'use client';
 
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CENTER, DIRECTIONS, INITIAL_FRAME, edgeAngles, exitAngle, frameArc, initialBatch, moveTo, sampleWalk, warmArcs, warmExitTotal, type Point } from '@/lib/stained-glass';
 import { GlassPane } from './GlassPane';
@@ -129,7 +130,7 @@ export function GlassExperiment({ children }: { children: ReactNode }) {
         <div className={styles.rule}/>
         <p className="eyebrow">Temperature at the probe</p>
         <output className={styles.result} data-testid="glass-estimate">{degrees(40 * p)}</output>
-        <p className={styles.interval}>95% sampling interval <strong>{interval}</strong></p>
+        <p className={styles.interval}><ConceptTerm id="sampling-interval">95% sampling interval</ConceptTerm> <strong>{interval}</strong></p>
         <p className={styles.walkCount}><strong data-testid="walk-count">{format.format(n)}</strong> completed walks</p>
         <div className={styles.bar} aria-hidden="true"><span style={{ width: (100 * p) + '%' }}/></div>
         <div className={styles.hits}><span>{format.format(hits)} warm exits</span><span>{format.format(n - hits)} cool</span></div>

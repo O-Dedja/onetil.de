@@ -1,5 +1,6 @@
 "use client";
 
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { clock, compareEclipse, eclipseCsv, type EclipseStudy, type Reference } from "@/lib/eclipse";
 import styles from "./EclipseExplorer.module.css";
@@ -89,7 +90,7 @@ export function EclipseExplorer({ study }: { study: EclipseStudy }) {
         <span>09:00–12:00 · {dayName(result.target)} 2015</span>
       </div>
       <dl className={styles.results} aria-label="Comparison results">
-        <div><dt>Estimated energy shortfall</dt><dd><span className={styles.resultValue} data-testid="energy">{number(result.deficitEnergy)}</span> <span>Wh/m²</span><small>Relative to the chosen reference</small></dd></div>
+        <div><dt><ConceptTerm id="energy-shortfall"/></dt><dd><span className={styles.resultValue} data-testid="energy">{number(result.deficitEnergy)}</span> <span>Wh/m²</span><small>Relative to the chosen <ConceptTerm id="comparison-reference">reference</ConceptTerm></small></dd></div>
         <div><dt>Share of comparison energy</dt><dd><span className={styles.resultValue} data-testid="percent">{result.percent === null ? "—" : number(result.percent, 1)}</span><span>%</span><small>Across the analysis window</small></dd></div>
 
       </dl>

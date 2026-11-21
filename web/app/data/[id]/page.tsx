@@ -1,3 +1,4 @@
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TimeSeriesChart } from "@/components/charts/TimeSeriesChart";
@@ -233,10 +234,10 @@ function CalibrationNote({
     <div className={`${styles.calibration} ${statusClass}`}>
       <span className={styles.calibIcon}>ℹ</span>
       <p className={styles.calibText}>
-        This prediction interval covered <strong>{pct(coverage)}</strong> of held-out
+        This <ConceptTerm id="prediction-interval">prediction interval</ConceptTerm> covered <strong>{pct(coverage)}</strong> of held-out
         points against a nominal <strong>{pct(nominal)}</strong> target: {reading}.
         This single holdout is limited evidence, not a guarantee of future calibration.
-        MASE compares error to an in-sample naive error scale; it is not a head-to-head forecast test.
+        <ConceptTerm id="mase">MASE</ConceptTerm> compares error to an in-sample naive error scale; it is not a head-to-head forecast test.
       </p>
     </div>
   );

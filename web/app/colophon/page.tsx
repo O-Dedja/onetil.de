@@ -1,3 +1,4 @@
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -69,8 +70,8 @@ export default function Colophon() {
         </p>
         <p>
           Solid lines mark source observations. Dashed lines mark model projections.
-          Shaded bands show the model’s stated prediction interval, rather than a
-          guarantee of future outcomes. Backtests report <em>interval coverage</em>: the
+          Shaded bands show the model’s stated <ConceptTerm id="prediction-interval">prediction interval</ConceptTerm>.
+          <ConceptTerm id="backtest">Backtests</ConceptTerm> report <ConceptTerm id="coverage">interval coverage</ConceptTerm>, the
           share of held-out observations inside that interval. A nominal 80% target and
           measured coverage are different quantities, and a short holdout cannot prove
           long-run calibration.

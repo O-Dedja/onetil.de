@@ -7,7 +7,7 @@ tags: ["econometrics", "information theory", "philosophy of language"]
 
 ## The puzzle
 
-The NBER's Business Cycle Dating Committee does not define a recession as two
+The NBER's Business Cycle Dating Committee does not define a <ConceptTerm id="recession">recession</ConceptTerm> as two
 consecutive quarters of falling GDP. It never has. Instead it reads industrial
 production, real income, employment, and wholesale-retail sales alongside GDP,
 and asks a small committee of economists to render a judgment. This gets
@@ -20,7 +20,7 @@ everything to do with Claude Shannon.
 Say the economy's true state each month is a vector $X \in \mathbb{R}^n$ —
 growth in output, jobs, income, sales. A recession call is a function
 $Y = f(X) \in \{0, 1\}$: one bit. Compressing $n$ correlated numbers into one
-bit necessarily throws information away. Shannon's rate–distortion theory
+bit necessarily throws information away. Shannon's <ConceptTerm id="rate-distortion">rate–distortion theory</ConceptTerm>
 asks exactly how much you must throw away to hit a given rate:
 
 $$
@@ -69,7 +69,7 @@ vocabularies.
 
 This site scores its own forecasts the way a recession call would need to be
 scored to avoid the problem above: never with a single hit-or-miss bit. The
-[data](/data) pages report *coverage* — the share of held-out points actually
+[data](/data) pages report <ConceptTerm id="coverage" here="The note uses coverage as one way to keep uncertainty visible when scoring a forecast.">coverage</ConceptTerm> — the share of held-out points actually
 inside the stated interval — because collapsing "was the forecast good" to
 one bit is the same lossy operation just diagnosed. A forecast whose median misses an outcome can still give useful uncertainty
 information. Its nominal 80% interval should cover about eight out of ten

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/ui/Nav";
+import { ConceptGuide } from "@/components/ui/ConceptGuide";
 import { Footer } from "@/components/ui/Footer";
 
 // Fonts are vendored via @fontsource rather than next/font/google: the
@@ -52,9 +53,11 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        <ConceptGuide>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
+        </ConceptGuide>
       </body>
     </html>
   );

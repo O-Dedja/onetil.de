@@ -1,4 +1,5 @@
 "use client";
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import {useEffect,useState} from "react";
 import {hasLabModels} from "@/lib/lab-models";
 import {ForecastComparison,type Comparison} from "./ForecastComparison";
@@ -38,7 +39,7 @@ export function ForecastLabLoader({summary}:{summary:LabSummary}) {
   if (data) return <ForecastComparison data={data} artifactUrl={summary.artifactUrl}/>;
   return <section aria-label="Comparison data">
     <p>Last observation: {summary.lastObservation ?? "Pending"} · Units: {summary.source.units}</p>
-    <p>Chronos-2 · TimesFM 2.5 · Timestral 209M · AutoARIMA (fitted)</p>
+    <p><ConceptTerm id="chronos-2"/> · <ConceptTerm id="timesfm-2.5"/> · <ConceptTerm id="timestral"/> · <ConceptTerm id="autoarima"/> (fitted)</p>
     <p role="status">{error ? "Comparison data could not load. Retrying automatically." : summary.status==="pending" ? `Forecasts will appear after ${summary.minimumHistory??680} consecutive complete ${summary.frequency??"daily"} observations have been verified and all four models have finished. Source collection resumes automatically; see the publication status above.` : "Loading observed history and genuine model forecasts…"}</p>
     <a href={summary.artifactUrl} download>Download observations, forecasts &amp; provenance ↓</a>
   </section>;

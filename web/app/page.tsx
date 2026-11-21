@@ -1,3 +1,4 @@
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import Link from 'next/link';
 import observations from '@/.generated/observations.json';
 import {ObservationCard} from '@/components/ui/ObservationCard';
@@ -14,7 +15,7 @@ export default function Home() {
       <div>
         <p className="eyebrow">A public notebook of a changing world</p>
         <h1>A record of change.</h1>
-        <p className={styles.lead}>Observe the world. Forecast what comes next.<br className={styles.desktopBreak}/> Return to see what actually happened.</p>
+        <p className={styles.lead}>Observe the world. <ConceptTerm id="forecast">Forecast</ConceptTerm> what comes next.<br className={styles.desktopBreak}/> Return to see what actually happened.</p>
         <p className={styles.intro}>From Arctic ice to a city’s daily rhythms: original measurements, open sources, and predictions held against the record.</p>
         <div className={styles.actions}><Link href="/data" className={styles.primary}>Explore the data <span aria-hidden="true">→</span></Link><Link href="/studies/forecast-comparison">Enter the forecast lab <span aria-hidden="true">→</span></Link></div>
       </div>
@@ -28,10 +29,15 @@ export default function Home() {
       <div className={styles.sectionHeading}><div><p className="eyebrow">The observation register</p><h2 id="observations-heading">Different worlds. One record.</h2></div><Link href="/data">All {series.length} series <span aria-hidden="true">→</span></Link></div>
       <div className={styles.registerNote}><span>Recent observations · Solid lines show measured values</span><span>Hourly & daily records · Publication times vary</span></div>
       <div className={styles.grid}>{featured.map(s=><ObservationCard key={s.id} series={s}/>)}</div>
-      <p className={styles.dateNote}>The date belongs to the observation. A fresh source check can still return an older measurement. Delays and incomplete histories stay visible.</p>
+      <p className={styles.dateNote}>The date belongs to the observation. A source check can still return an older measurement because of <ConceptTerm id="publication-lag">publication lag</ConceptTerm>. Click a dotted term for its concept map.</p>
     </section>
     <section className={styles.explore} aria-label="Explore the notebook">
-      <Link href="/studies/forecast-comparison" className={styles.feature}><span className="eyebrow">Forecast laboratory · {forecasts} comparisons ready</span><h2>Four models.<br/>The same unknown.</h2><p>Compare Chronos-2, TimesFM, Timestral and AutoARIMA. Move through historical checkpoints; inspect their predictions, intervals and errors.</p><span className={styles.featureLink}>Compare the forecasts <span aria-hidden="true">→</span></span></Link>
+      <div className={styles.feature}>
+        <span className="eyebrow">Forecast laboratory · {forecasts} comparisons ready</span>
+        <h2>Four models.<br/>The same unknown.</h2>
+        <p>Compare <ConceptTerm id="chronos-2"/>, <ConceptTerm id="timesfm-2.5">TimesFM</ConceptTerm>, <ConceptTerm id="timestral">Timestral</ConceptTerm> and <ConceptTerm id="autoarima"/>. See what they predicted and how those predictions matched what happened.</p>
+        <Link href="/studies/forecast-comparison" className={styles.featureLink}>Compare the forecasts <span aria-hidden="true">→</span></Link>
+      </div>
       <div className={styles.sideFeatures}>
         <Link href="/studies/stained-glass" className={styles.feature}><span className="eyebrow">Monte Carlo study</span><h2>The temperature of a window.</h2><p>Move a probe through stained glass. Estimate its temperature one random walk at a time.</p><span className={styles.featureLink}>Run the experiment <span aria-hidden="true">→</span></span></Link>
         <a href="/studies/eclipse" className={styles.feature}><span className="eyebrow">Field study / 001</span><h2>A shadow in daylight.</h2><p>A solar eclipse and a rooftop instrument. Explore what changed, and what a comparison can tell us.</p><span className={styles.featureLink}>Explore the study <span aria-hidden="true">→</span></span></a>

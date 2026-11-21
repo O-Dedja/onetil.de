@@ -1,5 +1,7 @@
 "use client";
 
+import { isConceptId } from "@/lib/concepts";
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { scaleLinear, scaleUtc } from "d3-scale";
@@ -327,7 +329,11 @@ function PopulatedChart({ datasetId, initialForecast, observations, forecast: pu
       {!compact && <>
         <div className={styles.chartHeading}>
           <span className={styles.unit}>{unit}</span>
-          <span className={styles.model}>{result ? `${activeModel} · selected origin` : isPublished && forecast.length ? `${activeModel} · published` : "Choose an origin and run a forecast"}</span>
+          <span className={styles.model}>
+            {activeModel && (result || (isPublished && forecast.length > 0))
+              ? <>{isConceptId(activeModel) ? <ConceptTerm id={activeModel}/> : activeModel}{result ? " · selected origin" : " · published"}</>
+              : "Choose an origin and run a forecast"}
+          </span>
         </div>
         {datasetId && <section className={styles.experiment} aria-label="Forecast experiment">
           <div className={styles.experimentFields}>
@@ -346,7 +352,7 @@ function PopulatedChart({ datasetId, initialForecast, observations, forecast: pu
             <input aria-label="Forecast origin" type="range" min={minOriginIndex} max={lastIndex} value={selection.originIndex} aria-valuetext={formatDate.format(new Date(origin.date))} onChange={event => changeSelection({ originIndex: Number(event.target.value) })} />
           </label>
           <div className={styles.experimentNote}>
-            <p>Drag the vertical origin line or choose a date, then run a model. Only readings at or before that date enter the forecast; later observations stay visible for comparison.</p>
+            <p>Drag the vertical <ConceptTerm id="forecast-origin">origin</ConceptTerm> line or choose a date, then run a model. Only readings at or before that date enter the forecast; later observations stay visible for comparison.</p>
             <button type="button" className={styles.resetPublished} onClick={() => changeSelection({ model: defaultModel, originIndex: lastIndex, horizon: defaultHorizon })}>Reset to published view</button>
           </div>
           {forecastError && <p className={styles.forecastError} role="alert">{forecastError}</p>}
@@ -359,7 +365,12 @@ function PopulatedChart({ datasetId, initialForecast, observations, forecast: pu
             {!!result.training?.filledCount && <p>{result.training.filledCount} calendar gaps were filled for model input only.</p>}
             {result.comparison?.count ? <>
               <p>Compared with {result.comparison.count} later observed values. These scores belong to this selected origin, not the published backtest.</p>
-              <dl>{result.evaluation?.filter(metric => Number.isFinite(metric.value)).map(metric => <div key={metric.metric}><dt>{metric.metric.toUpperCase()}</dt><dd>{metric.metric.toLowerCase() === "coverage" ? `${formatNumber.format(metric.value * 100)}%` : formatNumber.format(metric.value)}</dd></div>)}</dl>
+              <dl>{result.evaluation?.filter(metric => Number.isFinite(metric.value)).map(metric => {
+              const id = metric.metric.toLowerCase();
+              return <div key={metric.metric}><dt>{isConceptId(id)
+                ? <ConceptTerm id={id}>{metric.metric.toUpperCase()}</ConceptTerm>
+                : metric.metric.toUpperCase()}</dt><dd>{metric.metric.toLowerCase() === "coverage" ? `${formatNumber.format(metric.value * 100)}%` : formatNumber.format(metric.value)}</dd></div>;
+            })}</dl>
             </> : <p>No later observations overlap this forecast yet; it has no empirical score.</p>}
           </div>}
         </section>}

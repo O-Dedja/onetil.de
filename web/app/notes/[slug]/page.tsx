@@ -1,3 +1,4 @@
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getNote, listNoteSlugs } from "@/lib/mdx";
@@ -56,7 +57,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         )}
       </header>
       <div className="prose">
-        <Content />
+        <Content components={{ ConceptTerm }} />
       </div>
     </article>
   );

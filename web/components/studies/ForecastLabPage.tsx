@@ -1,3 +1,4 @@
+import { ConceptTerm } from "@/components/ui/ConceptGuide";
 import Link from "next/link";
 import { ForecastLabLoader, type LabSummary } from "./ForecastLabLoader";
 import catalog from "../../../data/forecast-labs.json";
@@ -18,9 +19,9 @@ export function ForecastLabPage({series,comparison}:{series:keyof typeof TEXT;co
     <PublicationNotice initial={comparison.publication} artifactUrl={comparison.artifactUrl}/>
     <ForecastLabLoader key={series} summary={comparison}/>
     <details className={styles.method}><summary>How the comparison stays fair</summary><div className={styles.grid}>
-      <div><h3>Same cutoff</h3><p>All models receive the same 512 {hourly?"hourly":"daily"} observations and predict the next {text.horizon} {hourly?"hours":"days"}. Six non-overlapping historical windows are scored on identical observed dates; the latest origin remains unscored. AutoARIMA selects and fits its order using only that training prefix. No future covariates or imputed observations enter any model.</p></div>
-      <div><h3>Honest uncertainty</h3><p>MAE scores the median. MASE uses training-only {scale}. Mean pinball loss scores q10, q50 and q90 together. Coverage and interval width remain separate. Hiding curves never changes the scoring cohort. Scores compare models within this series.</p></div>
-      <div><h3>Known limits</h3><p>These are retrospective tests using revised observations, not real-time data vintages. Public model pretraining may include this series. Six windows do not establish universal superiority. No external weather forecasts or market signals enter these univariate predictions.</p></div>
+      <div><h3>Same cutoff</h3><p>All models receive the same 512 {hourly?"hourly":"daily"} observations and predict the next {text.horizon} {hourly?"hours":"days"}. Six non-overlapping historical windows are scored on identical observed dates; the latest <ConceptTerm id="forecast-origin">forecast origin</ConceptTerm> remains unscored. AutoARIMA selects and fits its order using only that training prefix. No future covariates or imputed observations enter any model.</p></div>
+      <div><h3>Honest uncertainty</h3><p>MAE scores the median. MASE uses training-only {scale}. Mean pinball loss scores three <ConceptTerm id="quantile">quantiles</ConceptTerm> together: q10, q50 and q90. Coverage and interval width remain separate. Hiding curves never changes the scoring cohort. Scores compare models within this series.</p></div>
+      <div><h3>Known limits</h3><p>These <ConceptTerm id="backtest">backtests</ConceptTerm> use revised observations, not real-time data vintages. Public model pretraining may include this series. Six windows do not establish universal superiority. No external weather forecasts or market signals enter these univariate predictions.</p></div>
     </div></details>
     <details className={styles.sources}><summary>Models, source &amp; refresh policy</summary><ul>
       <li><a href="https://github.com/amazon-science/chronos-forecasting">Amazon Chronos-2</a>: official <code>amazon/chronos-2</code> weights; direct pretrained quantiles.</li>

@@ -268,3 +268,22 @@ test("retired studies and downloads are gone from production and discovery", asy
     assert.ok(content.includes("/studies/stained-glass"));
   }
 });
+
+test("concept terms are discoverable on the main reading surfaces", async () => {
+  for (const [path, term] of [
+    ["/", "timestral"],
+    ["/data", "time-series"],
+    ["/data/sunspots", "forecast-origin"],
+    ["/studies/eclipse", "solar-irradiance"],
+    ["/studies/stained-glass", "brownian-motion"],
+    ["/notes/recession-rate-distortion", "rate-distortion"],
+    ["/colophon", "coverage"],
+  ]) {
+    const response = await fetch(new URL(path, base));
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.ok(html.includes(`data-concept="${term}"`), path);
+    assert.match(html, /<dialog[^>]*data-concept-guide/);
+    assert.doesNotMatch(html, /<dialog[^>]*\sopen(?:=|\s|>)/);
+  }
+});
