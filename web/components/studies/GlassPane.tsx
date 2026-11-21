@@ -57,13 +57,13 @@ function HeatField({ angles, frame }: { angles: number[]; frame: boolean[] }) {
 }
 
 type Props = {
-  angles: number[]; frame: boolean[]; probe: Point; path: Point[]; traceId: number;
+  angles: number[]; frame: boolean[]; probe: Point; path: Point[]; step: number;
   setProbe: (p: Point) => void; flip: (index: number) => void;
 };
 
-export function GlassPane({ angles, frame, probe, path, traceId, setProbe, flip }: Props) {
-  const coords = path.map(xy).join(' ');
-  const end = path[path.length - 1];
+export function GlassPane({ angles, frame, probe, path, step, setProbe, flip }: Props) {
+  const coords = path.slice(0, step + 1).map(xy).join(' ');
+  const head = path[step];
   function move(event: MouseEvent<SVGCircleElement>) {
     const svg = event.currentTarget.ownerSVGElement!;
     const ctm = svg.getScreenCTM();
@@ -100,10 +100,10 @@ export function GlassPane({ angles, frame, probe, path, traceId, setProbe, flip 
           <path d={arc(i)} fill="none" stroke={frame[i] ? '#c76b45' : '#397890'} strokeWidth="7" strokeDasharray="77.5 1.04" />
         </g>)}
         <g pointerEvents="none">
-          <polyline key={`shadow-${traceId}`} points={coords} fill="none" stroke="#183642" strokeWidth="2" strokeLinejoin="round" />
-          <polyline key={traceId} points={coords} pathLength="1" fill="none" stroke="#fffbee" strokeWidth="1.1" strokeLinejoin="round" className={traceId ? styles.trace : undefined} />
-          <circle cx={end.x * 100} cy={end.y * 100} r="2" fill="#fffbee" stroke="#193541" strokeWidth=".8" />
+          <polyline points={coords} fill="none" stroke="#183642" strokeWidth="2" strokeLinejoin="round" />
+          <polyline points={coords} fill="none" stroke="#fffbee" strokeWidth="1.1" strokeLinejoin="round" />
           <circle cx={probe.x * 100} cy={probe.y * 100} r="3" fill="#193541" stroke="#fffbee" strokeWidth="1.3" />
+          <circle cx={head.x * 100} cy={head.y * 100} r="2.5" fill="#fffbee" stroke="#193541" strokeWidth=".8" />
         </g>
         <circle r="96" fill="transparent" className={styles.target} tabIndex={0} role="group" aria-label="Temperature probe"
           aria-describedby="probe-help" onClick={move} onKeyDown={key} />

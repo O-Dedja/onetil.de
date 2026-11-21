@@ -29,12 +29,28 @@ test('estimated warm exits agree with tracing each transformed endpoint', () => 
   }
 });
 
-test('sampled crossings lie on successive rings, disk maps preserve exits', () => {
-  const path = sampleWalk(() => .37);
+test('a traced walk samples small interior steps and ends exactly at the frame', () => {
+  const {path} = initialBatch();
   const probe = { x: .41, y: .22 };
-  path.forEach((z, i) => assert.ok(Math.abs(Math.hypot(z.x, z.y) - i / 5) < 1e-12));
+  const steps = path.length - 1;
+  assert.ok(steps > 10 && steps <= 1201);
+  for (let i = 1; i < steps; i++) {
+    const here = path[i - 1], there = path[i];
+    const distance = Math.hypot(there.x - here.x, there.y - here.y);
+    assert.ok(Math.abs(distance - Math.min(.095, .8 * (1 - Math.hypot(here.x, here.y)))) < 1e-12);
+    assert.ok(Math.hypot(there.x, there.y) < 1);
+  }
   assert.deepEqual(moveTo(path[0], probe), probe);
   const end = moveTo(path.at(-1), probe);
   assert.ok(Math.abs(Math.hypot(end.x, end.y) - 1) < 1e-12);
   assert.deepEqual(initialBatch(), initialBatch());
+});
+
+test('the traced step count varies, including in the bounded worst case', () => {
+  const straight = sampleWalk(() => 0);
+  let angle = 0;
+  const alternating = sampleWalk(() => { angle = .5 - angle; return angle; });
+  assert.equal(straight.length - 1, 12);
+  assert.equal(alternating.length - 1, 1201);
+  assert.ok(Math.abs(Math.hypot(alternating.at(-1).x, alternating.at(-1).y) - 1) < 1e-12);
 });

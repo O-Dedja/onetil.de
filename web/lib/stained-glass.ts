@@ -27,22 +27,20 @@ export function moveTo(z: Point, p: Point): Point {
 export function sampleWalk(random = Math.random): Point[] {
   const path = [CENTER];
   let here = CENTER;
-  // Sample successive first exits from expanding disks by the strong Markov property.
-  for (const radius of [0.2, 0.4, 0.6, 0.8, 1]) {
-    const exit = moveTo(radial(TURN * random()), { x: here.x / radius, y: here.y / radius });
-    here = { x: radius * exit.x, y: radius * exit.y };
+  // Each jump samples the first exit from a disk centered on the current point.
+  // By rotational symmetry that exit is uniform. Leave room for a final exact exit.
+  while (path.length <= 1200) {
+    const gap = 1 - Math.hypot(here.x, here.y);
+    if (gap <= .035) break;
+    const delta = radial(TURN * random(), Math.min(.095, .8 * gap));
+    here = { x: here.x + delta.x, y: here.y + delta.y };
     path.push(here);
   }
-  return path;
+  return [...path, moveTo(radial(TURN * random()), here)];
 }
 
-export function sampleBatch(count: number, random = Math.random) {
-  // Only the illustrated walk needs intermediate crossings. All other center
-  // exits can be sampled directly by rotational symmetry.
-  const path = sampleWalk(random);
-  const angles = [angleOf(path[path.length - 1])];
-  for (let i = 1; i < count; i++) angles.push(random());
-  return { path, angles };
+export function exitAngle(path: Point[]) {
+  return angleOf(path[path.length - 1]);
 }
 
 export function initialBatch() {
@@ -52,8 +50,9 @@ export function initialBatch() {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   };
-  const batch = sampleBatch(64, random);
-  return { ...batch, angles: batch.angles.sort((a, b) => a - b) };
+  const path = sampleWalk(random);
+  const angles = [exitAngle(path), ...Array.from({length: 63}, random)].sort((a, b) => a - b);
+  return { path, angles };
 }
 
 export function frameArc(point: Point) {
