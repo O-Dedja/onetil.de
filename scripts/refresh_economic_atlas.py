@@ -61,7 +61,7 @@ def wdi(code, year):
 
 
 def bis(flow, now):
-    url = f"https://data.bis.org/static/bulk/{flow}_csv_row.zip"
+    url = f"https://data.bis.org/static/bulk/{flow}_csv_col.zip"
     with zipfile.ZipFile(io.BytesIO(download(url))) as archive:
         name = next(n for n in archive.namelist() if n.lower().endswith(".csv"))
         with archive.open(name) as stream:
@@ -74,12 +74,12 @@ def bis(flow, now):
                 if i < 2:
                     print("::notice::", flow, "dimensions", [str(row[k])[:90] for k in fields[:10]], flush=True)
                 dims = {k.upper().split(":")[0].strip(): (v or "").split(":")[0].strip() for k,v in row.items() if k and not k[:1].isdigit()}
-                if dims.get("FREQ") != "M":
+                if dims.get("FREQUENCY", dims.get("FREQ")) != "M":
                     continue
-                region = dims.get("REF_AREA")
+                region = dims.get("REFERENCE AREA", dims.get("REF_AREA"))
                 if region not in ids and region != "XM":
                     continue
-                if flow == "WS_LONG_CPI" and dims.get("UNIT_MEASURE") != "771":
+                if flow == "WS_LONG_CPI" and dims.get("UNIT OF MEASURE", dims.get("UNIT_MEASURE")) != "771":
                     continue
                 series = {}
                 for period, value in row.items():
