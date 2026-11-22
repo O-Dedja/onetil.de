@@ -1,10 +1,6 @@
 {
   "observations": [
     {
-      "date": "2022-11-17",
-      "value": 3638
-    },
-    {
       "date": "2022-11-18",
       "value": 3393
     },
@@ -5859,18 +5855,22 @@
     {
       "date": "2026-11-20",
       "value": 143137
+    },
+    {
+      "date": "2026-11-21",
+      "value": 204589
     }
   ],
   "provenance": {
     "source": "Hong Kong Immigration Department",
     "datasetName": "Daily visitor arrivals in Hong Kong",
     "sourceUrl": "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
-    "retrievedAt": "2026-11-21T12:34:52.631305+00:00",
+    "retrievedAt": "2026-11-22T06:38:12.672319+00:00",
     "frequency": "daily",
     "units": "visitors",
     "dayTimeZone": "Asia/Hong_Kong",
-    "lastObservation": "2026-11-20",
-    "expectedObservation": "2026-11-20",
+    "lastObservation": "2026-11-21",
+    "expectedObservation": "2026-11-21",
     "publicationStatus": "current",
     "transformation": "Sum Mainland Visitors plus Other Visitors on Arrival rows across individual control points; excludes returning Hong Kong residents, departure rows and aggregate totals; paired arrival/departure coverage required.",
     "missingValueTreatment": "No imputation. Only a consecutive, complete trailing history is modelled; incomplete current days are excluded.",
