@@ -32,14 +32,14 @@ def utc():
 def fetch(url):
     for attempt in range(3):
         try:
-            request = Request(url, headers={"User-Agent": "onetil.de public forecast notebook"})
+            request = Request(url, headers={"User-Agent": "onetil.de source research (https://onetil.de)"})
             with urlopen(request, timeout=25) as response:
                 return response.read().decode()
         except (OSError, TimeoutError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
                 raise
             if attempt == 2:
-                raise
+                raise OSError(f"Failed to retrieve {url}: {exc}") from exc
             time.sleep(2 ** attempt)
 
 
@@ -60,10 +60,6 @@ def round_release(value, topic):
 
 
 def series(topic, code, today):
-    if topic == "claims":
-        rows = csv.DictReader(io.StringIO(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={today.year - 8}-01-01")))
-        return {date.fromisoformat(r["observation_date"]): float(r[code]) for r in rows
-                if r[code] not in ("", ".") and r["observation_date"] >= f"{today.year - 8}-01-01"}
     url = f"https://api.bls.gov/publicAPI/v2/timeseries/data/{code}?startyear={today.year - 8}&endyear={today.year}"
     response = json.loads(fetch(url))
     if response["status"] != "REQUEST_SUCCEEDED":
@@ -151,10 +147,18 @@ def market_quotes(topic, markets, period, now):
 
 def refresh_topic(topic, questions, today):
     family, target_id, signal_id = TOPICS[topic]
-    target = series(topic, target_id, today)
-    signal = series(topic, signal_id, today)
+    if topic == "claims":
+        csv_text = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA,CCSA")
+        rows = list(csv.DictReader(io.StringIO(csv_text)))
+        def weekly(code):
+            return {date.fromisoformat(r["observation_date"]): float(r[code]) for r in rows
+                    if r[code] not in ("", ".") and r["observation_date"] >= f"{today.year - 8}-01-01"}
+        target, signal = weekly(target_id), weekly(signal_id)
+    else:
+        target = series(topic, target_id, today)
+        signal = series(topic, signal_id, today)
     period = shift(topic, max(target), 1)
-    response = api(f"markets?series_ticker={family}&status=open&limit=1000")
+    response = api(f"markets?series_ticker={family}&status=open&limit=100")
     if response.get("cursor"):
         raise ValueError("Incomplete market listing")
     now = utc()
