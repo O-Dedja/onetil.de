@@ -1,0 +1,8 @@
+fredICSA: bytes 56274 after 0.2s
+fredCCSA: bytes 59382 after 0.2s
+fredpair: bytes 81287 after 0.5s
+fredtext: bytes 243813 after 0.6s
+dol: bytes 600000 after 0.4s
+dolreport: bytes 11358 after 0.3s
+dbn: HTTP Error 404: NOT FOUND after 0.4s
+settled: bytes 3334 after 0.1s
