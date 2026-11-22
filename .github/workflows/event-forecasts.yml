@@ -1,0 +1,39 @@
+name: Refresh event forecasts
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: event-forecasts-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p 'test_event_forecasts.py'
+      - name: Read public quotes, releases and settlements
+        id: collect
+        continue-on-error: true
+        run: python scripts/refresh_event_forecasts.py
+      - name: Publish dated snapshots
+        run: |
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add web/public/events/record.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh event forecasts and settlements"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - if: steps.collect.outcome == 'failure'
+        run: exit 1

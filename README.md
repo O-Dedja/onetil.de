@@ -170,3 +170,20 @@ a 48-hour horizon, and six matched 48-hour holdouts anchored to UTC days. Their
 source checks and model updates run hourly; daily labs keep the six-hour schedule.
 Wikimedia's publication delay is displayed explicitly. NOAA inputs are complete
 hourly means of observed six-minute readings, not tide predictions.
+
+## Event forecasts
+
+The [event desk](https://onetil.de/events) follows upcoming U.S. releases. Every
+six hours, `scripts/refresh_event_forecasts.py` reads public Kalshi quotes and
+paired official series from BLS or FRED. The collector selects one two-sided
+threshold per release and saves its first paired forecast, the latest eligible
+update, the contract rules and the matched historical periods in
+`web/public/events/record.json`. Source failures retain the previous forecast.
+The site reads the saved record and needs no exchange account or API key.
+
+The notebook assigns 75% weight to the market midpoint and 25% to an empirical
+estimate from 24 similar historical periods. The method and the actual inputs
+are available on each question. Scores compare the first forecasts at identical
+times using the exchange's final binary outcomes. Visitors can explore other
+weights locally. Run the collector's offline regression tests with
+`python -m unittest discover -s scripts -p 'test_event_forecasts.py'`.

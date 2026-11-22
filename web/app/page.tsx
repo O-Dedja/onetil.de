@@ -32,11 +32,14 @@ export default function Home() {
       <p className={styles.dateNote}>The date belongs to the observation. A source check can still return an older measurement because of <ConceptTerm id="publication-lag">publication lag</ConceptTerm>. Click a dotted term for its concept map.</p>
     </section>
     <section className={styles.explore} aria-label="Explore the notebook">
+      <div className={styles.labs}>
       <div className={styles.feature}>
         <span className="eyebrow">Forecast laboratory · {forecasts} comparisons ready</span>
         <h2>Four models.<br/>The same unknown.</h2>
         <p>Compare <ConceptTerm id="chronos-2"/>, <ConceptTerm id="timesfm-2.5">TimesFM</ConceptTerm>, <ConceptTerm id="timestral">Timestral</ConceptTerm> and <ConceptTerm id="autoarima"/>. See what they predicted and how those predictions matched what happened.</p>
         <Link href="/studies/forecast-comparison" className={styles.featureLink}>Compare the forecasts <span aria-hidden="true">→</span></Link>
+      </div>
+        <Link href="/events" className={styles.feature}><span className="eyebrow">Event forecasts</span><h2>Before the release.</h2><p>What are the chances? Compare prices on the next U.S. economic release with the evidence from past releases.</p><span className={styles.featureLink}>Choose a question <span aria-hidden="true">→</span></span></Link>
       </div>
       <div className={styles.sideFeatures}>
         <Link href="/studies/stained-glass" className={styles.feature}><span className="eyebrow">Monte Carlo study</span><h2>The temperature of a window.</h2><p>Move a probe through stained glass. Estimate its temperature one random walk at a time.</p><span className={styles.featureLink}>Run the experiment <span aria-hidden="true">→</span></span></Link>
