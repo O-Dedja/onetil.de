@@ -1,10 +1,6 @@
 {
   "observations": [
     {
-      "date": "2026-10-18T07:00:00Z",
-      "value": 0.5399
-    },
-    {
       "date": "2026-10-18T08:00:00Z",
       "value": 0.6738
     },
@@ -3359,20 +3355,24 @@
     {
       "date": "2026-11-22T06:00:00Z",
       "value": 1.6581
+    },
+    {
+      "date": "2026-11-22T07:00:00Z",
+      "value": 1.4837
     }
   ],
   "provenance": {
     "source": "NOAA CO-OPS",
     "datasetName": "San Francisco hourly sea level",
     "sourceUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290",
-    "retrievedAt": "2026-11-22T07:23:15.496825Z",
+    "retrievedAt": "2026-11-22T08:25:12.876360Z",
     "frequency": "hourly",
     "units": "m above MLLW",
     "dayTimeZone": "UTC",
     "timeZone": "UTC",
     "timestampMeaning": "Start of each complete UTC hour",
-    "lastObservation": "2026-11-22T06:00:00Z",
-    "expectedObservation": "2026-11-22T06:00:00Z",
+    "lastObservation": "2026-11-22T07:00:00Z",
+    "expectedObservation": "2026-11-22T07:00:00Z",
     "publicationStatus": "current",
     "maxPublicationLagHours": 2,
     "transformation": "Station 9414290, San Francisco. Arithmetic mean of all ten published six-minute observed water levels per UTC hour. Datum: local Mean Lower Low Water (MLLW), not global mean sea level. Preliminary and verified numerical readings are retained; current, missing and incomplete hours are excluded. This is observed water_level data, never NOAA tide predictions.",
