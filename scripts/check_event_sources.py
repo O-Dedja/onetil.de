@@ -13,6 +13,9 @@ urls={
 }
 for series in ['KXCPI','KXCPIYOY','KXU3','KXUNRATE','KXPAYROLLS','KXJOBLESSCLAIMS','KXFED','KXHIGHNY','KXHIGHCHI','KXHIGHMIA']:
  urls[series]=api+'/markets?series_ticker='+series+'&status=open&limit=100'
+for tag,series_id in [('cpi','CUSR0000SA0'),('core','CUSR0000SA0L1E'),('participation','LNS11300000')]:
+ urls[tag]='https://api.bls.gov/publicAPI/v2/timeseries/data/'+series_id+'?startyear=2018&endyear=2026'
+urls['ccsa']='https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCSA'
 def run(item):
  k,url=item
  try:
