@@ -10,14 +10,14 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/refresh_event_forecasts.py
+      - run: python scripts/refresh_event_forecasts.py 2> research/collection-errors.txt
         id: collect
         continue-on-error: true
       - name: Save initial dated forecast record
         run: |
           git config user.name onetil-bot
           git config user.email bot@onetil.de
-          git add web/public/events/record.json
+          git add web/public/events/record.json research/collection-errors.txt
           git commit -m "Record first pre-release forecasts and contemporaneous inputs"
           git push
       - if: steps.collect.outcome == 'failure'

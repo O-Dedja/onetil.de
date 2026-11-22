@@ -61,7 +61,7 @@ def round_release(value, topic):
 
 def series(topic, code, today):
     if topic == "claims":
-        rows = csv.DictReader(io.StringIO(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}")))
+        rows = csv.DictReader(io.StringIO(fetch(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={today.year - 8}-01-01")))
         return {date.fromisoformat(r["observation_date"]): float(r[code]) for r in rows
                 if r[code] not in ("", ".") and r["observation_date"] >= f"{today.year - 8}-01-01"}
     url = f"https://api.bls.gov/publicAPI/v2/timeseries/data/{code}?startyear={today.year - 8}&endyear={today.year}"
