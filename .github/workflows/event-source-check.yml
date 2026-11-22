@@ -10,17 +10,15 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/check_event_sources.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: event-source-samples
-          path: /tmp/event-source-samples
-      - name: Save source samples on the research branch
+      - run: python scripts/refresh_event_forecasts.py
+        id: collect
+        continue-on-error: true
+      - name: Save initial dated forecast record
         run: |
-          mkdir -p research/sources
-          cp /tmp/event-source-samples/* research/sources/
           git config user.name onetil-bot
           git config user.email bot@onetil.de
-          git add research/sources
-          git commit -m "Record source samples for verifying contract definitions"
+          git add web/public/events/record.json
+          git commit -m "Record first pre-release forecasts and contemporaneous inputs"
           git push
+      - if: steps.collect.outcome == 'failure'
+        run: exit 1
