@@ -7150,7 +7150,7 @@
     "datasetName": "Germany daily realised electricity consumption",
     "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
     "apiUrl": "https://www.smard.de/app/chart_data/410/DE/index_day.json",
-    "retrievedAt": "2026-11-22T12:33:06.760135+00:00",
+    "retrievedAt": "2026-11-22T18:31:40.348158+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
