@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/event-forecast-sources]
 permissions:
-  contents: read
+  contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,3 +15,12 @@ jobs:
         with:
           name: event-source-samples
           path: /tmp/event-source-samples
+      - name: Save source samples on the research branch
+        run: |
+          mkdir -p research/sources
+          cp /tmp/event-source-samples/* research/sources/
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add research/sources
+          git commit -m "Record source samples for verifying contract definitions"
+          git push
