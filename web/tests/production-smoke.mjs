@@ -252,9 +252,9 @@ test('retired Fraser lab is removed from routes, assets and discovery',async()=>
   for(const path of ['/sitemap.xml','/studies/forecast-comparison']) assert.doesNotMatch(await (await fetch(new URL(path,base))).text(),/forecast-comparison\/fraser/);
 });
 
-test("retired studies and downloads are gone from production and discovery", async () => {
+test("retired pages and downloads are gone from production and discovery", async () => {
   const removed = ["/studies/economic-atlas", "/studies/market-globe",
-    "/studies/economic-indicators.json", "/studies/market-closes.json"];
+    "/studies/economic-indicators.json", "/studies/market-closes.json", "/events", "/events/record.json"];
   for (const path of removed) {
     const response = await fetch(new URL(path, base));
     assert.equal(response.status, 404, path);
@@ -285,32 +285,5 @@ test("concept terms are discoverable on the main reading surfaces", async () => 
     assert.ok(html.includes(`data-concept="${term}"`), path);
     assert.match(html, /<dialog[^>]*data-concept-guide/);
     assert.doesNotMatch(html, /<dialog[^>]*\sopen(?:=|\s|>)/);
-  }
-});
-
-test("event forecasts expose genuine paired estimates and dated first forecasts", async () => {
-  const html = await (await fetch(new URL("/events", base))).text();
-  assert.match(html, /The forecast record/);
-  assert.match(html, /#inflation/);
-  const response = await fetch(new URL("/events/record.json", base));
-  assert.equal(response.status, 200);
-  const record = await response.json();
-  for (const topic of ["claims", "inflation", "unemployment"]) {
-    assert.ok(record.checks[topic]?.at);
-    assert.ok(record.questions.some(q => q.topic === topic));
-  }
-  const events = new Set();
-  for (const q of record.questions) {
-    assert.ok(!events.has(q.event));
-    events.add(q.event);
-    for (const s of [q.first, q.latest]) {
-      assert.ok(s.at <= q.latest.at && Date.parse(s.at) < Date.parse(q.close));
-      assert.ok(0 < s.bid && s.bid <= s.ask && s.ask < 1);
-      assert.ok(Math.abs(s.market - (s.ask + s.bid) / 2) < 1e-6);
-      assert.equal(s.evidence.analogs.length, s.evidence.count);
-      assert.equal(s.evidence.probability, (s.evidence.matches + .5) / (s.evidence.count + 1));
-      assert.ok(Math.abs(s.combined - record.marketWeight * s.market - (1 - record.marketWeight) * s.evidence.probability) < 1e-6);
-      assert.ok(s.evidence.origin < q.period);
-    }
   }
 });

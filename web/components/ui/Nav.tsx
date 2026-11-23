@@ -8,7 +8,6 @@ import styles from "./Nav.module.css";
 const LINKS = [
   { href: "/data", label: "Data" },
   { href: "/studies/forecast-comparison", label: "Forecast lab" },
-  { href: "/events", label: "Events" },
   { href: "/studies", label: "Studies" },
   { href: "/notes", label: "Notes" },
   { href: "/colophon", label: "Colophon" },

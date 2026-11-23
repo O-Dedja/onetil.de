@@ -8,18 +8,6 @@ type Concept = {
 };
 
 const entries = {
-  "market-probability": {
-    title: "Market-implied probability",
-    meaning: "The price of a contract paying one dollar for a Yes outcome can be read as a probability. A price of 60 cents implies a 60% chance.",
-    here: "Event forecasts use the midpoint between the best publicly quoted Yes bid and ask. A wider gap makes that midpoint less precise.",
-    broader: "estimate", related: ["forecast", "brier-score"],
-  },
-  "brier-score": {
-    title: "Brier score",
-    meaning: "The squared difference between a forecast probability and the outcome, recorded as one for Yes or zero for No. Smaller scores indicate more accurate probabilities.",
-    here: "An 80% forecast scores 0.04 if Yes occurs and 0.64 if No occurs. The event record compares scores from the same questions and times.",
-    related: ["forecast", "market-probability"],
-  },
   observation: {
     title: "Observation",
     meaning: "A value recorded for a particular place, time or event.",
