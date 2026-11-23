@@ -7,7 +7,7 @@
   "artifactUrl": "/studies/forecast-wind.json",
   "recipe": "daily-v2",
   "status": "ready",
-  "generatedAt": "2026-11-23T00:51:24.008249+00:00",
+  "generatedAt": "2026-11-23T06:50:36.713891+00:00",
   "sourceHash": "b51212865fd470b77a3bd8999c08b48b98c07bdc9b28e82b85aa8d2e60681c26",
   "source": {
     "source": "Bundesnetzagentur / SMARD",
@@ -17,7 +17,7 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-11-23T00:50:51.885805+00:00",
+    "retrievedAt": "2026-11-23T06:50:14.803219+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
