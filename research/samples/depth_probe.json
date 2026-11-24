@@ -1,0 +1,105 @@
+[
+  [
+    "targets",
+    200,
+    1280777
+  ],
+  [
+    "openalex_aral",
+    200,
+    636058
+  ],
+  [
+    "paper",
+    "HTTP Error 403: Forbidden"
+  ],
+  [
+    "bathyread",
+    200,
+    243207
+  ],
+  [
+    "L_aral_ouest_quoted",
+    200,
+    246
+  ],
+  [
+    "L_aral_ouest_legacy1",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_ouest_legacy2",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_ouest_legacy3",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_ouest_cnes",
+    "<urlopen error [Errno -2] Name or service not known>"
+  ],
+  [
+    "L_aral_sud_quoted",
+    200,
+    246
+  ],
+  [
+    "L_aral_sud_legacy1",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_sud_legacy2",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_sud_legacy3",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_sud_cnes",
+    "<urlopen error [Errno -2] Name or service not known>"
+  ],
+  [
+    "L_aral_est_quoted",
+    200,
+    246
+  ],
+  [
+    "L_aral_est_legacy1",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_est_legacy2",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_est_legacy3",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_est_cnes",
+    "<urlopen error [Errno -2] Name or service not known>"
+  ],
+  [
+    "L_aral_nord_quoted",
+    200,
+    246
+  ],
+  [
+    "L_aral_nord_legacy1",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_nord_legacy2",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_nord_legacy3",
+    "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'hydroweb.theia-land.fr'. (_ssl.c:1081)>"
+  ],
+  [
+    "L_aral_nord_cnes",
+    "<urlopen error [Errno -2] Name or service not known>"
+  ]
+]
