@@ -1,0 +1,21 @@
+name: Check Aral Sea sources
+on:
+  push:
+    branches: [research/aral-sea-sources]
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python research/aral_probe.py
+      - run: |
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add research/samples
+          if ! git diff --cached --quiet; then
+            git commit -m "Record public Aral Sea source checks"
+            git push
+          fi
