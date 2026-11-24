@@ -1,7 +1,7 @@
 name: Check Aral Sea sources
 on:
   push:
-    branches: [research/aral-sea-sources]
+    branches: [research/aral-sea-depth]
 permissions:
   contents: write
 jobs:
@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python research/aral_extra.py
+      - run: python research/aral_depth_probe.py
       - run: |
           git config user.name onetil-bot
           git config user.email bot@onetil.de
