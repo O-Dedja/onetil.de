@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,700,700italic,600italic,300,300italic,800,800italic">
+<link rel="stylesheet" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/bootstrap-24col/css/bootstrap.min.css">
+<link rel="stylesheet" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/css/pangaea.css">
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!--[if lte IE 9]>
+<style>#topics-pulldown-wrapper label:after { display:none; }</style>
+<![endif]-->
+<link rel="shortcut icon" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/favicon.ico">
+<link rel="icon" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/favicon.ico" type="image/vnd.microsoft.icon">
+<link rel="image_src" type="image/png" href="https://www.pangaea.de/assets/social-icons/pangaea-share.png">
+<meta property="og:image" content="https://www.pangaea.de/assets/social-icons/pangaea-share.png">
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.matchHeight/0.7.0/jquery.matchHeight-min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.appear/0.4.1/jquery.appear.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+<script type="text/javascript" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/bootstrap-24col/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="text/javascript" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/js/datacombo-min.js"></script>
+<title>Singh, A; Seitz, F (2015): Updated bathymetric chart of the East Aral Sea</title>
+<meta name="title" content="Updated bathymetric chart of the East Aral Sea" />
+<meta name="author" content="Singh, Alka; Seitz, Florian" />
+<meta name="date" content="2015" />
+<meta name="robots" content="index,follow,archive" />
+<meta name="description" content="Singh, Alka; Seitz, Florian (2015): Updated bathymetric chart of the East Aral Sea [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.855779, Supplement to: Singh, Alka; Kumar, Ujjwal; Seitz, Florian (2015): Remote sensing of storage fluctuations of poorly gauged reservoirs and State Space Model (SSM)-based estimation. Remote Sensing, 7(12), 17113-17134, https://doi.org/10.3390/rs71215872" />
+<meta name="geo.position" content="45.190000;59.980000" />
+<meta name="ICBM" content="45.190000, 59.980000" />
+<!--BEGIN: Dublin Core description-->
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/" />
+<meta name="DC.title" content="Updated bathymetric chart of the East Aral Sea" />
+<meta name="DC.creator" content="Singh, Alka" />
+<meta name="DC.creator" content="Seitz, Florian" />
+<meta name="DC.publisher" content="PANGAEA" />
+<meta name="DC.source" content="Supplement to: Singh, Alka; Kumar, Ujjwal; Seitz, Florian (2015): Remote sensing of storage fluctuations of poorly gauged reservoirs and State Space Model (SSM)-based estimation. Remote Sensing, 7(12), 17113-17134, https://doi.org/10.3390/rs71215872" />
+<meta name="DC.date" content="2015" scheme="DCTERMS.W3CDTF" />
+<meta name="DC.type" content="dataset" />
+<meta name="DC.language" content="en" scheme="DCTERMS.RFC3066" />
+<meta name="DCTERMS.license" scheme="DCTERMS.URI" content="https://creativecommons.org/licenses/by/3.0/" />
+<meta name="DC.identifier" content="https://doi.org/10.1594/PANGAEA.855779" scheme="DCTERMS.URI" />
+<meta name="DC.rights" scheme="DCTERMS.URI" content="info:eu-repo/semantics/openAccess" />
+<meta name="DC.format" content="application/zip, 156.7 MBytes" />
+<meta name="DC.relation" content="Overview of the bathymetric chart of the East Aral Sea. hdl:10013/epic.46456.d001" />
+<!--END: Dublin Core description-->
+<script type="text/javascript" src="//d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<link rel="cite-as" href="https://doi.org/10.1594/PANGAEA.855779">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=metadata_panmd" type="application/vnd.pangaea.metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=metadata_jsonld" type="application/ld+json">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=metadata_datacite4" type="application/vnd.datacite.datacite+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=metadata_iso19139" type="application/vnd.iso19139.metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=metadata_dif" type="application/vnd.nasa.dif-metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=citation_text" type="text/x-bibliography">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=citation_ris" type="application/x-research-info-systems">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=citation_bibtex" type="application/x-bibtex">
+<link rel="item" href="https://hs.pangaea.de/Maps/aral_sea_bathy/new_bathy.zip" type="application/zip">
+<link rel="author" href="https://orcid.org/0000-0002-0718-6069">
+<link rel="license" href="https://creativecommons.org/licenses/by/3.0/">
+<link rel="type" href="https://schema.org/Dataset">
+<link rel="type" href="https://schema.org/AboutPage">
+<link rel="linkset" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=linkset" type="application/linkset">
+<link rel="linkset" href="https://doi.pangaea.de/10.1594/PANGAEA.855779?format=linkset_json" type="application/linkset+json">
+<script type="application/ld+json">{"@type":"Dataset","@context":{"@language":"en","@vocab":"https://schema.org/","column":"cr:column","conformsTo":"dct:conformsTo","cr":"http://mlcommons.org/croissant/","dataType":{"@id":"cr:dataType","@type":"@vocab"},"dct":"http://purl.org/dc/terms/","extract":"cr:extract","field":"cr:field","fileProperty":"cr:fileProperty","fileObject":"cr:fileObject","format":"cr:format","includes":"cr:includes","recordSet":"cr:recordSet","sc":"https://schema.org/","separator":"cr:separator","source":"cr:source","transform":"cr:transform"},"conformsTo":"http://mlcommons.org/croissant/1.0","identifier":"https://doi.org/10.1594/PANGAEA.855779","url":"https://doi.pangaea.de/10.1594/PANGAEA.855779","creator":[{"@type":"Person","name":"Alka Singh","familyName":"Singh","givenName":"Alka"},{"@id":"https://orcid.org/0000-0002-0718-6069","@type":"Person","name":"Florian Seitz","familyName":"Seitz","givenName":"Florian","identifier":"https://orcid.org/0000-0002-0718-6069","url":"http://www.dgfi.tum.de/en/staff/seitz-florian/","email":"florian.seitz@tum.de"}],"name":"Updated bathymetric chart of the East Aral Sea","publisher":{"@type":"Organization","name":"PANGAEA","disambiguatingDescription":"Data Publisher for Earth \u0026 Environmental Science","url":"https://www.pangaea.de/"},"includedInDataCatalog":{"@type":"DataCatalog","name":"PANGAEA","disambiguatingDescription":"Data Publisher for Earth \u0026 Environmental Science","url":"https://www.pangaea.de/"},"datePublished":"2015-12-11","additionalType":"dataset","description":"The Aral Sea is located in an arid region with much sand and salt deposits in the surrounding barren open land. Hence, significant displacements of sediments into the lakebed by the action of wind, water, gravity, or snow are likely. The bathymetry of the lake was last observed in the 1960s, and within the last half century, the structure of the lakebed has changed. […]","abstract":"The Aral Sea is located in an arid region with much sand and salt deposits in the surrounding barren open land. Hence, significant displacements of sediments into the lakebed by the action of wind, water, gravity, or snow are likely. The bathymetry of the lake was last observed in the 1960s, and within the last half century, the structure of the lakebed has changed. \nBased on satellite observations of the temporal changes of shoreline (Landsat optical remote sensing) and water level (multi-mission satellite altimetry) over more than one decade an updated bathymetric chart for the East Basin of the Aral Sea has been generated. During this time, the geometry of the shallow East Basin experienced strong fluctuations due to the occurrence of periods of drying and strong inflow. By the year 2014 the East Basin fell dry. The dynamic behavior of the basin allowed for estimating the lake\u0027s bathymetry from a series of satellite-based information. \nThe river mouth made its impression in the present East Aral Sea, because its shrinking led to the inflow of much sediment into the lake\u0027s interior. In addition, salt deposits along the shorelines increased the corresponding elevation, a phenomenon that is more pronounced in the reduced lakebed because of increased salinity. \nIt must be noted that height estimates from satellite altimetry were only possible down to a minimum elevation of 27 m above sea level due to a lack of reliable altimetry data over the largely reduced water surface. In order to construct a complete bathymetric chart of the lakebed of the East Aral Sea heights below 27 m were obtained solely from Landsat optical images following the SRB (Selected Region Boundary) approach as described by Singh et al. (2015).","citation":{"@id":"hdl:10013/epic.46456.d001","@type":"CreativeWork","identifier":"hdl:10013/epic.46456.d001","url":"https://hdl.handle.net/10013/epic.46456.d001","name":"Overview of the bathymetric chart of the East Aral Sea","additionalType":"other"},"@reverse":{"isBasedOn":{"@id":"https://doi.org/10.3390/rs71215872","@type":["CreativeWork","ScholarlyArticle"],"identifier":"https://doi.org/10.3390/rs71215872","url":"https://doi.org/10.3390/rs71215872","creator":[{"@type":"Person","name":"Alka Singh","familyName":"Singh","givenName":"Alka"},{"@type":"Person","name":"Ujjwal Kumar","familyName":"Kumar","givenName":"Ujjwal"},{"@id":"https://orcid.org/0000-0002-0718-6069","@type":"Person","name":"Florian Seitz","familyName":"Seitz","givenName":"Florian","identifier":"https://orcid.org/0000-0002-0718-6069","url":"http://www.dgfi.tum.de/en/staff/seitz-florian/","email":"florian.seitz@tum.de"}],"name":"Remote sensing of storage fluctuations of poorly gauged reservoirs and State Space Model (SSM)-based estimation","datePublished":"2015","pagination":"17113-17134","isPartOf":{"@type":["Periodical","PublicationVolume"],"volumeNumber":"7(12)","name":"Remote Sensing"},"additionalType":"journal article"}},"spatialCoverage":{"@type":"Place","geo":{"@type":"GeoCoordinates","latitude":45.19,"longitude":59.98}},"size":{"@type":"QuantitativeValue","value":156.7,"unitText":"MBytes"},"license":"https://creativecommons.org/licenses/by/3.0/","conditionsOfAccess":"unrestricted","isAccessibleForFree":true,"inLanguage":"en","distribution":[{"@type":["cr:FileObject","DataDownload"],"contentUrl":"https://hs.pangaea.de/Maps/aral_sea_bathy/new_bathy.zip","encodingFormat":"application/zip"}]}</script>
+<script type="text/javascript">/*<![CDATA[*/
+var _paq=window._paq=window._paq||[];(function(){
+var u="https://analytics.pangaea.de/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setCookieDomain','pangaea.de']);_paq.push(['setDomains',['pangaea.de','www.pangaea.de','doi.pangaea.de']]);_paq.push(['setSiteId',1]);
+_paq.push(['enableLinkTracking']);_paq.push(['setDownloadClasses',['dl-link']]);_paq.push(['setDownloadExtensions',[]]);_paq.push(['setIgnoreClasses',['notrack']]);_paq.push(['trackPageView']);
+var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);
+})();
+/*]]>*/</script>
+</head>
+<body class="homepage-layout">
+<div id="header-wrapper">
+  <div class="container-fluid">
+    <header class="row"><!-- volle Screen-Breite -->
+      <div class="content-wrapper"><!-- max. Breite -->
+        <div id="login-area-wrapper" class="hidden-print"><div id="login-area"><span id="user-name">Not logged in</span><a id="signup-button" class="glyphicon glyphicon-plus-sign self-referer-link" title="Sign Up / Create Account" aria-label="Sign up" target="_self" rel="nofollow" href="https://www.pangaea.de/user/signup.php?referer=https%3A%2F%2Fdoi.pangaea.de%2F" data-template="https://www.pangaea.de/user/signup.php?referer=#u#"></a><a id="login-button" class="glyphicon glyphicon-log-in self-referer-link" title="Log In" aria-label="Log in" target="_self" rel="nofollow" href="https://www.pangaea.de/user/login.php?referer=https%3A%2F%2Fdoi.pangaea.de%2F" data-template="https://www.pangaea.de/user/login.php?referer=#u#"></a></div></div>
+        <div class="blindspalte header-block col-lg-3 col-md-4"></div>
+        
+        <div id="header-logo-block" class="header-block col-lg-3 col-md-4 col-sm-4 col-xs-8">
+          <div id="pangaea-logo">
+            <a title="PANGAEA home" href="//www.pangaea.de/" class="home-link"><img src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/layout-images/pangaea-logo.png" alt="PANGAEA home"></a>
+          </div>
+        </div>
+        
+        <div id="header-mid-block" class="header-block col-lg-12 col-md-9 col-sm-20 col-xs-16">
+          <div id="pangaea-logo-headline">
+            PANGAEA<span class="punkt">.</span>
+          </div>
+          <div id="pangaea-logo-slogan">
+            <span>Data Publisher for Earth &amp; </span><span class="nowrap">Environmental Science</span>
+          </div>
+          <div id="search-area-header" class="row"></div>
+        </div>
+        
+        <div id="header-main-menu-block" class="header-block hidden-print col-lg-6 col-md-7 col-sm-24 col-xs-24">
+          <nav id="main-nav">
+            <ul>
+              <li id="menu-search">
+                <!-- class on link is important, don't change!!! -->
+                <a href="//www.pangaea.de/" class="home-link">Search</a>
+              </li>
+              <li id="menu-submit">
+                <a href="//www.pangaea.de/submit/">Submit</a>
+              </li>
+              <li id="menu-help">
+                <a href="//wiki.pangaea.de/">Help</a>
+              </li>
+              <li id="menu-about">
+                <a href="//www.pangaea.de/about/">About</a>
+              </li>
+              <li id="menu-contact">
+                <a href="//www.pangaea.de/contact/">Contact</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="clearfix"></div>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+<div id="flex-wrapper">
+<div id="main-container" class="container-fluid">
+<div id="main-row" class="row main-row">
+<div id="main" class="col-lg-24 col-md-24 col-sm-24 col-xs-24">
+<div id="dataset">
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24 hidden-xs hidden-sm"><div class="title citation invisible-top-border">Citation:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr top-border"><div id="map-dataset-wrapper" class="map-wrapper hidden-print hidden-xs hidden-sm col-lg-8 col-md-8 col-sm-24 col-xs-24"><div class="embed-responsive embed-responsive-4by3"><div id="map-dataset" class="embed-responsive-item" data-maptype="event" data-id-dataset="855779" data-viewport-bbox="[59.98,45.19,59.98,45.19]"></div>
+</div>
+</div>
+<h1 class="hanging citation"><strong>Singh, Alka; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Seitz, Florian&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Seitz, Florian'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Seitz, Florian'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-0718-6069&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-0718-6069&quot;&gt;https://orcid.org/0000-0002-0718-6069&lt;/a&gt;&lt;/div&gt;&#10;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:florian.seitz@tum.de&quot;&gt;florian.seitz@tum.de&lt;/a&gt;&lt;/div&gt;&#10;&lt;div&gt;&lt;a class=&quot;web-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;http://www.dgfi.tum.de/en/staff/seitz-florian/&quot;&gt;Web Page&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Seitz, Florian</a> (2015):</strong> Updated bathymetric chart of the East Aral Sea [dataset]. <em>PANGAEA</em>, <a id="citation-doi-link" rel="nofollow bookmark" href="https://doi.org/10.1594/PANGAEA.855779" data-pubstatus="4" class="text-linkwrap popover-link doi-link">https://doi.org/10.1594/PANGAEA.855779</a>,<hr class="spacer" aria-hidden="true" />
+<em>Supplement to:</em> <strong>Singh, Alka; Kumar, Ujjwal; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Seitz, Florian&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Seitz, Florian'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Seitz, Florian'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-0718-6069&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-0718-6069&quot;&gt;https://orcid.org/0000-0002-0718-6069&lt;/a&gt;&lt;/div&gt;&#10;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:florian.seitz@tum.de&quot;&gt;florian.seitz@tum.de&lt;/a&gt;&lt;/div&gt;&#10;&lt;div&gt;&lt;a class=&quot;web-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;http://www.dgfi.tum.de/en/staff/seitz-florian/&quot;&gt;Web Page&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Seitz, Florian</a> (2015):</strong> Remote sensing of storage fluctuations of poorly gauged reservoirs and State Space Model (SSM)-based estimation. <em>Remote Sensing</em>, <strong>7(12)</strong>, 17113-17134, <a class="text-linkwrap doi-link" href="https://doi.org/10.3390/rs71215872" target="_blank">https://doi.org/10.3390/rs71215872</a></h1>
+<p class="howtocite"><small><span class="glyphicon glyphicon-bullhorn" aria-hidden="true"></span> <strong>Always quote citation above when using data!</strong> You can download the citation in several formats below.</small></p>
+<p class="data-maintenance-dates"><small><span class="glyphicon glyphicon-calendar" aria-hidden="true"></span> <span title="Published: 2015-12-11T20:33:12"><strong>Published:</strong> 2015-12-11</span> • <span title="DOI registered: 2015-12-11T20:33:43"><strong>DOI registered:</strong> 2015-12-11</span></small></p>
+<p class="data-buttons"><a rel="nofollow describedby" title="Export citation to Reference Manager, EndNote, ProCite" href="?format=citation_ris" class="actionbuttonlink"><span class="actionbutton">RIS Citation</span></a><a rel="nofollow describedby" title="Export citation to BibTeX" href="?format=citation_bibtex" class="actionbuttonlink"><span class="actionbutton"><span style="font-variant:small-caps;">BibTeX</span> Citation</span></a><a id="text-citation-link" rel="nofollow" title="Export citation as plain text" href="?format=citation_text" target="_blank" class="actionbuttonlink share-link"><span class="actionbutton">Text Citation</span></a><span class="separator"></span><a id="share-button" rel="nofollow" class="popover-link actionbuttonlink" href="//www.pangaea.de/nojs.php" data-title="Share Dataset on Social Media"><span class="actionbutton" title="Share Dataset on Social Media"><span class="glyphicon glyphicon-share"></span> Share</span></a><span class="separator"></span><a rel="nofollow" target="_blank" title="Display events in map" href="//www.pangaea.de/advanced/map-dataset-events.php?id=855779&amp;viewportBBOX=59.98,45.19,59.98,45.19" class="actionbuttonlink"><span class="actionbutton">Show Map</span></a><a rel="nofollow" title="Display events in Google Earth" href="?format=events_kml" class="actionbuttonlink"><span class="actionbutton">Google Earth</span></a><span data-badge-type="1" data-doi="10.1594/PANGAEA.855779" data-badge-popover="right" data-hide-no-mentions="true" class="altmetric-embed sep-before"></span><span class="sep-before" id="usage-stats"></span></p>
+<div class="clearfix"></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Abstract:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="abstract">The Aral Sea is located in an arid region with much sand and salt deposits in the surrounding barren open land. Hence, significant displacements of sediments into the lakebed by the action of wind, water, gravity, or snow are likely. The bathymetry of the lake was last observed in the 1960s, and within the last half century, the structure of the lakebed has changed.</div>
+<div class="abstract">Based on satellite observations of the temporal changes of shoreline (Landsat optical remote sensing) and water level (multi-mission satellite altimetry) over more than one decade an updated bathymetric chart for the East Basin of the Aral Sea has been generated. During this time, the geometry of the shallow East Basin experienced strong fluctuations due to the occurrence of periods of drying and strong inflow. By the year 2014 the East Basin fell dry. The dynamic behavior of the basin allowed for estimating the lake's bathymetry from a series of satellite-based information.</div>
+<div class="abstract">The river mouth made its impression in the present East Aral Sea, because its shrinking led to the inflow of much sediment into the lake's interior. In addition, salt deposits along the shorelines increased the corresponding elevation, a phenomenon that is more pronounced in the reduced lakebed because of increased salinity.</div>
+<div class="abstract">It must be noted that height estimates from satellite altimetry were only possible down to a minimum elevation of 27 m above sea level due to a lack of reliable altimetry data over the largely reduced water surface. In order to construct a complete bathymetric chart of the lakebed of the East Aral Sea heights below 27 m were obtained solely from Landsat optical images following the SRB (Selected Region Boundary) approach as described by Singh et al. (2015).</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Further details:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging">Overview of the bathymetric chart of the East Aral Sea. <a class="text-linkwrap handle-link" href="https://hdl.handle.net/10013/epic.46456.d001" target="_blank">hdl:10013/epic.46456.d001</a><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to this publication..." aria-label="Search PANGAEA for other datasets related to this publication" href="//www.pangaea.de/?q=@ref77590"></a></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Coverage:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging geo"><em class="unfarbe">Latitude: </em><span class="latitude">45.190000</span><em class="unfarbe"> * Longitude: </em><span class="longitude">59.980000</span></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Event(s):</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging geo"><strong><a target="_blank" href="http://en.wikipedia.org/wiki/Aral_Sea">Aral_Sea</a></strong><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Aral_Sea'..." aria-label="Search PANGAEA for other datasets related to 'Aral_Sea'" href="//www.pangaea.de/?q=event:label:Aral_Sea"></a><em class="unfarbe"> * Latitude: </em><span class="latitude">45.190000</span><em class="unfarbe"> * Longitude: </em><span class="longitude">59.980000</span><em class="unfarbe"> * Location: </em><span>Kazakhstan, Uzbekistan, Central Asia</span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Kazakhstan, Uzbekistan, Central Asia'..." aria-label="Search PANGAEA for other datasets related to 'Kazakhstan, Uzbekistan, Central Asia'" href="//www.pangaea.de/?q=location:%22Kazakhstan,%20Uzbekistan,%20Central%20Asia%22"></a><em class="unfarbe"> * Method/Device: </em><span>Multiple investigations</span> (MULT)<a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Multiple investigations'..." aria-label="Search PANGAEA for other datasets related to 'Multiple investigations'" href="//www.pangaea.de/?q=method:%22Multiple%20investigations%22"></a></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">License:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging"><span><a href="https://creativecommons.org/licenses/by/3.0/" class="license-icon-CC-BY" rel="license" target="_blank">Creative Commons Attribution 3.0 Unported</a> (CC-BY-3.0)</span></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Size:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging">156.7 MBytes</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-21 col-md-20 col-sm-24 col-xs-24 col-lg-offset-3 col-md-offset-4"><div class="text-block top-border">
+<h2 id="download">Download Data</h2>
+<p><a rel="nofollow" id="static-download-link" class="dl-link notrack" href="https://hs.pangaea.de/Maps/aral_sea_bathy/new_bathy.zip" target="_self">Download dataset</a></p>
+</div></div></div><div id="recommendations"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer-wrapper" class="top-border hidden-print">
+  <div class="container-fluid">
+    <footer class="row"><!-- volle Screen-Breite -->
+      <div class="content-wrapper"><!-- max. Breite -->
+        <div class="blindspalte col-lg-3 col-md-4 col-sm-4 col-xs-4"></div>
+        <div id="footer-hosted-by-area" class="col-lg-21 col-md-9 col-sm-24 col-xs-24">
+          <div class="col-lg-12 col-md-24 col-sm-24 col-xs-24">
+            <div class="headline underlined">
+              PANGAEA is hosted by
+            </div>
+            
+            <div>
+              <p>
+                Alfred Wegener Institute, Helmholtz Center for Polar and Marine Research (AWI)<br/>
+                Center for Marine Environmental Sciences, University of Bremen (MARUM)
+              </p>
+            </div>
+
+            <div class="headline underlined">
+              The System is supported by
+            </div>
+            
+            <div>
+              <p>
+                The European Commission, Research<br/>
+                Federal Ministry of Research, Technology and Space (BMFTR)<br/>
+                Deutsche Forschungsgemeinschaft (DFG)<br/>
+                International Ocean Discovery Program (IODP)
+              </p>
+            </div>
+
+            <div class="headline underlined">
+              Citation
+            </div>
+
+            <div>
+              <p>
+                <strong>Felden, J; Möller, L; Schindler, U; Huber, R; Schumacher, S; Koppe, R; Diepenbroek, M; Glöckner, FO (2023):</strong>
+                PANGAEA &ndash; Data Publisher for Earth &amp; Environmental Science. <em>Scientific Data</em>, <strong>10(1)</strong>, 347,
+                <a class="text-linkwrap doi-link" href="https://doi.org/10.1038/s41597-023-02269-x" target="_blank">https://doi.org/10.1038/s41597-023-02269-x</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-md-24 col-sm-24 col-xs-24">
+            <div class="headline underlined">
+              PANGAEA is certified by
+            </div>
+            
+            <div>
+              <a href="//www.worlddatasystem.org/" target="_blank" title="World Data System">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-wds-block.png" alt="World Data System">
+              </a>
+              <a href="//www.wmo.int/" target="_blank" title="World Meteorological Organization">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-wmo-block.png" alt="World Meteorological Organization">
+              </a>
+              <a href="//www.coretrustseal.org/" target="_blank" title="CoreTrustSeal">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-coretrustseal-block.png" alt="CoreTrustSeal">
+              </a>
+            </div>
+          </div>
+        </div>
+                
+        <div id="footer-menu-area" class="col-lg-24 col-md-24 col-sm-24 col-xs-24">
+          <div class="blindspalte col-lg-3 col-md-4 col-sm-4 col-xs-4"></div>
+          <div id="footer-menu-wrapper" class="col-lg-21 col-md-20 col-sm-24 col-xs-24">
+            <nav id="footer-nav">
+              <ul>
+                <li id="about-legal-notice">
+                  <a href="//www.pangaea.de/about/legal.php">Legal notice</a>
+                </li>
+                <li id="about-term">
+                  <a href="//www.pangaea.de/about/terms.php">Terms of use</a>
+                </li>
+                <li id="about-privacy-policy">
+                  <a href="//www.pangaea.de/about/privacypolicy.php">Privacy policy</a>
+                </li>
+                <li id="about-cookies">
+                  <a href="//www.pangaea.de/about/cookies.php">Cookies</a>
+                </li>
+                <li id="about-jobs">
+                  <a href="//www.pangaea.de/about/jobs.php">Jobs</a>
+                </li>
+                <li id="about-contact">
+                  <a href="//www.pangaea.de/contact/">Contact</a>
+                </li>
+              </ul>
+            </nav>
+            <div class="clearfix"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

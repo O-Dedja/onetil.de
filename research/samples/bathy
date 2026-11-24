@@ -1,0 +1,43 @@
+/* DATA DESCRIPTION:
+Citation:	Piontkovski, Sergey; Aladin, N V (2008): Bathymetry of the Aral Sea [dataset]. Institute of Biology of the Southern Seas, National Academy of Sciences of Ukraine, Sevastopol, PANGAEA, https://doi.org/10.1594/PANGAEA.694002, 
+	In: Piontkovski, Sergey; Agafonov, E A; Akhundova; Akimov, A I; Aladin, N V; Altukhov, Dennis; Andreev, N I; Babanazarova, O V; Babayev, G B; Baksheeva, I P; Baldina, E P; Balymbetov, Kyanish S; Belyakov, Y M; Belyakov, U M; Belyakova, O M; Berg, Lev; Bezborodov, A A; Bileva, O K; Bobko, N I; Boguslavsky, S G; Boltachev, A R; Buivolova, O G; Burlakova, Z P; Ctelmach, L V; Danilenko, A F; Daribaev, A K; Demin, B D; Elibaev; Elmuratov, A E; Erekeev, U E; Eshimbaev; Finenko, Z Z; Georgieva, L V; Goubanova, A D; Greze, V N; Gvozdeva, D L; Hlystov, A Z; Hlystov, N Z; Ilin, Yuri P; Isaeva, F A; Kaminskiy, S T; Karakash, A I; Karnaushenko, N N; Kazakhbaev, S K; Khalturin, Vladimir I; Khlistov, A Z; Kiruhin, V G; Kiryuhin, V G; Kolesnikov, A N; Konovalov, Sergey K; Konovalov, Sergey S; Korol, Dobr; Koroleva, N N; Kortunova, T A; Kotovschikov, B B; Kovalev, Aleksandr V; Kovaleva, Tamara; Koveshnikov, L A; Kovrigina, N P; Krasheninnikov, Boris N; Kravtsov, G L; Krupa, Elena; Kuzmenko, Ludmila V; L'vov, V V; Maksimova, M P; Malinovskaya, A S; Man'kovsky, V I; Man'kovsky, Victor I; Mankovskaya, L I; Manzhos, Ludmila; Markov, A; Melnik, T; Melnikov, V V; Mihaylov, N N; Mishonov, Alexey V; Moryakova, V K; Nikolaev, Vladimir M; Novoselov, A A; Orlova, M I; Ostrovskaya, Nadezhda A; Panina, Oksana; Paranichev, L G; Pastuhov, A F; Pavlenko, N M; Pavlovskaya, T V; Plotnikov, V A; Plotnikov, I S; Polikarpov, Igor G; Popova, E; Prokhorenko, Yuri A; Prusova, I Yu; Rezen'kov, E M; Romanov, A S; Rossov, V V; Rusakova, O M; Saduakasova, R E; Samodurov, A S; Sazina; Senichkina, Ludmila G; Shalovenkov, Nikolai N; Shemshura, V E; Sherbatenko, P; Sheremeteva, A I; Shmeleva, Alexandra A; Shumakova, G V; Shumchenko, O A; Shurov, S V; Sidko, A F; Sitnikov, I F; Skopintsev, B A; Skryabin, V A; Smirnov, E V; Solov'ev, Mark V; Stel'makh, Lyudmila V; Stuge, Tamara S; Svirina, Ekaterina; Sychev, V I; Sysoev, A; Tagibergenov; Tamoikin, I Yu; Terehin, Yu V; Tolkachenko, Georgy A; Troshina, T; Vapnyar, D U; Vasilev, A S; Vladimirov, V L; Voronova, O; Voskresensky, V N; Yanchilenko, A G; Yastreb, B P; Yastreb, V P; Yunev, Oleg A; Zaika, Viktor E; Zhorov, S V (2002): The Global Plankton Database: an inventory and data from the Former Soviet Union expeditions [dataset publication series]. PANGAEA, https://doi.org/10.1594/PANGAEA.712421
+Related to:	Piontkovski, Sergey (2002): The Global Plankton Database: an inventory and data from the former Soviet Union expeditions. Darwin Initiative for the Survival of Species (Intas INFO 00-059), NATO Science for Stability TU-Black Sea project (1994-1997), NATO Science for Peace project (1999-2002); Plymouth Marine Laboratory, United Kingdom; Institute of Biology of the Southern Seas & Marine Hydrophysical Institute, Sevastopol, Ukraine; Institute of Zoology of Azerbaijan Academy of Sciences, Baku, Azerbaijan; Institute of Zoology, Almaty, Kazakhstan, CD-ROM
+Coverage:	MEDIAN LATITUDE: 45.335185 * MEDIAN LONGITUDE: 59.555544 * SOUTH-BOUND LATITUDE: 43.950000 * WEST-BOUND LONGITUDE: 58.283300 * NORTH-BOUND LATITUDE: 46.750000 * EAST-BOUND LONGITUDE: 60.983300
+	DATE/TIME START: 1980-06-30T12:00:00 * DATE/TIME END: 1980-06-30T12:00:00
+Event(s):	Aral_Sea (URI: http://en.wikipedia.org/wiki/Aral_Sea) * LATITUDE: 45.190000 * LONGITUDE: 59.980000 * LOCATION: Kazakhstan, Uzbekistan, Central Asia * METHOD/DEVICE: Multiple investigations (MULT)
+Parameter(s):	DATE/TIME (Date/Time) * GEOCODE
+	LATITUDE (Latitude) * GEOCODE
+	LONGITUDE (Longitude) * GEOCODE
+	Sample code/label (Sample label) * PI: Aladin, N V
+	Depth, bathymetric [m] (Bathy depth) * PI: Aladin, N V
+License:	Creative Commons Attribution 3.0 Unported (CC-BY-3.0) (URI: https://creativecommons.org/licenses/by/3.0/)
+Size:	54 data points
+*/
+Date/Time	Latitude	Longitude	Sample label	Bathy depth [m]
+1980-06-30	43.9500	58.8667	22_1	12.5
+1980-06-30	44.0167	60.1333	18_1	8.3
+1980-06-30	44.0833	60.3333	17_1	9.0
+1980-06-30	44.5833	60.5833	14_1	20.1
+1980-06-30	44.6333	58.3000	78-1	35.5
+1980-06-30	44.6333	58.5500	77-1	22.0
+1980-06-30	44.6333	58.8667	76-1	12.0
+1980-06-30	44.7167	58.2833	30_1	11.2
+1980-06-30	44.7333	60.5833	13_1	21.0
+1980-06-30	44.8833	58.2833	31_1	15.0
+1980-06-30	45.0500	58.3333	32-1	21.2
+1980-06-30	45.0500	58.4833	64-1	53.5
+1980-06-30	45.0500	58.7167	63-1	15.5
+1980-06-30	45.1667	58.3833	33-1	21.0
+1980-06-30	45.1667	60.8333	10_1	15.5
+1980-06-30	45.7667	60.9833	6_1	9.8
+1980-06-30	45.8000	59.4833	42-1	15.0
+1980-06-30	45.8500	59.2167	41-1	13.2
+1980-06-30	45.9667	59.0000	39-1	9.8
+1980-06-30	45.9833	59.2167	40-1	12.5
+1980-06-30	46.0833	60.9167	4_1	6.0
+1980-06-30	46.1500	59.7833	47-1	28.0
+1980-06-30	46.2167	60.7167	52-1	17.5
+1980-06-30	46.3167	59.6333	45-1	19.5
+1980-06-30	46.3167	60.6833	53-1	19.5
+1980-06-30	46.5000	60.1833	56-1	29.0
+1980-06-30	46.7500	60.6500	60-1	11.8

@@ -1,0 +1,1411 @@
+
+
+
+
+
+<!-- get profile image -->
+
+
+<!-- load menu -->
+
+
+
+
+<!DOCTYPE html>
+<html class="h-100">
+<head>
+	<meta charset="utf-8">
+
+	<title>Water Level Time Series from Satellite Altimetry | Database for Hydrological Time Series of Inland Waters (DAHITI)</title>
+		<meta charset="utf-8">
+	<meta name="keywords" content="DAHITI water level time series altimetry multi mission topex poseidon jason1 jason2 ers1 ers2 envisat saral cryosat2 hy2a">
+	<meta name="description" content="DAHITI - Database for Hydrological Time Series of Inland Waters (DAHITI) provides water level time series from multi-mission satellite altimetry">
+	<meta name="robots" content="index,follow">
+	<meta name="publisher" content="Deutsches Geodätisches Forschungsinstitut der Technischen Universität München (DGFI-TUM)">
+	<meta name="author" content="Deutsches Geodätisches Forschungsinstitut der Technischen Universität München (DGFI-TUM)">	
+	<meta name="generator" content="kss-node"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<!-- Styleguide Font - DO NOT DELETE --->
+
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	
+	<script type="text/javascript" src="/media/libs/jquery/jquery-3.6.4.min.js"></script>
+
+	<link rel="stylesheet" href="/media/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+	<script type="text/javascript" src="/media/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+	
+	<link rel="stylesheet" href="/media/css/default_tum_v3.css">
+	
+	<script src="/media/libs/apex-charts/apexcharts.min.js"></script>
+	
+	<!-- Piwik -->
+	<script type="text/javascript">
+		var _paq = _paq || [];
+		/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+		_paq.push(['trackPageView']);
+		_paq.push(['enableLinkTracking']);
+		(function() {
+			var u="https://www3.dgfi.tum.de/piwik/";
+			_paq.push(['setTrackerUrl', u+'piwik.php']);
+			_paq.push(['setSiteId', '11']);
+			var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+			g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
+		})();
+	</script>
+	<!-- End Piwik Code -->
+	
+	<!-- Piwik Image Tracker-->
+	<noscript><img src="https://www3.dgfi.tum.de/piwik/piwik.php?idsite=11&rec=1" style="border:0" alt="" /></noscript>
+	<!-- End Piwik -->
+	
+</head>
+<body class="d-flex flex-column h-100" style="background-color: #f0f3f5;">	
+	
+		<header class="top-menu p-3 mb-3 border-bottom bg-light shadow-sm">
+			<div class="container ">
+				<div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+					<a class="d-flex align-items-center mb-2 mb-lg-0 link-body-emphasis text-decoration-none me-3" href="/en/" style="font-family: 'PTSansNarrow'; font-weight: bold; font-size:20px; color:#444444;">DAHITI</a>
+										
+					<ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+						
+							
+								<li class="nav-item dropdown me-3">
+									<a class="nav-link dropdown dropdown-toggle" href="/en/products/" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px; color:#444444;">Products</a>								
+									<ul class="dropdown-menu shadow-sm">
+										
+											
+												<li><a class="dropdown-item" href="/en/products/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Products</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/water-level-altimetry/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Water Level (Altimetry)</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/surface-area/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Surface Area</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/water-occurrence-mask/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Water Occurrence Mask</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/land-water-mask/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Land Water Mask</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/volume-variation/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Volume Variation</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/hypsometry/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Hypsometry</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/bathymetry/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Bathymetry</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/water-level-hypsometry/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Water Level (Hypsometry)</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/water-surface-slope/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Water Surface Slope</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/products/river-tides/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">River Tides</a></li>
+											
+																			
+									</ul>
+								</li>
+							
+						
+							
+								<li class="nav-item dropdown me-3">
+									<a class="nav-link dropdown dropdown-toggle" href="/en/virtual-stations/" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px; color:#444444;">Virtual Stations</a>								
+									<ul class="dropdown-menu shadow-sm">
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Countries</a></li>
+											
+										
+											
+												<li><div class="dropdown-divider"></div></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/africa/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Africa</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/asia/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Asia</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/australia/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Australia</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/europe/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Europe</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/north-america/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">North America</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/virtual-stations/south-america/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">South America</a></li>
+											
+																			
+									</ul>
+								</li>
+							
+						
+							
+								<li class="nav-item me-3">
+									<a class="nav-link" href="/en/map/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px; color:#444444;">Map</a>
+								</li>
+							
+						
+							
+								<li class="nav-item dropdown me-3">
+									<a class="nav-link dropdown dropdown-toggle" href="/en/tools/" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px; color:#444444;">Tools</a>								
+									<ul class="dropdown-menu shadow-sm">
+										
+											
+												<li><a class="dropdown-item" href="/en/api/doc/v2/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">API (Version 2)</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/tools/scripts/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Scripts</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/tools/converter/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Converter</a></li>
+											
+																			
+									</ul>
+								</li>
+							
+						
+							
+								<li class="nav-item dropdown me-3">
+									<a class="nav-link dropdown dropdown-toggle" href="/en/" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px; color:#444444;">More</a>								
+									<ul class="dropdown-menu shadow-sm">
+										
+											
+												<li><a class="dropdown-item" href="/en/publications/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Publications</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/projects-memberships-cooperations/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Projects, Memberships, Cooperations, ...</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/frequently-asked-questions/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">FAQ</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/request-target/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Lake/River not found?</a></li>
+											
+										
+											
+												<li><a class="dropdown-item" href="/en/links/" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;">Links</a></li>
+											
+																			
+									</ul>
+								</li>
+							
+						
+					</ul>			
+					
+					<form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search" style="margin-right:30px; width:350px;">
+						<div class="input-group"> <!--style="box-shadow: 10px 5px 5px #999999;"-->
+							<input type="text" class="form-control" placeholder="Search Continents, Countries, Stations " list="list-search-items" id="input-search" aria-label="Search" style="font-family: 'PTSansNarrow', sans-serif; font-size:18px;"  autocomplete="off">
+							<button class="btn btn-secondary" type="button" id="button-addon2" onclick='search()'>Go</button>
+							<datalist id="list-search-items" style="font-size:30px;"></datalist>					
+						</div>
+					</form>	
+					
+					<div class="dropdown">
+						<a class="nav-link dropdown dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+						<img src="/media/img/img_profile_default.png" alt="avatar" class="rounded-circle" style="height:40px;">
+							<!--<img src="https://i.pravatar.cc/100" alt="avatar" class="rounded-circle" style="height:40px;">-->
+						</a>
+						<div class="dropdown-menu dropdown-menu-lg-end w-300">
+
+							<div class="mb-3" style="text-align:center;">
+								<img src="/media/img/img_profile_default.png" alt="avatar" class="rounded-circle" style="height:40px; margin-top: 20px;"><br>
+								
+									<span style="color: #444444; font-size: 12px; font-weight: bold; font-family: 'Open Sans', sans-serif;">Not logged in</span>
+								
+							</div>	
+							
+							<div class="dropdown-divider"></div>
+							
+							
+								
+								<form class="px-3 py-2" method="POST" action="/en/login/">
+									<input type="hidden" name="csrfmiddlewaretoken" value="Jl8hqzkpq092TGy1bPgOYNNmJDNy2DWXWjo7Z71mYMBgzpwB4MqPee11IxBXfJ6D">
+									
+									<div class="mb-4" style="align: center">
+										<label for="labelUsername" class="form-label" style="color: #444444; font-size: 15px; font-family: 'Open Sans', sans-serif;">Username</label>
+										<input type="username" name="username" value='' class="form-control form-control-sm" id="username" placeholder="Username">
+									</div>
+									
+									<div class="mb-3">
+										<label for="labelPassword" class="form-label" style="color: #444444; font-size: 15px; font-family: 'Open Sans', sans-serif;">Password</label>
+										<input type="password" name='password' value='' class="form-control form-control-sm" id="password" placeholder="Password">
+									</div>
+									
+									<!--<div class="mb-3">
+										<div class="form-check">
+											<input type="checkbox" class="form-check-input" id="dropdownCheck">
+											<label class="form-check-label" for="dropdownCheck">
+												Remember me
+											</label>
+										</div>
+									</div>-->
+									
+									<div class="btn-group">
+										<button type="submit" class="btn btn-sm btn-primary" style="min-width: 250px;">Sign in</button>
+									</div>
+								</form>
+								
+								<div class="dropdown-divider"></div>
+
+								<div class="px-3 py-2">
+									<div class="btn-group">
+										<button type="submit" class="btn btn-sm btn-primary" style="min-width: 250px;" onclick="location.href='/en/register/'">Register</button>
+									</div>
+								</div>
+								
+								<div class="dropdown-divider"></div>
+								
+								<div class="nav-item">
+									<a href="/en/password/" data-rr-ui-event-key="#!" class="px-3 nav-link" style="font-size: 13px">
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user me-2 text-900"><g><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></g></svg>
+										<span class="text-1000">Password forgotten</span>
+									</a>
+								</div>						
+							
+													
+						</div>
+					</div>
+				
+				</div>
+			</div>
+		</header>
+		<div class="top-menu-spacer" aria-hidden="true"></div>
+  
+	
+	
+	
+		<!--<div class="container">	
+			<div class="alert alert-warning" role="alert">
+				<b>IMPORTANT</b>: The API (Version 1) is deprecated and will be deactivated on 1 July 2024. Please switch to the API (Version 2) which is described in detail <a href="/en/api/doc/v2/">here</a>.
+			</div>			
+		</div>-->
+	
+	
+	
+		
+		<div class="container">
+			<div class="my-2 p-2 bg-body rounded shadow-sm">
+				<div id="carousel-image-header" class="carousel slide" data-bs-ride="carousel">
+					<div class="carousel-inner">
+						<div class="carousel-item active">
+							<img src="/media/img/product_water_level_altimetry_1300x400.png" class="d-block w-100" alt="Water Level Time Series from Satellite Altimetry">
+							<div class="carousel-title">									
+								Water Level Time Series from Satellite Altimetry						
+							</div>					
+						</div>						
+					</div>					
+				</div>
+			</div>		
+		</div>
+		
+	
+	
+	
+	
+		
+
+		
+	
+	
+
+	<div class="container">
+		<div class="my-3 p-3 bg-body rounded shadow-sm">
+		
+			<div>
+					
+					<p><i>Content:</i> <a href='#general'>General</a> | <a href='#altimeter_data'>Altimeter Data</a> | <a href='#processing_strategy'>Processing Strategy</a> | <a href='#data_holding'>Data Holding</a> | <a href='#data_version'>Data Versions</a> | <a href='#data_format'>Data Formats</a> | <a href='#citation'>Citation</a></p>
+					
+					<h6 id="general"><b>General</b></h6>
+					
+					<div class="row">
+						<div class="col-md-6"><p style="text-align: justify;">Satellite altimetry has the potential to measure water levels of lakes, reservoirs, rivers and wetlands from space. 
+							However, satellite altimetry is limited due to its measuring technique, since it can only measure in nadir direction which means that the inland water body has to be crossed.
+							The accuracy of the water level time series vary between few centimeters for large lakes and few decimeters for small rivers.	
+							
+							The temporal resolution of the water level time series depends on the used altimeter satellites (e.g. 10 days for Jason-3, 35 days for Envisat) and the number of tracks crossing the inland water body.	
+							The combination of different altimeter missions can increase the temporal resolution.
+							The figure (left) shows the water level time series of Ray Roberts located in the United Stats which is based on Jason-2/-3 (blue) and Jason-3 real-time data (red).
+							Real-time data allows us to create water level time series with a delay of 1-2 days after the altimeter satellite crossed the inland water body.							
+						</div>
+						<div class="col-md-6">
+							<figure class="figure">
+								<img class="figure-img img-fluid rounded" src="/media/img/product_water_level_altimetry_ray_roberts.png" alt="Example of Water Level Time Series from Satellite Altimetry">
+							</figure>
+						</div>
+					</div>
+										
+					<h6 id="altimeter_data"><b>Altimeter Satellites</b></h6>
+					
+					<p>For the estimation of water heights, multi-mission altimeter data are used. The following figure gives an overview of the past, current and future altimeter missions since 1985.
+						
+					<script language="javascript" type="text/javascript" src="/media/libs/jqplot/jquery.min.js"></script>
+					<script language="javascript" type="text/javascript" src="/media/libs/jqplot/jquery.jqplot.min.js"></script>
+					<link rel="stylesheet" type="text/css" href="/media/libs/jqplot/jquery.jqplot.css" />
+					<script type="text/javascript" src="/media/libs/jqplot/plugins/jqplot.highlighter.min.js"></script>
+					<script type="text/javascript" src="/media/libs/jqplot/plugins/jqplot.cursor.min.js"></script>
+					<script type="text/javascript" src="/media/libs/jqplot/plugins/jqplot.dateAxisRenderer.min.js"></script>
+					<script type="text/javascript" src="/media/libs/jqplot/plugins/jqplot.pointLabels.min.js"></script>
+					
+					<script type="text/javascript">
+						
+						var today = new Date();
+						var dd = today.getDate();
+						var mm = today.getMonth()+1; //January is 0!
+
+						var yyyy = today.getFullYear();
+						if(dd<10){
+						    dd='0'+dd;
+						} 
+						if(mm<10){
+						    mm='0'+mm;
+						} 
+						var cur_date = yyyy+'-'+mm+'-'+dd;
+						last_year = "2025";
+						last_date = "2024-12-01";
+						
+						var labels = new Array();
+						series = new Array();
+						
+						// missions
+							var geosat_gm = new Array();
+							geosat_gm.push(new Array('1985-03-30',-3.25,'Geosat GM'));
+							geosat_gm.push(new Array('1986-09-30',-3.25,''));
+							series.push({ color:'#c1dcac',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var geosat = new Array();
+							geosat.push(new Array('1986-11-08',-3.75,'Geosat'));
+							geosat.push(new Array('1989-12-29',-3.75,''));
+							series.push({ color:'#c1dcac',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var topex = new Array();
+							topex.push(new Array('1992-09-25',-2.5,'Topex'));
+							topex.push(new Array('2002-08-15',-2.5,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var topex_em = new Array();
+							topex_em.push(new Array('2002-09-20',-3,'Topex EM'));
+							topex_em.push(new Array('2005-10-04',-3,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+								
+							var jason1 = new Array();
+							jason1.push(new Array('2002-01-15',-2.0,'Jason-1'));
+							jason1.push(new Array('2009-01-26',-2.0,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var jason1_em = new Array();
+							jason1_em.push(new Array('2009-02-10',-2.5,'Jason-1 EM'));
+							jason1_em.push(new Array('2012-03-03',-2.5,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var jason1_gm = new Array();
+							jason1_gm.push(new Array('2012-05-07',-2.0,'Jason-1 GM'));
+							jason1_gm.push(new Array('2013-07-01',-2.0,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+						/*	var jason1_gm_future = new Array();
+							jason1_gm_future.push(new Array(cur_date,-2.0,''));
+							jason1_gm_future.push(new Array(last_date,-2.0,''));
+							series.push({ color:'#f9e3ef',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})*/
+								
+							var jason2 = new Array();
+							jason2.push(new Array('2008-06-22',-3,'Jason-2'));
+							jason2.push(new Array('2016-10-02',-3,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var jason2_em = new Array();
+							jason2_em.push(new Array('2016-10-02',-2.5,'Jason-2 EM'));
+							jason2_em.push(new Array('2017-05-17',-2.5,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var jason2_gm = new Array();
+							jason2_gm.push(new Array('2017-07-11',-3.0,'Jason-2 GM'));
+							jason2_gm.push(new Array('2019-10-01',-3.0,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+				/*			var jason2_future = new Array();
+							jason2_future.push(new Array(cur_date,-3.0,''));
+							jason2_future.push(new Array(last_date,-3.0,''));
+							series.push({ color:'#f9e3ef',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})*/
+
+							var ers1 = new Array();
+							ers1.push(new Array('1991-08-01',-0.5,'ERS-1'));
+							ers1.push(new Array('1996-04-28',-0.5,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0,lineCap: 'butt',markerOptions: { size: 0}})
+
+							var ers2 = new Array();
+							ers2.push(new Array('1995-04-29',-1.0,'ERS-2'));
+							ers2.push(new Array('2007-09-24',-1.0,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var envisat = new Array();
+							envisat.push(new Array('2002-05-14',-1.5,'Envisat'));
+							envisat.push(new Array('2010-10-22',-1.5,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var envisat_em = new Array();
+							envisat_em.push(new Array('2010-10-26',-1.0,'Envisat EM'));
+							envisat_em.push(new Array('2012-04-08',-1.0,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat1 = new Array();
+							icesat1.push(new Array('2003-10-04',-4.0,'ICESat'));
+							icesat1.push(new Array('2003-11-19',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat1s = new Array();
+							icesat1s.push(new Array('2003-11-19',-4.0,''));
+							icesat1s.push(new Array('2004-02-17',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat2 = new Array();
+							icesat2.push(new Array('2004-02-17',-4.0,''));
+							icesat2.push(new Array('2004-06-21',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat2s = new Array();
+							icesat2s.push(new Array('2004-06-21',-4.0,''));
+							icesat2s.push(new Array('2004-10-03',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat3 = new Array();
+							icesat3.push(new Array('2004-10-03',-4.0,''));
+							icesat3.push(new Array('2004-11-08',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat3s = new Array();
+							icesat3s.push(new Array('2004-11-08',-4.0,''));
+							icesat3s.push(new Array('2005-02-17',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat4 = new Array();
+							icesat4.push(new Array('2005-02-17',-4.0,''));
+							icesat4.push(new Array('2005-06-23',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat4s = new Array();
+							icesat4s.push(new Array('2005-06-23',-4.0,''));
+							icesat4s.push(new Array('2005-10-21',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat5 = new Array();
+							icesat5.push(new Array('2005-10-21',-4.0,''));
+							icesat5.push(new Array('2005-11-24',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat5s = new Array();
+							icesat5s.push(new Array('2005-11-24',-4.0,''));
+							icesat5s.push(new Array('2006-02-22',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat6 = new Array();
+							icesat6.push(new Array('2006-02-22',-4.0,''));
+							icesat6.push(new Array('2006-06-26',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat6s = new Array();
+							icesat6s.push(new Array('2006-06-26',-4.0,''));
+							icesat6s.push(new Array('2006-10-25',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat7 = new Array();
+							icesat7.push(new Array('2006-10-25',-4.0,''));
+							icesat7.push(new Array('2006-11-27',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat7s = new Array();
+							icesat7s.push(new Array('2006-11-27',-4.0,''));
+							icesat7s.push(new Array('2007-03-12',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat8 = new Array();
+							icesat8.push(new Array('2007-03-12',-4.0,''));
+							icesat8.push(new Array('2007-04-14',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat8s = new Array();
+							icesat8s.push(new Array('2007-04-14',-4.0,''));
+							icesat8s.push(new Array('2007-10-02',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat9 = new Array();
+							icesat9.push(new Array('2007-10-02',-4.0,''));
+							icesat9.push(new Array('2007-11-05',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat9s = new Array();
+							icesat9s.push(new Array('2007-11-05',-4.0,''));
+							icesat9s.push(new Array('2008-02-17',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat10 = new Array();
+							icesat10.push(new Array('2008-02-17',-4.0,''));
+							icesat10.push(new Array('2008-03-21',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat10s = new Array();
+							icesat10s.push(new Array('2008-03-21',-4.0,''));
+							icesat10s.push(new Array('2008-10-04',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat11 = new Array();
+							icesat11.push(new Array('2008-10-04',-4.0,''));
+							icesat11.push(new Array('2008-10-19',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat11s = new Array();
+							icesat11s.push(new Array('2008-10-19',-4.0,''));
+							icesat11s.push(new Array('2008-11-25',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat12 = new Array();
+							icesat12.push(new Array('2008-11-25',-4.0,''));
+							icesat12.push(new Array('2009-03-09',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat12s = new Array();
+							icesat12s.push(new Array('2009-03-09',-4.0,''));
+							icesat12s.push(new Array('2009-03-09',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat13 = new Array();
+							icesat13.push(new Array('2009-03-09',-4.0,''));
+							icesat13.push(new Array('2009-04-11',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat13s = new Array();
+							icesat13s.push(new Array('2009-04-11',-4.0,''));
+							icesat13s.push(new Array('2009-09-30',-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var icesat14 = new Array();
+							icesat14.push(new Array('2009-09-30',-4.0,''));
+							icesat14.push(new Array('2009-10-11',-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var gfo = new Array();
+							gfo.push(new Array('2000-01-07',-3.5,'GFO'));
+							gfo.push(new Array('2008-09-07',-3.5,''));
+							series.push({ color:'#c1dcac',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0} })
+
+							var saral = new Array();
+							saral.push(new Array('2013-03-12',-0.5,'Saral'));
+							saral.push(new Array('2016-07-04',-0.5,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var saral_dp = new Array();
+							saral_dp.push(new Array('2016-07-04',-1.0,'Saral DP'));
+							saral_dp.push(new Array(cur_date,-1.0,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var saral_future = new Array();
+							saral_future.push(new Array(cur_date,-1.0,''));
+							saral_future.push(new Array(last_date,-1.0,''));
+							series.push({ color:'#def0fd',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var hy2a = new Array();
+							hy2a.push(new Array('2010-10-26',-5.0,'HY-2A'));
+							hy2a.push(new Array('2016-03-15',-5.0,''));
+							series.push({ color:'#deccb2',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var hy2a_gm = new Array();
+							hy2a_gm.push(new Array('2016-03-15',-4.5,'HY-2A GM'));
+							hy2a_gm.push(new Array('2020-09-14',-4.5,''));
+							series.push({ color:'#deccb2',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+										
+							var hy2b = new Array();
+							hy2b.push(new Array('2018-10-25',-5.0,'HY-2B'));
+							hy2b.push(new Array(cur_date,-5.0,''));
+							series.push({ color:'#deccb2',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var hy2b_future = new Array();
+							hy2b_future.push(new Array(cur_date,-5.0,''));
+							hy2b_future.push(new Array(last_date,-5.0,''));
+							series.push({ color:'#f1e7d9',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var hy2c = new Array();
+							hy2c.push(new Array('2020-09-21',-5.5,'HY-2C'));
+							hy2c.push(new Array(cur_date,-5.5,''));
+							series.push({ color:'#deccb2',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var hy2c_future = new Array();
+							hy2c_future.push(new Array(cur_date,-5.5,''));
+							hy2c_future.push(new Array(last_date,-5.5,''));
+							series.push({ color:'#f1e7d9',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var hy2d = new Array();
+							hy2d.push(new Array('2021-05-19',-4.5,'HY-2D'));
+							hy2d.push(new Array(cur_date,-4.5,''));
+							series.push({ color:'#deccb2',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var hy2d_future = new Array();
+							hy2d_future.push(new Array(cur_date,-4.5,''));
+							hy2d_future.push(new Array(last_date,-4.5,''));
+							series.push({ color:'#f1e7d9',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var cryosat2 = new Array();
+							cryosat2.push(new Array('2011-02-01 ',-3.5,'Cryosat-2'));
+							cryosat2.push(new Array(cur_date,-3.5,''));
+							series.push({ color:'#b1d769',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+
+							var cryosat2_future = new Array();
+							cryosat2_future.push(new Array(cur_date,-3.5,''));
+							cryosat2_future.push(new Array(last_date,-3.5,''));
+							series.push({ color:'#def9a9',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+
+							var sentinal3a = new Array();
+							sentinal3a.push(new Array('2016-02-16',-1.5,'Sentinel-3A'));
+							sentinal3a.push(new Array(cur_date,-1.5,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var sentinal3a_future = new Array();
+							sentinal3a_future.push(new Array(cur_date,-1.5,''));
+							sentinal3a_future.push(new Array(last_date,-1.5,''));
+							series.push({ color:'#def0fd',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+
+							var jason3 = new Array();
+							jason3.push(new Array('2016-01-17 ',-2.0,"Jason-3"));
+							jason3.push(new Array(cur_date,-2.0,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var jason3_future = new Array();
+							jason3_future.push(new Array(cur_date,-2.0,''));
+							jason3_future.push(new Array(last_date,-2.0,''));
+							series.push({ color:'#f9e3ef',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var sentinel6a = new Array();
+							sentinel6a.push(new Array('2020-11-15',-2.5,"Sentinel-6A"));
+							sentinel6a.push(new Array(last_date,-2.5,''));
+							series.push({ color:'#f0cce0',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+
+							var sentinel6a_future = new Array();
+							sentinel6a_future.push(new Array(cur_date,-2.5,''));
+							sentinel6a_future.push(new Array(last_date,-2.5,''));
+							series.push({ color:'#f9e3ef',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var icesat_2 = new Array();
+							icesat_2.push(new Array('2018-09-15 ',-4.0,""));
+							icesat_2.push(new Array(cur_date,-4.0,''));
+							series.push({ color:'#f2ee81',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var icesat_2_future = new Array();
+							icesat_2_future.push(new Array(cur_date,-4.0,"ICESat-2"));
+							icesat_2_future.push(new Array(last_date,-4.0,''));
+							series.push({ color:'#fffed8',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0}})
+							
+							var swot = new Array();
+							swot.push(new Array('2021-09-01',-3.0,'SWOT'));
+							swot.push(new Array(last_date,-3.0,''));
+							series.push({ color:'#efefef',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0} })
+
+							var sentinel3b = new Array();
+							sentinel3b.push(new Array('2018-04-25',-0.5,'Sentinel-3B'));
+							sentinel3b.push(new Array(cur_date,-0.5,''));
+							series.push({ color:'#b5d4ed',lineWidth: 20.0, lineCap: 'butt',markerOptions: { size: 0} })
+
+							var sentinal3b_future = new Array();
+							sentinal3b_future.push(new Array(cur_date,-0.5,''));
+							sentinal3b_future.push(new Array(last_date,-0.5,''));
+							series.push({ color:'#def0fd',lineWidth: 20.0, lineCap: 'butt', markerOptions: { size: 0}})
+							
+							var cdate = new Array();
+							cdate.push(new Array(cur_date,-0));
+							cdate.push(new Array(cur_date,-10));	
+							series.push({ color:'#333333',lineWidth: 2,markerOptions: { size: 0}})
+							
+
+					</script>
+						<figure class="figure">
+							<div id="chartdiv" style="height:350px; width:920px; border:0px solid #000000; margin-left:-70px; padding:0px;"></div>
+						</figure>
+						<script type="text/javascript">	
+
+						var grid = {
+							gridLineWidth: 1.5,
+							gridLineColor: 'rgb(235,235,235)',
+							background: '#fefefe',
+							borderColor: '#333333',   
+							borderWidth: 2.0,
+							drawGridlines: true
+						};
+
+						$(document).ready(function(){
+							var plot1 = $.jqplot('chartdiv', [
+								geosat_gm, geosat, 
+								topex, topex_em, jason1, jason1_em, jason1_gm, jason2, jason2_em, jason2_gm,
+								ers1, ers2, envisat, envisat_em,
+								icesat1,icesat1s,icesat2,icesat2s,icesat3,icesat3s,icesat4,icesat4s,icesat5,icesat5s,icesat6,icesat6s,icesat7,icesat7s,icesat8,icesat8s,icesat9,icesat9s,icesat10,icesat10s,icesat11,icesat11s,icesat12,icesat12s,icesat13,icesat13s,icesat14,
+								gfo,
+								saral, saral_dp, saral_future,
+								hy2a, hy2a_gm,
+								hy2b, hy2b_future,
+								hy2c, hy2c_future,
+								hy2d, hy2d_future,
+								cryosat2,cryosat2_future,	
+								sentinal3a, sentinal3a_future, jason3, jason3_future,  sentinel6a, sentinel6a_future, icesat_2, icesat_2_future, swot, sentinel3b,sentinal3b_future,
+								cdate
+								],
+								{
+								//title:'Data Point Highlighting',
+								grid: grid,
+								axesDefaults: {			
+									//showTickMarks:false
+								},
+								axes:{					
+									xaxis:{
+										renderer: $.jqplot.DateAxisRenderer,
+										tickOptions:{ 
+											formatString: "<span style='color:#333333;'>%Y</b>",
+											showMark: true
+										},
+										min: "1985-01-01 00:00",
+										max: last_year+"-01-01 00:00",
+										tickInterval: "2 years"
+									},
+									yaxis:{
+
+										min: -6.0,
+										max: 0,
+										tickInterval: 0.5,
+										tickOptions:{
+											formatString:' ',
+											showMark: false
+										}
+									}
+								},
+								/*legend: {
+									show: false,
+									location: 'ne',
+									xoffset: 12,
+									yoffset: 12
+									
+								},*/
+								/*highlighter: {					
+									show: true,
+									sizeAdjust: 7.5,
+									tooltipContentEditor: function (str, seriesIndex, pointIndex, plot) {
+																
+										var _date = plot.data[seriesIndex][pointIndex][0];						
+										var _height = Math.round(plot.data[seriesIndex][pointIndex][1]*100.0)/100.0;						
+										var html = "<div>";
+										html += "<table border='0' cellpadding='1' cellspacing='1'>";
+										html += "<tr>";
+											html += "<td style='font-size: 10px; color:#333333;'><span >Date:</span></td>";
+											html += "<td style='font-size: 10px; color:#333333;'>"+_date+"</td>";
+										html += "<tr>";
+											html += "<td style='font-size: 10px; color:#333333;'>Height:</td>";
+											html += "<td style='font-size: 10px; color:#333333;'>"+_height+" m</td>";
+										html += "</tr>";
+										html += "</table>";
+										html += "</div>";
+										
+										return html;
+									}
+								},*/			
+								/*cursor: {					
+									show: true,
+									showTooltip: false,
+									zoom: true
+								},*/
+								 seriesDefaults: {
+									showMarker: true,
+									lineWidth: 20.0,
+									pointLabels: { show:true, location: 'e',  xpadding: 5.0 },			
+									
+								},
+								series: series
+								/*[
+									{	color:'#c1dcac',
+										lineWidth: 20.0,
+										markerOptions: { size: 0}
+										
+									}
+									,
+									{ color:'#c1dcac',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#f0cce0',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#f0cce0',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#f0cce0',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#b5d4ed',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#b5d4ed',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#b5d4ed',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#b5d4ed',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#f2ee81',lineWidth: 20.0,markerOptions: { size: 0}},
+									// future
+									{ color:'#efefef',lineWidth: 20.0,markerOptions: { size: 0}},
+									{ color:'#efefef',lineWidth: 20.0,markerOptions: { size: 0}},
+									// labels
+									{ color:'#000000',lineWidth: 1.0,markerOptions: { size: 40}},
+									// current date
+									{ color:'#000000',lineWidth: 1.0,markerOptions: { size: 0}}
+								]*/
+							});
+							//$('.button-reset').click(function() { plot1.resetZoom() });
+						});		
+					</script><br>
+					
+					<h6 id="processing_strategy"><b>Processing Strategy</b></h6>
+					<p>The processing strategy of DAHITI which is described in detail in <a href="http://doi.org/10.5194/hess-19-4345-2015" target="blank">Schwatke et al. (2015)</a> is based on an extended outlier detection and a Kalman filtering.</p>
+						
+					<h6 id="data_holding"><b>Data Holding</b></h6>
+					<p>DAHITI as a global database currently provides <b>34596</b> water level time series distributed over all continents, except Antarctica.
+					In Africa (3426 time series), Asia (3199), Australia (135), Europe (14966), North America (2096), and South America (10392) water level time series are available. 
+					The water level time series in DAHITI are freely available and can be downloaded after a short registration process. 
+					The amount of water level time series is permanently increasing. </p>
+
+					<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+					<script type="text/javascript">
+						google.charts.load('current', {'packages':['corechart']});
+						google.charts.setOnLoadCallback(drawChart);
+
+						function drawChart() {
+
+							var data_stats_by_continent = google.visualization.arrayToDataTable([
+								['Continent', 'Number of Datasets'],
+								['Africa', 3426],
+								['Asia', 3199],
+								['Australia', 135],
+								['Europe', 14966],
+								['North America', 2096],
+								['South America', 10392]		  
+							]);
+
+							var options_stats_by_continent = {
+								title: 'by Continent',
+								is3D: true,
+								legend : {position: 'bottom', textStyle: {fontSize: 10}},
+							};
+
+							var chart_stats_by_continent = new google.visualization.PieChart(document.getElementById('chart_stats_by_continent'));
+
+							chart_stats_by_continent.draw(data_stats_by_continent, options_stats_by_continent);
+						}
+					</script>	
+
+					<script type="text/javascript">
+						google.charts.load('current', {'packages':['corechart']});
+						google.charts.setOnLoadCallback(drawChart);
+
+						function drawChart() {
+
+							var data_stats_by_type = google.visualization.arrayToDataTable([
+								['Target Type', 'Number of Datasets'],
+								['Lake', 14470],
+								['Ocean', 0],
+								['Reservoir', 605],
+								['River', 19499],
+								['Wetland', 22],
+							]);
+
+							var options_stats_by_type = {
+								title: 'by Type',
+								is3D: true,
+								legend : {position: 'bottom', textStyle: {fontSize: 10}},
+							};
+
+							var chart_stats_by_type = new google.visualization.PieChart(document.getElementById('stats_by_type'));
+
+							chart_stats_by_type.draw(data_stats_by_type, options_stats_by_type);
+						}
+					</script>
+					
+					<div class="container">
+						<div class="row">
+							<div class="col-sm">
+								<div id="chart_stats_by_continent" style="width: 100%; height: 350px;"></div>
+							</div>
+							<div class="col-sm">		
+								<div id="stats_by_type" style="width: 100%; height: 350px;"></div>
+							</div>
+						</div>
+					</div>
+					
+					<script>
+						data_by_mission = new Array();
+						data_by_mission.push(new Array("Mission","Num Passes"));
+					</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Cryosat-2 (EM,SAR,Baseline E)",10));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Cryosat-2 (LRM,Baseline E)",572));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Cryosat-2 (SAR,Baseline E)",12));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Cryosat-2 (SIN,Baseline E)",236));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ERS-2",100));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Envisat (EM,v3)",121));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Envisat (v3)",2559));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat (Version 34)",10));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 1L (ATL13v7)",91));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 1R (ATL13v7)",94));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 2L (ATL13v7)",93));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 2R (ATL13v7)",93));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 3L (ATL13v7)",92));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("ICESat-2 3R (ATL13v7)",93));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Jason-1 (EM,SGDR-E)",26));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Jason-1 (SGDR-E)",171));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Jason-2 (EM,SGDR-D)",42));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Jason-2 (SGDR-D)",1250));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Jason-3 (SGDR-F)",1414));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("SWOT (SGDR-F, D)",7));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("SWOT (SGDR-F, D, Cal/Val)",11));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Saral (DP, SGDR-F)",8));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Saral (SGDR-F)",1464));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Sentinel-3A (HY, NRT)",3595));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Sentinel-3A (HY, NTC)",5716));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Sentinel-3B (HY, NRT)",3090));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Sentinel-3B (HY, NTC)",5133));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Sentinel-6A (LR, G01)",1367));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Topex/Poseidon",4));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Topex/Poseidon (Side-A, GDR-F)",89));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Topex/Poseidon (Side-B, GDR-F)",89));
+						</script>	
+					
+						<script>
+							data_by_mission.push(new Array("Topex/Poseidon (Side-B, GDR-F, EM)",20));
+						</script>	
+						
+						
+					<script type="text/javascript">
+						google.charts.load('current', {'packages':['corechart']});
+						google.charts.setOnLoadCallback(drawChart);
+
+						function drawChart() {
+
+							var data_stats_by_mission = google.visualization.arrayToDataTable(data_by_mission);
+
+							var options_stats_by_mission = {
+								legend: { position: 'top'},
+								hAxis: {
+									textStyle:  {fontSize: 10, bold: false}
+								},
+								vAxis: {
+									textStyle:  {fontSize: 10, bold: false}
+								},
+								title: 'by Phases of Altimeter Satellite',
+								is3D: true,
+							//	tooltip: {textStyle:  {fontName: 'TimesNewRoman',fontSize: 12,bold: false}}
+							};
+
+							var chart_stats_by_mission = new google.visualization.BarChart(document.getElementById('stats_by_mission'));
+
+							chart_stats_by_mission.draw(data_stats_by_mission, options_stats_by_mission);
+						}
+					</script>
+					<div id="stats_by_mission" style="width: 100%; height:900px;" ></div>
+						
+					<h6 id="data_version"><b>Data Versions</b></h6>
+					
+					<p><i>--- Version v6.0 ---</i></p>
+					<p>This version uses the standard DAHITI approach described in <a href="http://doi.org/10.5194/hess-19-4345-2015" target="blank">Schwatke et al. (2015)</a>.<br>
+					In this version, the following models and geophysical corrections are applied.</p>
+					<table class="table table-sm table-striped" >
+						<thead>
+							<tr>
+								<th scope="col">Correction</th>
+								<th scope="col">Source/Model</th>
+								<th scope="col">Reference</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Wet Troposphere</td>
+								<td>Vienna Mapping Functions 3 (VMF3)</td>
+								<td>Landskron and Böhm, 2018</td>
+							</tr>
+							<tr>
+								<td>Dry Troposphere</td>
+								<td>Vienna Mapping Functions 3 (VMF3)</td>
+								<td>Landskron and Böhm, 2018</td>
+							</tr>
+							<tr>
+								<td>Ionosphere</td>
+								<td>NOAA Ionosphere Climatology 2009 (NIC09)</td>
+								<td>Scharro and Smith, 2010</td>
+							</tr>
+							<tr>
+								<td>Solid Earth Tide</td>
+								<td>IERS Convention 2010</td>
+								<td>Petit and Luzum, 2010</td>
+							</tr>
+							<tr>
+								<td>Pole tide</td>
+								<td>IERS Convention 2010</td>
+								<td>Petit and Luzum, 2010</td>
+							</tr>
+							<tr>
+								<td>Range bias</td>
+								<td>MMXO-16</td>
+								<td>Bosch et al., 2014</td>
+							</tr>
+							<tr>
+								<td>Geoid</td>
+								<td>EIGEN-6C4</td>
+								<td>Förste et al., 2014</td>
+							</tr>			
+						</tbody>
+					</table>
+
+					<p id="data_format"><b>Data Format</b></p>
+					<p>Water level time series can be download in ASCII, NetCDF, CSV and JSON format.</p>
+					
+					<p>--- ASCII ---</p>
+					
+					<div style='font-family: monospace; font-size:12px; background-color:#000000; color:#999999; padding:5px;margin-left:20px;'>
+					#&nbsp;DAHITI-ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;10146<br>
+				#&nbsp;Target&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Ray&nbsp;Roberts,&nbsp;Reservoir<br>
+				#&nbsp;Continent&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;North&nbsp;America<br>
+				#&nbsp;Country&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;United&nbsp;States&nbsp;of&nbsp;America<br>
+				#&nbsp;Longitude&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;-97.0557<br>
+				#&nbsp;Latitude&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;33.3615<br>
+				#&nbsp;Points&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;355<br>
+				#&nbsp;Software&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;6.0<br>
+				#&nbsp;Download&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;2020-03-09&nbsp;07:44:26&nbsp;(UTC)<br>
+				#&nbsp;Dataset&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;water-level-altimetry<br>
+				#&nbsp;----------------------------------------<br>
+				#&nbsp;column&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;date&nbsp;[yyyy-mm-dd]<br>
+				#&nbsp;column&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;water&nbsp;level&nbsp;from&nbsp;altimetry&nbsp;[m]<br>
+				#&nbsp;column&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;error&nbsp;[m]<br>
+				#&nbsp;----------------------------------------<br>
+				2008-07-23&nbsp;192.395&nbsp;0.005<br>
+				2008-08-12&nbsp;192.345&nbsp;0.028<br>
+				2008-09-01&nbsp;192.481&nbsp;0.021<br>
+				2008-09-11&nbsp;192.903&nbsp;0.064<br>
+				2008-10-21&nbsp;192.288&nbsp;0.056<br>
+				...<br>
+				2020-01-27&nbsp;193.427&nbsp;0.115<br>
+				2020-02-16&nbsp;192.970&nbsp;0.006<br>
+				2020-02-25&nbsp;192.758&nbsp;0.003<br>
+					</div><br>
+					
+					<p>--- NetCDF ---</p>	
+					
+					<div style='font-family: monospace; font-size:12px; background-color:#000000; color:#999999; padding:5px;margin-left:20px;'>
+				user@dahiti:/>&nbsp;ncdump&nbsp;-h&nbsp;10146_water_level_altimetry.nc<br>
+				netcdf&nbsp;\10146_water_level_altimetry&nbsp;{<br>
+				dimensions:<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time&nbsp;=&nbsp;355&nbsp;;<br>
+				variables:<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;date(time)&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;date:standard_name&nbsp;=&nbsp;"UTC&nbsp;Date&nbsp;(YYYY-MM-DD)"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;water_level(time)&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;water_level:standard_name&nbsp;=&nbsp;"Water&nbsp;Levels&nbsp;derived&nbsp;from&nbsp;Satellite&nbsp;Altimetry;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;water_level:source&nbsp;=&nbsp;"Satellite&nbsp;Altimetry;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;water_level:unit&nbsp;=&nbsp;"m"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;error(time)&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error:standard_name&nbsp;=&nbsp;"Error&nbsp;of&nbsp;Water&nbsp;Levels"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error:unit&nbsp;=&nbsp;"m"&nbsp;;<br>
+
+				//&nbsp;global&nbsp;attributes:<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:dahiti_id&nbsp;=&nbsp;"10146"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:dataset&nbsp;=&nbsp;"water-level-altimetry"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:target_name&nbsp;=&nbsp;"Ray&nbsp;Roberts,&nbsp;Reservoir"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:location&nbsp;=&nbsp;"None"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:continent&nbsp;=&nbsp;"North&nbsp;America"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:country&nbsp;=&nbsp;"United&nbsp;States&nbsp;of&nbsp;America"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:longitute&nbsp;=&nbsp;"-97.0557"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:latitude&nbsp;=&nbsp;"33.3615"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:software&nbsp;=&nbsp;"6.0"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:institution&nbsp;=&nbsp;"DGFI-TUM"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:source&nbsp;=&nbsp;"DAHITI"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:url&nbsp;=&nbsp;"https://dahiti.dgfi.tum.de/10146/"&nbsp;;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:creation_date&nbsp;=&nbsp;"2020-03-09&nbsp;07:53:09"&nbsp;;<br>
+				}<br>
+
+					</div><br>
+					
+					<p>--- CSV ---</p>	
+
+					<div style='font-family: monospace; font-size:12px; background-color:#000000; color:#999999; padding:5px;margin-left:20px;'>
+				date,water&nbsp;level,error<br>
+				2008-07-23,192.395,0.005<br>
+				2008-08-12,192.345,0.028<br>
+				2008-09-01,192.481,0.021<br>
+				...<br>
+				2020-01-27,193.427,0.115<br>
+				2020-02-16,192.970,0.006<br>
+				2020-02-25,192.758,0.003<br>
+					</div><br>
+
+					<p>--- JSON ---</p>	
+
+					<div style='font-family: monospace; font-size:12px; background-color:#000000; color:#999999; padding:5px;margin-left:20px;'>
+				{<br>
+				"info":&nbsp;{<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"dahiti_id":&nbsp;"10146",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"target_name":&nbsp;"Ray&nbsp;Roberts,&nbsp;Reservoir",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"location":&nbsp;"None",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"latitude":&nbsp;"33.3615",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"continent":&nbsp;"North&nbsp;America",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"country":&nbsp;"United&nbsp;States&nbsp;of&nbsp;America"<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"longitute":&nbsp;"-97.0557",&nbsp;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"software":&nbsp;"6.0",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"source":&nbsp;"DAHITI",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"institution":&nbsp;"DGFI-TUM",&nbsp;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"url":&nbsp;"https://dahiti.dgfi.tum.de/10146/",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"dataset":&nbsp;"water-level-altimetry",&nbsp;<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;"creation_date":&nbsp;"2020-03-09&nbsp;07:46:36",<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;},&nbsp;<br>
+				"data":&nbsp;[<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;{"error":&nbsp;0.005,&nbsp;"water_level":&nbsp;192.394564051,&nbsp;"date":&nbsp;"2008-07-23"},<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;{"error":&nbsp;0.0278,&nbsp;"water_level":&nbsp;192.345119619,&nbsp;"date":&nbsp;"2008-08-12"},<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;{"error":&nbsp;0.0213,&nbsp;"water_level":&nbsp;192.481309165,&nbsp;"date":&nbsp;"2008-09-01"},<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;...<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;{"error":&nbsp;0.0058,&nbsp;"water_level":&nbsp;192.969924123,&nbsp;"date":&nbsp;"2020-02-16"},<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;{"error":&nbsp;0.0033,&nbsp;"water_level":&nbsp;192.757562858,&nbsp;"date":&nbsp;"2020-02-25"}<br>
+				&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+				}<br>
+					</div><br>
+
+					<h6 id="citation"><b>Citation</b></h6>
+					<div class="alert alert-primary" role="alert">
+						<b>Don't forget to cite!<br>
+						If you are using water level time series from DAHITI in your work, please cite the following publication:</b><br><br>
+						<i>Schwatke C., Dettmering D., Bosch W., and Seitz F.</i>: <b>DAHITI - an innovative approach for estimating water level time series over inland waters using multi-mission satellite altimetry</b>. Hydrol. Earth Syst. Sci., 19, 4345-4364, doi:<a href="http://doi.org/10.5194/hess-19-4345-2015" target="blank">10.5194/hess-19-4345-2015</a>, 2015
+					</div>	
+			</div>				
+		</div>				
+	</div>				
+			
+	
+	
+		<footer class="footer mt-auto py-3" style="background-color: #ededed; border-top: 1px solid #ccc;">
+			<div class="container">
+				<!--<div class="row">
+					<hr>
+				</div>-->
+	<!--			<div class="row" style="text-align: center;">
+					<span style="font-family: 'RobotoRegular'; font-size:14px; color: #666666;">&copy; Deutsches&nbsp;Geodätisches&nbsp;Forschungsinsitut&nbsp;| Technische&nbsp;University&nbsp;Munich (DGFI-TUM)</span>
+				</div>-->
+				<div class="row mt-3">
+					<div class="col-1" style="text-align:right;"><img src="/media/img/tum_logo.png" style="width: 50px; margin-top: 5px;"></img></div>
+					<div class="col-5" style="font-family: 'PTSansNarrow'; font-size:14px; font-weight:bold; color: #666666;">Database for Hydrological Time Series of Inland Waters (DAHITI)<br><a href="https://dgfi.tum.de" target="blank" style="color: #666666; text-decoration: none;">Deutsches Geodätisches Forschungsinstitut</a><br><a href="https://www.tum.de" target="blank" style="color: #666666; text-decoration: none;">Technische Universität München</a></div>				
+					<div class="col-3" style="font-family: 'PTSansNarrow'; font-size:14px; font-weight:bold; color: #666666;">80333 München<br>Arcisstr.21<br>Tel. +49 (89) 289-23746</div>	
+					<div class="col-3" style="font-family: 'PTSansNarrow'; font-size:14px; font-weight:bold; color: #666666;">Contact:<br><a href="http://www.dgfi.tum.de/en/staff/schwatke-christian/" target="blank">Christian Schwatke</a><br>christian.schwatke@tum.de</div>	
+				</div>
+				<div class="row mt-4">
+					<hr>
+				</div>
+				<div class="row">
+					<div class="col mb-1" style="color: #dddddd;">					
+						<a class="footer-nav-item" href="https://dahiti.dgfi.tum.de/en/privacy-policy/" style="font-family: 'PTSansNarrow'; font-weight: bold; font-size:12px; color: #666666; margin-right:10px;">Privacy Policy</a>
+						<a class="footer-nav-item" href="https://dahiti.dgfi.tum.de/en/imprint/" style="font-family: 'PTSansNarrow'; font-weight: bold; font-size:12px; color: #666666;">Imprint</a>					
+					</div>			
+					<div class="col" style="text-align: right;">
+						<a class="footer-nav-item" href="https://de-de.facebook.com/dgfitum/" style="color: #666666; margin-right: 10px;"><i class="bi bi-facebook" title="Facebook"></i></a>
+						<a class="footer-nav-item" href="https://www.linkedin.com/company/dgfi-tum/" style="color: #666666; margin-right: 10px;"><i class="bi bi-linkedin" title="LinkedIn"></i></a>
+						<a class="footer-nav-item" href="https://twitter.com/dgfitum" style="color: #666666;"><i class="bi bi-twitter" title="Twitter"></i></a>					
+					</div>				
+				</div>
+				
+			</div>		
+		</footer>	
+	
+	
+	<script>
+		const topMenu = document.querySelector('.top-menu');
+
+		function updateTopMenuSpacer() {
+			if (topMenu) {
+				document.documentElement.style.setProperty('--top-menu-height', `${topMenu.offsetHeight}px`);
+			}
+		}
+
+		updateTopMenuSpacer();
+		window.addEventListener('resize', updateTopMenuSpacer);
+
+		if (topMenu && 'ResizeObserver' in window) {
+			new ResizeObserver(updateTopMenuSpacer).observe(topMenu);
+		}
+
+		
+		var search_items;
+		
+		function search(){
+			search_key = document.querySelector('#input-search').value;
+			console.log('searching ... '+search_key);		
+			if (search_key in search_items['continents']){
+				window.location.replace(search_items['continents'][search_key]);
+			}else if (search_key in search_items['countries']){
+				window.location.replace(search_items['countries'][search_key]);
+			}else if (search_key in search_items['targets']){
+				window.location.replace(search_items['targets'][search_key]);
+			}else{
+				alert('No results found!')
+			}
+		}
+
+		$.ajax({		
+			type: "GET",
+			url:  "/en/search/init-autocomplete/",
+			success: function(json_data) {												
+				
+				search_items = json_data;
+				
+				// continents
+				for (var key in json_data['continents']){
+					var opt = document.createElement('option');	
+					//opt.classList.add("dropdown-item");			
+					opt.value = key
+					opt.innerHTML = key
+					document.getElementById('list-search-items').appendChild(opt);		
+				}
+
+				// countries
+				for (var key in json_data['countries']){
+					var opt = document.createElement('option');				
+					opt.value = key
+					opt.innerHTML = key
+					document.getElementById('list-search-items').appendChild(opt);		
+				}
+				
+				// targets
+				for (var key in json_data['targets']){
+					var opt = document.createElement('option');				
+					opt.value = key
+					opt.innerHTML = key
+					document.getElementById('list-search-items').appendChild(opt);		
+				}
+				
+			}
+		});	
+	</script>
+</body>
+</html>

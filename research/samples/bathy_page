@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,700,700italic,600italic,300,300italic,800,800italic">
+<link rel="stylesheet" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/bootstrap-24col/css/bootstrap.min.css">
+<link rel="stylesheet" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/css/pangaea.css">
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!--[if lte IE 9]>
+<style>#topics-pulldown-wrapper label:after { display:none; }</style>
+<![endif]-->
+<link rel="shortcut icon" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/favicon.ico">
+<link rel="icon" href="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/favicon.ico" type="image/vnd.microsoft.icon">
+<link rel="image_src" type="image/png" href="https://www.pangaea.de/assets/social-icons/pangaea-share.png">
+<meta property="og:image" content="https://www.pangaea.de/assets/social-icons/pangaea-share.png">
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.matchHeight/0.7.0/jquery.matchHeight-min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/jquery.appear/0.4.1/jquery.appear.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+<script type="text/javascript" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/bootstrap-24col/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="text/javascript" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/js/datacombo-min.js"></script>
+<title>Piontkovski, S; Aladin, NV (2008): Bathymetry of the Aral Sea</title>
+<meta name="title" content="Bathymetry of the Aral Sea" />
+<meta name="author" content="Piontkovski, Sergey; Aladin, N V" />
+<meta name="date" content="2008" />
+<meta name="robots" content="index,follow,archive" />
+<meta name="description" content="Piontkovski, Sergey; Aladin, N V (2008): Bathymetry of the Aral Sea [dataset]. Institute of Biology of the Southern Seas, National Academy of Sciences of Ukraine, Sevastopol, PANGAEA, https://doi.org/10.1594/PANGAEA.694002, In: Piontkovski, Sergey; Agafonov, E A; Akhundova; Akimov, A I; Aladin, N V; Altukhov, Dennis; Andreev, N I; Babanazarova, O V; Babayev, G B; Baksheeva, I P; Baldina, E P; Balymbetov, Kyanish S; Belyakov, Y M; Belyakov, U M; Belyakova, O M; Berg, Lev; Bezborodov, A A; Bileva, O K; Bobko, N I; Boguslavsky, S G; Boltachev, A R; Buivolova, O G; Burlakova, Z P; Ctelmach, L V; Danilenko, A F; Daribaev, A K; Demin, B D; Elibaev; Elmuratov, A E; Erekeev, U E; Eshimbaev; Finenko, Z Z; Georgieva, L V; Goubanova, A D; Greze, V N; Gvozdeva, D L; Hlystov, A Z; Hlystov, N Z; Ilin, Yuri P; Isaeva, F A; Kaminskiy, S T; Karakash, A I; Karnaushenko, N N; Kazakhbaev, S K; Khalturin, Vladimir I; Khlistov, A Z; Kiruhin, V G; Kiryuhin, V G; Kolesnikov, A N; Konovalov, Sergey K; Konovalov, Sergey S; Korol, Dobr; Koroleva, N N; Kortunova, T A; Kotovschikov, B B; Kovalev, Aleksandr V; Kovaleva, Tamara; Koveshnikov, L A; Kovrigina, N P; Krasheninnikov, Boris N; Kravtsov, G L; Krupa, Elena; Kuzmenko, Ludmila V; L'vov, V V; Maksimova, M P; Malinovskaya, A S; Man'kovsky, V I; Man'kovsky, Victor I; Mankovskaya, L I; Manzhos, Ludmila; Markov, A; Melnik, T; Melnikov, V V; Mihaylov, N N; Mishonov, Alexey V; Moryakova, V K; Nikolaev, Vladimir M; Novoselov, A A; Orlova, M I; Ostrovskaya, Nadezhda A; Panina, Oksana; Paranichev, L G; Pastuhov, A F; Pavlenko, N M; Pavlovskaya, T V; Plotnikov, V A; Plotnikov, I S; Polikarpov, Igor G; Popova, E; Prokhorenko, Yuri A; Prusova, I Yu; Rezen'kov, E M; Romanov, A S; Rossov, V V; Rusakova, O M; Saduakasova, R E; Samodurov, A S; Sazina; Senichkina, Ludmila G; Shalovenkov, Nikolai N; Shemshura, V E; Sherbatenko, P; Sheremeteva, A I; Shmeleva, Alexandra A; Shumakova, G V; Shumchenko, O A; Shurov, S V; Sidko, A F; Sitnikov, I F; Skopintsev, B A; Skryabin, V A; Smirnov, E V; Solov'ev, Mark V; Stel'makh, Lyudmila V; Stuge, Tamara S; Svirina, Ekaterina; Sychev, V I; Sysoev, A; Tagibergenov; Tamoikin, I Yu; Terehin, Yu V; Tolkachenko, Georgy A; Troshina, T; Vapnyar, D U; Vasilev, A S; Vladimirov, V L; Voronova, O; Voskresensky, V N; Yanchilenko, A G; Yastreb, B P; Yastreb, V P; Yunev, Oleg A; Zaika, Viktor E; Zhorov, S V (2002): The Global Plankton Database: an inventory and data from the Former Soviet Union expeditions [dataset publication series]. PANGAEA, https://doi.org/10.1594/PANGAEA.712421" />
+<meta name="geo.position" content="45.335185;59.555544" />
+<meta name="ICBM" content="45.335185, 59.555544" />
+<!--BEGIN: Dublin Core description-->
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/" />
+<meta name="DC.title" content="Bathymetry of the Aral Sea" />
+<meta name="DC.creator" content="Piontkovski, Sergey" />
+<meta name="DC.creator" content="Aladin, N V" />
+<meta name="DC.publisher" content="PANGAEA" />
+<meta name="DC.source" content="Institute of Biology of the Southern Seas, National Academy of Sciences of Ukraine, Sevastopol" />
+<meta name="DC.source" content="In: Piontkovski, Sergey; Agafonov, E A; Akhundova; Akimov, A I; Aladin, N V; Altukhov, Dennis; Andreev, N I; Babanazarova, O V; Babayev, G B; Baksheeva, I P; Baldina, E P; Balymbetov, Kyanish S; Belyakov, Y M; Belyakov, U M; Belyakova, O M; Berg, Lev; Bezborodov, A A; Bileva, O K; Bobko, N I; Boguslavsky, S G; Boltachev, A R; Buivolova, O G; Burlakova, Z P; Ctelmach, L V; Danilenko, A F; Daribaev, A K; Demin, B D; Elibaev; Elmuratov, A E; Erekeev, U E; Eshimbaev; Finenko, Z Z; Georgieva, L V; Goubanova, A D; Greze, V N; Gvozdeva, D L; Hlystov, A Z; Hlystov, N Z; Ilin, Yuri P; Isaeva, F A; Kaminskiy, S T; Karakash, A I; Karnaushenko, N N; Kazakhbaev, S K; Khalturin, Vladimir I; Khlistov, A Z; Kiruhin, V G; Kiryuhin, V G; Kolesnikov, A N; Konovalov, Sergey K; Konovalov, Sergey S; Korol, Dobr; Koroleva, N N; Kortunova, T A; Kotovschikov, B B; Kovalev, Aleksandr V; Kovaleva, Tamara; Koveshnikov, L A; Kovrigina, N P; Krasheninnikov, Boris N; Kravtsov, G L; Krupa, Elena; Kuzmenko, Ludmila V; L'vov, V V; Maksimova, M P; Malinovskaya, A S; Man'kovsky, V I; Man'kovsky, Victor I; Mankovskaya, L I; Manzhos, Ludmila; Markov, A; Melnik, T; Melnikov, V V; Mihaylov, N N; Mishonov, Alexey V; Moryakova, V K; Nikolaev, Vladimir M; Novoselov, A A; Orlova, M I; Ostrovskaya, Nadezhda A; Panina, Oksana; Paranichev, L G; Pastuhov, A F; Pavlenko, N M; Pavlovskaya, T V; Plotnikov, V A; Plotnikov, I S; Polikarpov, Igor G; Popova, E; Prokhorenko, Yuri A; Prusova, I Yu; Rezen'kov, E M; Romanov, A S; Rossov, V V; Rusakova, O M; Saduakasova, R E; Samodurov, A S; Sazina; Senichkina, Ludmila G; Shalovenkov, Nikolai N; Shemshura, V E; Sherbatenko, P; Sheremeteva, A I; Shmeleva, Alexandra A; Shumakova, G V; Shumchenko, O A; Shurov, S V; Sidko, A F; Sitnikov, I F; Skopintsev, B A; Skryabin, V A; Smirnov, E V; Solov'ev, Mark V; Stel'makh, Lyudmila V; Stuge, Tamara S; Svirina, Ekaterina; Sychev, V I; Sysoev, A; Tagibergenov; Tamoikin, I Yu; Terehin, Yu V; Tolkachenko, Georgy A; Troshina, T; Vapnyar, D U; Vasilev, A S; Vladimirov, V L; Voronova, O; Voskresensky, V N; Yanchilenko, A G; Yastreb, B P; Yastreb, V P; Yunev, Oleg A; Zaika, Viktor E; Zhorov, S V (2002): The Global Plankton Database: an inventory and data from the Former Soviet Union expeditions [dataset publication series]. PANGAEA, https://doi.org/10.1594/PANGAEA.712421" />
+<meta name="DC.date" content="2008" scheme="DCTERMS.W3CDTF" />
+<meta name="DC.type" content="dataset" />
+<meta name="DC.language" content="en" scheme="DCTERMS.RFC3066" />
+<meta name="DCTERMS.license" scheme="DCTERMS.URI" content="https://creativecommons.org/licenses/by/3.0/" />
+<meta name="DC.identifier" content="https://doi.org/10.1594/PANGAEA.694002" scheme="DCTERMS.URI" />
+<meta name="DC.rights" scheme="DCTERMS.URI" content="info:eu-repo/semantics/openAccess" />
+<meta name="DC.format" content="text/tab-separated-values, 54 data points" />
+<meta name="DC.relation" scheme="DCTERMS.URI" content="https://doi.org/10.1594/PANGAEA.712421" />
+<meta name="DC.relation" content="Piontkovski, Sergey (2002): The Global Plankton Database: an inventory and data from the former Soviet Union expeditions. Darwin Initiative for the Survival of Species (Intas INFO 00-059), NATO Science for Stability TU-Black Sea project (1994-1997), NATO Science for Peace project (1999-2002); Plymouth Marine Laboratory, United Kingdom; Institute of Biology of the Southern Seas &amp; Marine Hydrophysical Institute, Sevastopol, Ukraine; Institute of Zoology of Azerbaijan Academy of Sciences, Baku, Azerbaijan; Institute of Zoology, Almaty, Kazakhstan, CD-ROM" />
+<!--END: Dublin Core description-->
+<script type="text/javascript" src="//d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<link rel="cite-as" href="https://doi.org/10.1594/PANGAEA.694002">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=metadata_panmd" type="application/vnd.pangaea.metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=metadata_jsonld" type="application/ld+json">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=metadata_datacite4" type="application/vnd.datacite.datacite+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=metadata_iso19139" type="application/vnd.iso19139.metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=metadata_dif" type="application/vnd.nasa.dif-metadata+xml">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=citation_text" type="text/x-bibliography">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=citation_ris" type="application/x-research-info-systems">
+<link rel="describedby" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=citation_bibtex" type="application/x-bibtex">
+<link rel="item" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=textfile" type="text/tab-separated-values">
+<link rel="item" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=html" type="text/html">
+<link rel="license" href="https://creativecommons.org/licenses/by/3.0/">
+<link rel="type" href="https://schema.org/Dataset">
+<link rel="type" href="https://schema.org/AboutPage">
+<link rel="linkset" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=linkset" type="application/linkset">
+<link rel="linkset" href="https://doi.pangaea.de/10.1594/PANGAEA.694002?format=linkset_json" type="application/linkset+json">
+<script type="application/ld+json">{"@type":"Dataset","@context":{"@language":"en","@vocab":"https://schema.org/","column":"cr:column","conformsTo":"dct:conformsTo","cr":"http://mlcommons.org/croissant/","dataType":{"@id":"cr:dataType","@type":"@vocab"},"dct":"http://purl.org/dc/terms/","extract":"cr:extract","field":"cr:field","fileProperty":"cr:fileProperty","fileObject":"cr:fileObject","format":"cr:format","includes":"cr:includes","recordSet":"cr:recordSet","sc":"https://schema.org/","separator":"cr:separator","source":"cr:source","transform":"cr:transform"},"conformsTo":"http://mlcommons.org/croissant/1.0","identifier":"https://doi.org/10.1594/PANGAEA.694002","url":"https://doi.pangaea.de/10.1594/PANGAEA.694002","creator":[{"@type":"Person","name":"Sergey Piontkovski","familyName":"Piontkovski","givenName":"Sergey","email":"spiontkovski@gmail.com"},{"@type":"Person","name":"N V Aladin","familyName":"Aladin","givenName":"N V"}],"name":"Bathymetry of the Aral Sea","publisher":{"@type":"Organization","name":"PANGAEA","disambiguatingDescription":"Data Publisher for Earth \u0026 Environmental Science","url":"https://www.pangaea.de/"},"includedInDataCatalog":{"@type":"DataCatalog","name":"PANGAEA","disambiguatingDescription":"Data Publisher for Earth \u0026 Environmental Science","url":"https://www.pangaea.de/"},"datePublished":"2008-05-27","isPartOf":"https://doi.org/10.1594/PANGAEA.712421","sourceOrganization":{"@id":"https://ror.org/00je4t102","@type":"Organization","identifier":"https://ror.org/00je4t102","name":"Institute of Biology of the Southern Seas, National Academy of Sciences of Ukraine, Sevastopol"},"additionalType":"dataset","description":"This dataset is about: Bathymetry of the Aral Sea. Please consult parent dataset @ https://doi.org/10.1594/PANGAEA.712421 for more information.","citation":{"@type":["CreativeWork","Article"],"creator":{"@type":"Person","name":"Sergey Piontkovski","familyName":"Piontkovski","givenName":"Sergey","email":"spiontkovski@gmail.com"},"name":"The Global Plankton Database: an inventory and data from the former Soviet Union expeditions","datePublished":"2002","pagination":"CD-ROM","sourceOrganization":{"@type":"Organization","name":"Darwin Initiative for the Survival of Species (Intas INFO 00-059), NATO Science for Stability TU-Black Sea project (1994-1997), NATO Science for Peace project (1999-2002); Plymouth Marine Laboratory, United Kingdom; Institute of Biology of the Southern Seas \u0026 Marine Hydrophysical Institute, Sevastopol, Ukraine; Institute of Zoology of Azerbaijan Academy of Sciences, Baku, Azerbaijan; Institute of Zoology, Almaty, Kazakhstan"}},"spatialCoverage":{"@type":"Place","geo":{"@type":"GeoShape","box":"43.949999999999996 58.283300000000004 46.75 60.9833"}},"temporalCoverage":"1980-06-30T12:00:00","size":{"@type":"QuantitativeValue","value":54.0,"unitText":"data points"},"variableMeasured":[{"@type":"PropertyValue","name":"DATE/TIME","url":"http://en.wikipedia.org/wiki/ISO_8601","subjectOf":{"@type":"DefinedTermSet","hasDefinedTerm":{"@id":"http://qudt.org/1.1/vocab/quantity#Time","@type":"DefinedTerm","identifier":"http://qudt.org/1.1/vocab/quantity#Time","name":"Time","alternateName":"T","url":"http://dbpedia.org/resource/Time"}}},{"@type":"PropertyValue","name":"LATITUDE","url":"http://en.wikipedia.org/wiki/ISO_6709"},{"@type":"PropertyValue","name":"LONGITUDE","url":"http://en.wikipedia.org/wiki/ISO_6709"},{"@type":"PropertyValue","name":"Sample code/label"},{"@type":"PropertyValue","name":"Depth, bathymetric","unitText":"m","subjectOf":{"@type":"DefinedTermSet","hasDefinedTerm":[{"@id":"urn:obo:pato:term:0001595","@type":"DefinedTerm","identifier":"urn:obo:pato:term:0001595","name":"depth","url":"http://purl.obolibrary.org/obo/PATO_0001595"},{"@id":"http://qudt.org/1.1/vocab/quantity#Length","@type":"DefinedTerm","identifier":"http://qudt.org/1.1/vocab/quantity#Length","name":"Length","alternateName":"L","url":"http://dbpedia.org/resource/Length"}]}}],"license":"https://creativecommons.org/licenses/by/3.0/","conditionsOfAccess":"unrestricted","isAccessibleForFree":true,"inLanguage":"en","distribution":[{"@type":["cr:FileObject","DataDownload"],"@id":"data_matrix.tab","contentUrl":"https://doi.pangaea.de/10.1594/PANGAEA.694002?format\u003dtextfile","encodingFormat":"text/tab-separated-values"},{"@type":["cr:FileObject","DataDownload"],"contentUrl":"https://doi.pangaea.de/10.1594/PANGAEA.694002?format\u003dhtml","encodingFormat":"text/html"}]}</script>
+<script type="text/javascript">/*<![CDATA[*/
+var _paq=window._paq=window._paq||[];(function(){
+var u="https://analytics.pangaea.de/";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setCookieDomain','pangaea.de']);_paq.push(['setDomains',['pangaea.de','www.pangaea.de','doi.pangaea.de']]);_paq.push(['setSiteId',1]);
+_paq.push(['enableLinkTracking']);_paq.push(['setDownloadClasses',['dl-link']]);_paq.push(['setDownloadExtensions',[]]);_paq.push(['setIgnoreClasses',['notrack']]);_paq.push(['trackPageView']);
+var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);
+})();
+/*]]>*/</script>
+</head>
+<body class="homepage-layout">
+<div id="header-wrapper">
+  <div class="container-fluid">
+    <header class="row"><!-- volle Screen-Breite -->
+      <div class="content-wrapper"><!-- max. Breite -->
+        <div id="login-area-wrapper" class="hidden-print"><div id="login-area"><span id="user-name">Not logged in</span><a id="signup-button" class="glyphicon glyphicon-plus-sign self-referer-link" title="Sign Up / Create Account" aria-label="Sign up" target="_self" rel="nofollow" href="https://www.pangaea.de/user/signup.php?referer=https%3A%2F%2Fdoi.pangaea.de%2F" data-template="https://www.pangaea.de/user/signup.php?referer=#u#"></a><a id="login-button" class="glyphicon glyphicon-log-in self-referer-link" title="Log In" aria-label="Log in" target="_self" rel="nofollow" href="https://www.pangaea.de/user/login.php?referer=https%3A%2F%2Fdoi.pangaea.de%2F" data-template="https://www.pangaea.de/user/login.php?referer=#u#"></a></div></div>
+        <div class="blindspalte header-block col-lg-3 col-md-4"></div>
+        
+        <div id="header-logo-block" class="header-block col-lg-3 col-md-4 col-sm-4 col-xs-8">
+          <div id="pangaea-logo">
+            <a title="PANGAEA home" href="//www.pangaea.de/" class="home-link"><img src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/layout-images/pangaea-logo.png" alt="PANGAEA home"></a>
+          </div>
+        </div>
+        
+        <div id="header-mid-block" class="header-block col-lg-12 col-md-9 col-sm-20 col-xs-16">
+          <div id="pangaea-logo-headline">
+            PANGAEA<span class="punkt">.</span>
+          </div>
+          <div id="pangaea-logo-slogan">
+            <span>Data Publisher for Earth &amp; </span><span class="nowrap">Environmental Science</span>
+          </div>
+          <div id="search-area-header" class="row"></div>
+        </div>
+        
+        <div id="header-main-menu-block" class="header-block hidden-print col-lg-6 col-md-7 col-sm-24 col-xs-24">
+          <nav id="main-nav">
+            <ul>
+              <li id="menu-search">
+                <!-- class on link is important, don't change!!! -->
+                <a href="//www.pangaea.de/" class="home-link">Search</a>
+              </li>
+              <li id="menu-submit">
+                <a href="//www.pangaea.de/submit/">Submit</a>
+              </li>
+              <li id="menu-help">
+                <a href="//wiki.pangaea.de/">Help</a>
+              </li>
+              <li id="menu-about">
+                <a href="//www.pangaea.de/about/">About</a>
+              </li>
+              <li id="menu-contact">
+                <a href="//www.pangaea.de/contact/">Contact</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="clearfix"></div>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+<div id="flex-wrapper">
+<div id="main-container" class="container-fluid">
+<div id="main-row" class="row main-row">
+<div id="main" class="col-lg-24 col-md-24 col-sm-24 col-xs-24">
+<div id="dataset">
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24 hidden-xs hidden-sm"><div class="title citation invisible-top-border">Citation:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr top-border"><div id="map-dataset-wrapper" class="map-wrapper hidden-print hidden-xs hidden-sm col-lg-8 col-md-8 col-sm-24 col-xs-24"><div class="embed-responsive embed-responsive-4by3"><div id="map-dataset" class="embed-responsive-item" data-maptype="event" data-id-dataset="694002" data-viewport-bbox="[58.283300000000004,43.949999999999996,60.9833,46.75]"></div>
+</div>
+</div>
+<h1 class="hanging citation"><strong><a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Piontkovski, Sergey&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'&quot; href=&quot;//www.pangaea.de/?q=author:email:spiontkovski@gmail.com&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:spiontkovski@gmail.com&quot;&gt;spiontkovski@gmail.com&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Piontkovski, Sergey</a>; Aladin, N V (2008):</strong> Bathymetry of the Aral Sea [dataset]. <em><a href="https://ror.org/00je4t102" class="popover-link link-unstyled" data-content="&lt;div&gt;&lt;a class=&quot;text-linkwrap ror-link&quot; href=&quot;https://ror.org/00je4t102&quot; target=&quot;_blank&quot;&gt;https://ror.org/00je4t102&lt;/a&gt;&lt;/div&gt;&#10;">Institute of Biology of the Southern Seas, National Academy of Sciences of Ukraine, Sevastopol</a></em>, <em>PANGAEA</em>, <a id="citation-doi-link" rel="nofollow bookmark" href="https://doi.org/10.1594/PANGAEA.694002" data-pubstatus="4" class="text-linkwrap popover-link doi-link">https://doi.org/10.1594/PANGAEA.694002</a>,<hr class="spacer" aria-hidden="true" />
+<em><a target="_self" href="https://doi.pangaea.de/10.1594/PANGAEA.712421">In:</a></em> <strong><a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Piontkovski, Sergey&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'&quot; href=&quot;//www.pangaea.de/?q=author:email:spiontkovski@gmail.com&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:spiontkovski@gmail.com&quot;&gt;spiontkovski@gmail.com&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Piontkovski, Sergey</a>; Agafonov, E A; Akhundova; Akimov, A I; Aladin, N V; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Altukhov, Dennis&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Altukhov, Dennis'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Altukhov, Dennis'&quot; href=&quot;//www.pangaea.de/?q=author:email:dennalt@gmail.com&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:dennalt@gmail.com&quot;&gt;dennalt@gmail.com&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Altukhov, Dennis</a>; Andreev, N I; Babanazarova, O V; Babayev, G B; Baksheeva, I P; Baldina, E P; Balymbetov, Kyanish S; Belyakov, Y M; Belyakov, U M; Belyakova, O M; Berg, Lev; Bezborodov, A A; Bileva, O K; Bobko, N I; Boguslavsky, S G; Boltachev, A R; Buivolova, O G; Burlakova, Z P; Ctelmach, L V; Danilenko, A F; Daribaev, A K; Demin, B D; Elibaev; Elmuratov, A E; Erekeev, U E; Eshimbaev; Finenko, Z Z; Georgieva, L V; Goubanova, A D; Greze, V N; Gvozdeva, D L; Hlystov, A Z; Hlystov, N Z; Ilin, Yuri P; Isaeva, F A; Kaminskiy, S T; Karakash, A I; Karnaushenko, N N; Kazakhbaev, S K; Khalturin, Vladimir I; Khlistov, A Z; Kiruhin, V G; Kiryuhin, V G; Kolesnikov, A N; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Konovalov, Sergey K&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Konovalov, Sergey K'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Konovalov, Sergey K'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-5200-8448&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-5200-8448&quot;&gt;https://orcid.org/0000-0002-5200-8448&lt;/a&gt;&lt;/div&gt;&#10;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:sergey@alpha.mhi.iuf.net&quot;&gt;sergey@alpha.mhi.iuf.net&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Konovalov, Sergey K</a>; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Konovalov, Sergey S&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Konovalov, Sergey S'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Konovalov, Sergey S'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-5200-8448&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-5200-8448&quot;&gt;https://orcid.org/0000-0002-5200-8448&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Konovalov, Sergey S</a>; Korol, Dobr; Koroleva, N N; Kortunova, T A; Kotovschikov, B B; Kovalev, Aleksandr V; Kovaleva, Tamara; Koveshnikov, L A; Kovrigina, N P; Krasheninnikov, Boris N; Kravtsov, G L; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Krupa, Elena&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Krupa, Elena'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Krupa, Elena'&quot; href=&quot;//www.pangaea.de/?q=author:email:ekrupa@mail.ru&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:ekrupa@mail.ru&quot;&gt;ekrupa@mail.ru&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Krupa, Elena</a>; Kuzmenko, Ludmila V; L'vov, V V; Maksimova, M P; Malinovskaya, A S; Man'kovsky, V I; Man'kovsky, Victor I; Mankovskaya, L I; Manzhos, Ludmila; Markov, A; Melnik, T; Melnikov, V V; Mihaylov, N N; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Mishonov, Alexey V&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Mishonov, Alexey V'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Mishonov, Alexey V'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-2958-8747&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-2958-8747&quot;&gt;https://orcid.org/0000-0002-2958-8747&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Mishonov, Alexey V</a>; Moryakova, V K; Nikolaev, Vladimir M; Novoselov, A A; Orlova, M I; Ostrovskaya, Nadezhda A; Panina, Oksana; Paranichev, L G; Pastuhov, A F; Pavlenko, N M; Pavlovskaya, T V; Plotnikov, V A; Plotnikov, I S; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Polikarpov, Igor G&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Polikarpov, Igor G'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Polikarpov, Igor G'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0001-6684-0297&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0001-6684-0297&quot;&gt;https://orcid.org/0000-0001-6684-0297&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Polikarpov, Igor G</a>; <a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Popova, E&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Popova, E'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Popova, E'&quot; href=&quot;//www.pangaea.de/?q=author:orcid:0000-0002-2012-708X&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;orcid-link text-nowrap wide-icon-link&quot; target=&quot;_blank&quot; href=&quot;https://orcid.org/0000-0002-2012-708X&quot;&gt;https://orcid.org/0000-0002-2012-708X&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Popova, E</a>; Prokhorenko, Yuri A; Prusova, I Yu; Rezen'kov, E M; Romanov, A S; Rossov, V V; Rusakova, O M; Saduakasova, R E; Samodurov, A S; Sazina; Senichkina, Ludmila G; Shalovenkov, Nikolai N; Shemshura, V E; Sherbatenko, P; Sheremeteva, A I; Shmeleva, Alexandra A; Shumakova, G V; Shumchenko, O A; Shurov, S V; Sidko, A F; Sitnikov, I F; Skopintsev, B A; Skryabin, V A; Smirnov, E V; Solov'ev, Mark V; Stel'makh, Lyudmila V; Stuge, Tamara S; Svirina, Ekaterina; Sychev, V I; Sysoev, A; Tagibergenov; Tamoikin, I Yu; Terehin, Yu V; Tolkachenko, Georgy A; Troshina, T; Vapnyar, D U; Vasilev, A S; Vladimirov, V L; Voronova, O; Voskresensky, V N; Yanchilenko, A G; Yastreb, B P; Yastreb, V P; Yunev, Oleg A; Zaika, Viktor E; Zhorov, S V (2002):</strong> The Global Plankton Database: an inventory and data from the Former Soviet Union expeditions [dataset publication series]. <em>PANGAEA</em>, <a href="https://doi.pangaea.de/10.1594/PANGAEA.712421" class="text-linkwrap doi-link">https://doi.org/10.1594/PANGAEA.712421</a></h1>
+<p class="howtocite"><small><span class="glyphicon glyphicon-bullhorn" aria-hidden="true"></span> <strong>Always quote citation above when using data!</strong> You can download the citation in several formats below.</small></p>
+<p class="data-maintenance-dates"><small><span class="glyphicon glyphicon-calendar" aria-hidden="true"></span> <span title="Published: 2008-05-27T13:40:51"><strong>Published:</strong> 2008-05-27</span> • <span title="DOI registered: 2008-06-24T01:10:17"><strong>DOI registered:</strong> 2008-06-24</span></small></p>
+<p class="data-buttons"><a rel="nofollow describedby" title="Export citation to Reference Manager, EndNote, ProCite" href="?format=citation_ris" class="actionbuttonlink"><span class="actionbutton">RIS Citation</span></a><a rel="nofollow describedby" title="Export citation to BibTeX" href="?format=citation_bibtex" class="actionbuttonlink"><span class="actionbutton"><span style="font-variant:small-caps;">BibTeX</span> Citation</span></a><a id="text-citation-link" rel="nofollow" title="Export citation as plain text" href="?format=citation_text" target="_blank" class="actionbuttonlink share-link"><span class="actionbutton">Text Citation</span></a><span class="separator"></span><a id="share-button" rel="nofollow" class="popover-link actionbuttonlink" href="//www.pangaea.de/nojs.php" data-title="Share Dataset on Social Media"><span class="actionbutton" title="Share Dataset on Social Media"><span class="glyphicon glyphicon-share"></span> Share</span></a><span class="separator"></span><a rel="nofollow" target="_blank" title="Display events in map" href="//www.pangaea.de/advanced/map-dataset-events.php?id=694002&amp;viewportBBOX=58.283300000000004,43.949999999999996,60.9833,46.75" class="actionbuttonlink"><span class="actionbutton">Show Map</span></a><a rel="nofollow" title="Display events in Google Earth" href="?format=events_kml" class="actionbuttonlink"><span class="actionbutton">Google Earth</span></a><span data-badge-type="1" data-doi="10.1594/PANGAEA.694002" data-badge-popover="right" data-hide-no-mentions="true" class="altmetric-embed sep-before"></span><span class="sep-before" id="usage-stats"></span></p>
+<div class="clearfix"></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Related to:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging"><strong><a class="popover-link link-unstyled" href="#" data-title="&lt;span&gt;Piontkovski, Sergey&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Piontkovski, Sergey'&quot; href=&quot;//www.pangaea.de/?q=author:email:spiontkovski@gmail.com&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div&gt;&lt;a class=&quot;mail-link text-nowrap wide-icon-link&quot; href=&quot;mailto:spiontkovski@gmail.com&quot;&gt;spiontkovski@gmail.com&lt;/a&gt;&lt;/div&gt;&#10;&lt;/div&gt;&#10;">Piontkovski, Sergey</a> (2002):</strong> The Global Plankton Database: an inventory and data from the former Soviet Union expeditions. <em>Darwin Initiative for the Survival of Species (Intas INFO 00-059), NATO Science for Stability TU-Black Sea project (1994-1997), NATO Science for Peace project (1999-2002); Plymouth Marine Laboratory, United Kingdom; Institute of Biology of the Southern Seas &amp; Marine Hydrophysical Institute, Sevastopol, Ukraine; Institute of Zoology of Azerbaijan Academy of Sciences, Baku, Azerbaijan; Institute of Zoology, Almaty, Kazakhstan</em>, CD-ROM<a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to this publication..." aria-label="Search PANGAEA for other datasets related to this publication" href="//www.pangaea.de/?q=@ref27206"></a></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Coverage:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging geo"><em class="unfarbe">Median Latitude: </em><span class="latitude">45.335185</span><em class="unfarbe"> * Median Longitude: </em><span class="longitude">59.555544</span><em class="unfarbe"> * South-bound Latitude: </em>43.950000<em class="unfarbe"> * West-bound Longitude: </em>58.283300<em class="unfarbe"> * North-bound Latitude: </em>46.750000<em class="unfarbe"> * East-bound Longitude: </em>60.983300</div>
+<div class="hanging"><em class="unfarbe">Date/Time Start: </em>1980-06-30T12:00:00<em class="unfarbe"> * Date/Time End: </em>1980-06-30T12:00:00</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Event(s):</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging geo"><strong><a target="_blank" href="http://en.wikipedia.org/wiki/Aral_Sea">Aral_Sea</a></strong><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Aral_Sea'..." aria-label="Search PANGAEA for other datasets related to 'Aral_Sea'" href="//www.pangaea.de/?q=event:label:Aral_Sea"></a><em class="unfarbe"> * Latitude: </em><span class="latitude">45.190000</span><em class="unfarbe"> * Longitude: </em><span class="longitude">59.980000</span><em class="unfarbe"> * Location: </em><span>Kazakhstan, Uzbekistan, Central Asia</span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Kazakhstan, Uzbekistan, Central Asia'..." aria-label="Search PANGAEA for other datasets related to 'Kazakhstan, Uzbekistan, Central Asia'" href="//www.pangaea.de/?q=location:%22Kazakhstan,%20Uzbekistan,%20Central%20Asia%22"></a><em class="unfarbe"> * Method/Device: </em><span>Multiple investigations</span> (MULT)<a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Multiple investigations'..." aria-label="Search PANGAEA for other datasets related to 'Multiple investigations'" href="//www.pangaea.de/?q=method:%22Multiple%20investigations%22"></a></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Parameter(s):</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="table-responsive"><table class="parametertable"><tr><th class="colno">#</th><th>Name</th><th>Short Name</th><th>Unit</th><th>Principal Investigator</th><th>Method/Device</th><th>Comment</th></tr>
+<tr title="Date/Time" id="lcol0_ds1355195"><td class="colno"><span class="colno">1</span></td><td><span><a target="_blank" href="http://en.wikipedia.org/wiki/ISO_8601" class="popover-link" data-title="&lt;span&gt;&lt;a target=&quot;_blank&quot; href=&quot;http://en.wikipedia.org/wiki/ISO_8601&quot; class=&quot;link-unstyled&quot;&gt;&lt;span&gt;DATE/&lt;/span&gt;&lt;span class=&quot;text-termcolor1&quot; id=&quot;col0.ds1355195.geocode1599.term43975&quot;&gt;TIME&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'DATE/TIME'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'DATE/TIME'&quot; href=&quot;//www.pangaea.de/?q=parameter:%22DATE%2FTIME%22&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div class=&quot;popover-mitem&quot;&gt;&lt;strong&gt;Short name:&lt;/strong&gt; Date/Time&lt;/div&gt;&#10;&lt;p class=&quot;text-bold&quot;&gt;Terms used:&lt;/p&gt;&#10;&lt;ul class=&quot;termlist&quot; role=&quot;list&quot;&gt;&lt;li class=&quot;item-termcolor1&quot;&gt;&lt;span&gt;&lt;a target=&quot;_blank&quot; href=&quot;http://dbpedia.org/resource/Time&quot;&gt;Time&lt;/a&gt;&lt;/span&gt; (T, &lt;code class=&quot;text-linkwrap&quot;&gt;http://qudt.org/1.1/vocab/quantity#Time&lt;/code&gt;)&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Time'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Time'&quot; href=&quot;//www.pangaea.de/?q=relateduri:http:%2F%2Fqudt.org%2F1.1%2Fvocab%2Fquantity%23Time&quot;&gt;&lt;/a&gt;&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;p class=&quot;text-italic&quot;&gt;This is a beta feature. Please &lt;a href=&quot;//www.pangaea.de/contact/&quot;&gt;report&lt;/a&gt; any incorrect term assignments.&lt;/p&gt;&#10;&lt;/div&gt;&#10;">DATE/TIME</a></span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'DATE/TIME'..." aria-label="Search PANGAEA for other datasets related to 'DATE/TIME'" href="//www.pangaea.de/?q=parameter:%22DATE%2FTIME%22"></a></td><td>Date/Time</td><td></td><td></td><td></td><td><a href="//wiki.pangaea.de/wiki/Geocode" target="_blank">Geocode</a></td></tr>
+<tr title="Latitude" id="lcol1_ds1355196"><td class="colno"><span class="colno">2</span></td><td><span><a target="_blank" href="http://en.wikipedia.org/wiki/ISO_6709">LATITUDE</a></span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'LATITUDE'..." aria-label="Search PANGAEA for other datasets related to 'LATITUDE'" href="//www.pangaea.de/?q=parameter:%22LATITUDE%22"></a></td><td>Latitude</td><td></td><td></td><td></td><td><a href="//wiki.pangaea.de/wiki/Geocode" target="_blank">Geocode</a></td></tr>
+<tr title="Longitude" id="lcol2_ds1355197"><td class="colno"><span class="colno">3</span></td><td><span><a target="_blank" href="http://en.wikipedia.org/wiki/ISO_6709">LONGITUDE</a></span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'LONGITUDE'..." aria-label="Search PANGAEA for other datasets related to 'LONGITUDE'" href="//www.pangaea.de/?q=parameter:%22LONGITUDE%22"></a></td><td>Longitude</td><td></td><td></td><td></td><td><a href="//wiki.pangaea.de/wiki/Geocode" target="_blank">Geocode</a></td></tr>
+<tr title="Sample label" id="lcol3_ds10504464"><td class="colno"><span class="colno">4</span></td><td><span>Sample code/label</span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Sample code/label'..." aria-label="Search PANGAEA for other datasets related to 'Sample code/label'" href="//www.pangaea.de/?q=parameter:%22Sample%20code%2Flabel%22"></a></td><td>Sample label</td><td></td><td>Aladin, N V<a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Aladin, N V'..." aria-label="Search PANGAEA for other datasets related to 'Aladin, N V'" href="//www.pangaea.de/?q=PI:%22Aladin,%20N%20V%22"></a></td><td></td><td></td></tr>
+<tr title="Bathy depth [m]" id="lcol4_ds10504465"><td class="colno"><span class="colno">5</span></td><td><span><a href="//www.pangaea.de/nojs.php" class="popover-link" data-title="&lt;span&gt;&lt;span class=&quot;text-termcolor1&quot; id=&quot;col4.ds10504465.param2268.term1073131&quot;&gt;Depth&lt;/span&gt;&lt;span&gt;, bathymetric&lt;/span&gt; [&lt;span class=&quot;text-termcolor2&quot;&gt;&lt;span class=&quot;unit&quot;&gt;m&lt;/span&gt;&lt;/span&gt;]&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Depth, bathymetric'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Depth, bathymetric'&quot; href=&quot;//www.pangaea.de/?q=parameter:%22Depth,%20bathymetric%22&quot;&gt;&lt;/a&gt;&lt;/span&gt;" data-content="&lt;div&gt;&lt;div class=&quot;popover-mitem&quot;&gt;&lt;strong&gt;Short name:&lt;/strong&gt; Bathy depth [&lt;span class=&quot;unit&quot;&gt;m&lt;/span&gt;]&lt;/div&gt;&#10;&lt;p class=&quot;text-bold&quot;&gt;Terms used:&lt;/p&gt;&#10;&lt;ul class=&quot;termlist&quot; role=&quot;list&quot;&gt;&lt;li class=&quot;item-termcolor1&quot;&gt;&lt;span&gt;&lt;a target=&quot;_blank&quot; href=&quot;http://purl.obolibrary.org/obo/PATO_0001595&quot;&gt;depth&lt;/a&gt;&lt;/span&gt; (&lt;code class=&quot;text-linkwrap&quot;&gt;urn:obo:pato:term:0001595&lt;/code&gt;)&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'depth'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'depth'&quot; href=&quot;//www.pangaea.de/?q=relateduri:urn:obo:pato:term:0001595&quot;&gt;&lt;/a&gt;&lt;/li&gt;&#10;&lt;li class=&quot;item-termcolor2&quot;&gt;&lt;span&gt;&lt;a target=&quot;_blank&quot; href=&quot;http://dbpedia.org/resource/Length&quot;&gt;Length&lt;/a&gt;&lt;/span&gt; (L, &lt;code class=&quot;text-linkwrap&quot;&gt;http://qudt.org/1.1/vocab/quantity#Length&lt;/code&gt;)&lt;a class=&quot;searchlink glyphicon glyphicon-search&quot; target=&quot;_blank&quot; rel=&quot;nofollow&quot; title=&quot;Search PANGAEA for other datasets related to 'Length'...&quot; aria-label=&quot;Search PANGAEA for other datasets related to 'Length'&quot; href=&quot;//www.pangaea.de/?q=relateduri:http:%2F%2Fqudt.org%2F1.1%2Fvocab%2Fquantity%23Length&quot;&gt;&lt;/a&gt;&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;p class=&quot;text-italic&quot;&gt;This is a beta feature. Please &lt;a href=&quot;//www.pangaea.de/contact/&quot;&gt;report&lt;/a&gt; any incorrect term assignments.&lt;/p&gt;&#10;&lt;/div&gt;&#10;">Depth, bathymetric</a></span><a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Depth, bathymetric'..." aria-label="Search PANGAEA for other datasets related to 'Depth, bathymetric'" href="//www.pangaea.de/?q=parameter:%22Depth,%20bathymetric%22"></a></td><td>Bathy depth</td><td><span class="unit">m</span></td><td>Aladin, N V<a class="searchlink glyphicon glyphicon-search" target="_blank" rel="nofollow" title="Search PANGAEA for other datasets related to 'Aladin, N V'..." aria-label="Search PANGAEA for other datasets related to 'Aladin, N V'" href="//www.pangaea.de/?q=PI:%22Aladin,%20N%20V%22"></a></td><td></td><td></td></tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">License:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging"><span><a href="https://creativecommons.org/licenses/by/3.0/" class="license-icon-CC-BY" rel="license" target="_blank">Creative Commons Attribution 3.0 Unported</a> (CC-BY-3.0)</span></div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-3 col-md-4 col-sm-24 col-xs-24"><div class="title">Size:</div>
+</div>
+<div class="col-lg-21 col-md-20 col-sm-24 col-xs-24"><div class="descr"><div class="hanging">54 data points</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-lg-21 col-md-20 col-sm-24 col-xs-24 col-lg-offset-3 col-md-offset-4"><div class="text-block top-border">
+<h2 id="download">Download Data</h2>
+<form name="dd" action="/10.1594/PANGAEA.694002" method="get" target="_self"><p><a rel="nofollow" id="download-link" class="dl-link" href="?format=textfile">Download dataset as tab-delimited text</a> <small><em>&mdash; use the following character encoding:</em> <input type="hidden" name="format" value="textfile" /><select id="contr_charset" name="charset" size="1" onchange="setCharsetCookie(this.options[this.selectedIndex].value)" style="font-size: 8pt"><optgroup label="most used"><option selected="selected" value="UTF-8">UTF-8: Unicode (PANGAEA default)</option><option value="ISO-8859-1">ISO-8859-1: ISO Western</option><option value="windows-1252">windows-1252: Windows Western</option><option value="x-MacRoman">x-MacRoman: Macintosh Roman</option><option value="IBM437">IBM437: MS-DOS compatible, United States</option><option value="IBM850">IBM850: MS-DOS compatible, Western</option></optgroup><optgroup label="others (warning: missing characters may get replaced by ?)"><option value="Big5">Big5</option><option value="Big5-HKSCS">Big5-HKSCS</option><option value="CESU-8">CESU-8</option><option value="EUC-JP">EUC-JP</option><option value="EUC-KR">EUC-KR</option><option value="GB18030">GB18030</option><option value="GB2312">GB2312</option><option value="GBK">GBK</option><option value="IBM-Thai">IBM-Thai</option><option value="IBM00858">IBM00858</option><option value="IBM01140">IBM01140</option><option value="IBM01141">IBM01141</option><option value="IBM01142">IBM01142</option><option value="IBM01143">IBM01143</option><option value="IBM01144">IBM01144</option><option value="IBM01145">IBM01145</option><option value="IBM01146">IBM01146</option><option value="IBM01147">IBM01147</option><option value="IBM01148">IBM01148</option><option value="IBM01149">IBM01149</option><option value="IBM037">IBM037</option><option value="IBM1026">IBM1026</option><option value="IBM1047">IBM1047</option><option value="IBM273">IBM273</option><option value="IBM277">IBM277</option><option value="IBM278">IBM278</option><option value="IBM280">IBM280</option><option value="IBM284">IBM284</option><option value="IBM285">IBM285</option><option value="IBM290">IBM290</option><option value="IBM297">IBM297</option><option value="IBM420">IBM420</option><option value="IBM424">IBM424</option><option value="IBM500">IBM500</option><option value="IBM775">IBM775</option><option value="IBM852">IBM852</option><option value="IBM855">IBM855</option><option value="IBM857">IBM857</option><option value="IBM860">IBM860</option><option value="IBM861">IBM861</option><option value="IBM862">IBM862</option><option value="IBM863">IBM863</option><option value="IBM864">IBM864</option><option value="IBM865">IBM865</option><option value="IBM866">IBM866</option><option value="IBM868">IBM868</option><option value="IBM869">IBM869</option><option value="IBM870">IBM870</option><option value="IBM871">IBM871</option><option value="IBM918">IBM918</option><option value="ISO-2022-JP">ISO-2022-JP</option><option value="ISO-2022-JP-2">ISO-2022-JP-2</option><option value="ISO-2022-KR">ISO-2022-KR</option><option value="ISO-8859-13">ISO-8859-13</option><option value="ISO-8859-15">ISO-8859-15</option><option value="ISO-8859-16">ISO-8859-16</option><option value="ISO-8859-2">ISO-8859-2</option><option value="ISO-8859-3">ISO-8859-3</option><option value="ISO-8859-4">ISO-8859-4</option><option value="ISO-8859-5">ISO-8859-5</option><option value="ISO-8859-6">ISO-8859-6</option><option value="ISO-8859-7">ISO-8859-7</option><option value="ISO-8859-8">ISO-8859-8</option><option value="ISO-8859-9">ISO-8859-9</option><option value="JIS_X0201">JIS_X0201</option><option value="JIS_X0212-1990">JIS_X0212-1990</option><option value="KOI8-R">KOI8-R</option><option value="KOI8-U">KOI8-U</option><option value="Shift_JIS">Shift_JIS</option><option value="TIS-620">TIS-620</option><option value="US-ASCII">US-ASCII</option><option value="UTF-16">UTF-16</option><option value="UTF-16BE">UTF-16BE</option><option value="UTF-16LE">UTF-16LE</option><option value="UTF-32">UTF-32</option><option value="UTF-32BE">UTF-32BE</option><option value="UTF-32LE">UTF-32LE</option><option value="windows-1250">windows-1250</option><option value="windows-1251">windows-1251</option><option value="windows-1253">windows-1253</option><option value="windows-1254">windows-1254</option><option value="windows-1255">windows-1255</option><option value="windows-1256">windows-1256</option><option value="windows-1257">windows-1257</option><option value="windows-1258">windows-1258</option><option value="windows-31j">windows-31j</option><option value="x-Big5-HKSCS-2001">x-Big5-HKSCS-2001</option><option value="x-Big5-Solaris">x-Big5-Solaris</option><option value="x-euc-jp-linux">x-euc-jp-linux</option><option value="x-EUC-TW">x-EUC-TW</option><option value="x-eucJP-Open">x-eucJP-Open</option><option value="x-IBM1006">x-IBM1006</option><option value="x-IBM1025">x-IBM1025</option><option value="x-IBM1046">x-IBM1046</option><option value="x-IBM1097">x-IBM1097</option><option value="x-IBM1098">x-IBM1098</option><option value="x-IBM1112">x-IBM1112</option><option value="x-IBM1122">x-IBM1122</option><option value="x-IBM1123">x-IBM1123</option><option value="x-IBM1124">x-IBM1124</option><option value="x-IBM1129">x-IBM1129</option><option value="x-IBM1166">x-IBM1166</option><option value="x-IBM1364">x-IBM1364</option><option value="x-IBM1381">x-IBM1381</option><option value="x-IBM1383">x-IBM1383</option><option value="x-IBM29626C">x-IBM29626C</option><option value="x-IBM300">x-IBM300</option><option value="x-IBM33722">x-IBM33722</option><option value="x-IBM737">x-IBM737</option><option value="x-IBM833">x-IBM833</option><option value="x-IBM834">x-IBM834</option><option value="x-IBM856">x-IBM856</option><option value="x-IBM874">x-IBM874</option><option value="x-IBM875">x-IBM875</option><option value="x-IBM921">x-IBM921</option><option value="x-IBM922">x-IBM922</option><option value="x-IBM930">x-IBM930</option><option value="x-IBM933">x-IBM933</option><option value="x-IBM935">x-IBM935</option><option value="x-IBM937">x-IBM937</option><option value="x-IBM939">x-IBM939</option><option value="x-IBM942">x-IBM942</option><option value="x-IBM942C">x-IBM942C</option><option value="x-IBM943">x-IBM943</option><option value="x-IBM943C">x-IBM943C</option><option value="x-IBM948">x-IBM948</option><option value="x-IBM949">x-IBM949</option><option value="x-IBM949C">x-IBM949C</option><option value="x-IBM950">x-IBM950</option><option value="x-IBM964">x-IBM964</option><option value="x-IBM970">x-IBM970</option><option value="x-ISCII91">x-ISCII91</option><option value="x-ISO-2022-CN-CNS">x-ISO-2022-CN-CNS</option><option value="x-ISO-2022-CN-GB">x-ISO-2022-CN-GB</option><option value="x-iso-8859-11">x-iso-8859-11</option><option value="x-JIS0208">x-JIS0208</option><option value="x-Johab">x-Johab</option><option value="x-MacArabic">x-MacArabic</option><option value="x-MacCentralEurope">x-MacCentralEurope</option><option value="x-MacCroatian">x-MacCroatian</option><option value="x-MacCyrillic">x-MacCyrillic</option><option value="x-MacDingbat">x-MacDingbat</option><option value="x-MacGreek">x-MacGreek</option><option value="x-MacHebrew">x-MacHebrew</option><option value="x-MacIceland">x-MacIceland</option><option value="x-MacRomania">x-MacRomania</option><option value="x-MacSymbol">x-MacSymbol</option><option value="x-MacThai">x-MacThai</option><option value="x-MacTurkish">x-MacTurkish</option><option value="x-MacUkraine">x-MacUkraine</option><option value="x-MS932_0213">x-MS932_0213</option><option value="x-MS950-HKSCS">x-MS950-HKSCS</option><option value="x-MS950-HKSCS-XP">x-MS950-HKSCS-XP</option><option value="x-mswin-936">x-mswin-936</option><option value="x-PCK">x-PCK</option><option value="x-SJIS_0213">x-SJIS_0213</option><option value="x-UTF-16LE-BOM">x-UTF-16LE-BOM</option><option value="X-UTF-32BE-BOM">X-UTF-32BE-BOM</option><option value="X-UTF-32LE-BOM">X-UTF-32LE-BOM</option><option value="x-windows-50220">x-windows-50220</option><option value="x-windows-50221">x-windows-50221</option><option value="x-windows-874">x-windows-874</option><option value="x-windows-949">x-windows-949</option><option value="x-windows-950">x-windows-950</option><option value="x-windows-iso2022jp">x-windows-iso2022jp</option></optgroup></select>
+</small></p></form>
+<p><a rel="nofollow" class="view-link" href="?format=html#download" target="_self">View dataset as HTML</a></p>
+</div></div></div><div id="recommendations"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="footer-wrapper" class="top-border hidden-print">
+  <div class="container-fluid">
+    <footer class="row"><!-- volle Screen-Breite -->
+      <div class="content-wrapper"><!-- max. Breite -->
+        <div class="blindspalte col-lg-3 col-md-4 col-sm-4 col-xs-4"></div>
+        <div id="footer-hosted-by-area" class="col-lg-21 col-md-9 col-sm-24 col-xs-24">
+          <div class="col-lg-12 col-md-24 col-sm-24 col-xs-24">
+            <div class="headline underlined">
+              PANGAEA is hosted by
+            </div>
+            
+            <div>
+              <p>
+                Alfred Wegener Institute, Helmholtz Center for Polar and Marine Research (AWI)<br/>
+                Center for Marine Environmental Sciences, University of Bremen (MARUM)
+              </p>
+            </div>
+
+            <div class="headline underlined">
+              The System is supported by
+            </div>
+            
+            <div>
+              <p>
+                The European Commission, Research<br/>
+                Federal Ministry of Research, Technology and Space (BMFTR)<br/>
+                Deutsche Forschungsgemeinschaft (DFG)<br/>
+                International Ocean Discovery Program (IODP)
+              </p>
+            </div>
+
+            <div class="headline underlined">
+              Citation
+            </div>
+
+            <div>
+              <p>
+                <strong>Felden, J; Möller, L; Schindler, U; Huber, R; Schumacher, S; Koppe, R; Diepenbroek, M; Glöckner, FO (2023):</strong>
+                PANGAEA &ndash; Data Publisher for Earth &amp; Environmental Science. <em>Scientific Data</em>, <strong>10(1)</strong>, 347,
+                <a class="text-linkwrap doi-link" href="https://doi.org/10.1038/s41597-023-02269-x" target="_blank">https://doi.org/10.1038/s41597-023-02269-x</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-md-24 col-sm-24 col-xs-24">
+            <div class="headline underlined">
+              PANGAEA is certified by
+            </div>
+            
+            <div>
+              <a href="//www.worlddatasystem.org/" target="_blank" title="World Data System">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-wds-block.png" alt="World Data System">
+              </a>
+              <a href="//www.wmo.int/" target="_blank" title="World Meteorological Organization">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-wmo-block.png" alt="World Meteorological Organization">
+              </a>
+              <a href="//www.coretrustseal.org/" target="_blank" title="CoreTrustSeal">
+                <img class="col-lg-6 col-md-6 col-sm-6 col-xs-6" src="//www.pangaea.de/assets/v.2d6f89e80fb0ee2bf039f8938c1ebe6a/logos/logo-coretrustseal-block.png" alt="CoreTrustSeal">
+              </a>
+            </div>
+          </div>
+        </div>
+                
+        <div id="footer-menu-area" class="col-lg-24 col-md-24 col-sm-24 col-xs-24">
+          <div class="blindspalte col-lg-3 col-md-4 col-sm-4 col-xs-4"></div>
+          <div id="footer-menu-wrapper" class="col-lg-21 col-md-20 col-sm-24 col-xs-24">
+            <nav id="footer-nav">
+              <ul>
+                <li id="about-legal-notice">
+                  <a href="//www.pangaea.de/about/legal.php">Legal notice</a>
+                </li>
+                <li id="about-term">
+                  <a href="//www.pangaea.de/about/terms.php">Terms of use</a>
+                </li>
+                <li id="about-privacy-policy">
+                  <a href="//www.pangaea.de/about/privacypolicy.php">Privacy policy</a>
+                </li>
+                <li id="about-cookies">
+                  <a href="//www.pangaea.de/about/cookies.php">Cookies</a>
+                </li>
+                <li id="about-jobs">
+                  <a href="//www.pangaea.de/about/jobs.php">Jobs</a>
+                </li>
+                <li id="about-contact">
+                  <a href="//www.pangaea.de/contact/">Contact</a>
+                </li>
+              </ul>
+            </nav>
+            <div class="clearfix"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
