@@ -6,6 +6,7 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from functools import partial
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
@@ -315,10 +316,11 @@ def main():
     if not years:
         print("The latest complete late-summer window is already published.")
         return
+    build = partial(build_frame, token=landsat_token())
     with ThreadPoolExecutor(
         max_workers=int(os.environ.get("ARAL_WORKERS", "3"))
     ) as pool:
-        for frame in pool.map(build_frame, sorted(years)):
+        for frame in pool.map(build, sorted(years)):
             if frame:
                 frames.append(frame)
     if not frames:
