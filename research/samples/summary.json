@@ -1,0 +1,94 @@
+[
+  [
+    "nasa",
+    200,
+    "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    331779
+  ],
+  [
+    "science",
+    200,
+    "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    331779
+  ],
+  [
+    "worldbank",
+    "HTTP Error 404: Not Found"
+  ],
+  [
+    "dahiti",
+    200,
+    "https://dahiti.dgfi.tum.de/en/",
+    30795
+  ],
+  [
+    "dahiti_search",
+    "HTTP Error 404: Not Found"
+  ],
+  [
+    "hydrate",
+    "HTTP Error 404: Not Found"
+  ],
+  [
+    "hydro",
+    200,
+    "https://hydroweb.next.theia-land.fr/api/catalog/stac/collections/HYDROWEB_LAKES_OPE/items?bbox=57.4,43.45,62.0,46.9&limit=100",
+    3068
+  ],
+  [
+    "hydro_r",
+    200,
+    "https://hydroweb.next.theia-land.fr/api/catalog/stac/collections/HYDROWEB_LAKES_RESEARCH/items?bbox=57.4,43.45,62.0,46.9&limit=100",
+    10087
+  ],
+  [
+    "cawater",
+    "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  ],
+  [
+    "cawater_water",
+    "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  ],
+  [
+    "cawater_levels",
+    "<urlopen error _ssl.c:1063: The handshake operation timed out>"
+  ],
+  [
+    "g-realm",
+    "HTTP Error 503: Service Unavailable"
+  ],
+  [
+    "openalex",
+    200,
+    "https://api.openalex.org/works?search=Aral%20Sea%20bathymetry%20satellite%20altimetry&per_page=15",
+    260727
+  ],
+  [
+    "datacite",
+    200,
+    "https://api.datacite.org/dois?query=Aral+Sea+bathymetry&page%5Bsize%5D=14",
+    40389
+  ],
+  [
+    "pc",
+    200,
+    "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=57.4,43.45,62.0,46.9&datetime=1987-07-01T00:00:00Z/1987-09-30T00:00:00Z&limit=30",
+    660533
+  ],
+  [
+    "pcnew",
+    200,
+    "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=landsat-c2-l2&bbox=57.4,43.45,62.0,46.9&datetime=2026-09-01T00:00:00Z/2026-11-24T00:00:00Z&limit=30",
+    696844
+  ],
+  [
+    "snapshot.jpg",
+    200,
+    "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2026-11-22&BBOX=43.42%2C57.42%2C46.93%2C62.15&CRS=EPSG%3A4326&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&WRAP=day&FORMAT=image%2Fjpeg&WIDTH=850&HEIGHT=850",
+    88253
+  ],
+  [
+    "swot",
+    "<urlopen error timed out>"
+  ]
+]
