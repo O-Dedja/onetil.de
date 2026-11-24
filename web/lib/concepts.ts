@@ -8,6 +8,13 @@ type Concept = {
 };
 
 const entries = {
+  bathymetry: {
+    title: "Bathymetry",
+    meaning: "The measurement and mapping of the depth and shape of the bed below a body of water.",
+    here: "The Aral Sea study shows measured depths at surveyed points. A depth changes when the water level or the lakebed changes.",
+    broader: "observation",
+    related: ["time-series"],
+  },
   observation: {
     title: "Observation",
     meaning: "A value recorded for a particular place, time or event.",

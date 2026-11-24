@@ -287,3 +287,43 @@ test("concept terms are discoverable on the main reading surfaces", async () => 
     assert.doesNotMatch(html, /<dialog[^>]*\sopen(?:=|\s|>)/);
   }
 });
+
+test("the Aral Sea study serves dated imagery, basin areas and a separately dated depth survey", async () => {
+  const path = "/studies/aral-sea";
+  const page = await fetch(new URL(path, base));
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /The shrinking Aral Sea/);
+  const manifest = await fetch(new URL(`${path}/frames.json`, base));
+  assert.equal(manifest.status, 200);
+  const { frames, width, height, resolutionMeters } = await manifest.json();
+  assert.ok(frames.length >= 5);
+  assert.equal(resolutionMeters, 240);
+  assert.ok(width > 1000 && height > 1000);
+  for (const [index, frame] of frames.entries()) {
+    assert.match(frame.first, new RegExp(`^${frame.year}-`));
+    assert.match(frame.last, new RegExp(`^${frame.year}-`));
+    assert.ok(frame.first <= frame.last);
+    assert.ok(index === 0 || frames[index - 1].year < frame.year);
+    assert.ok(frame.scenes.length > 0);
+    assert.ok(frame.scenes.every(scene => frame.first <= scene.date && scene.date <= frame.last));
+    for (const basin of ["north", "west", "east"]) {
+      assert.ok(Number.isFinite(frame.area[basin]) && frame.area[basin] >= 0);
+      assert.ok(frame.coverage[basin] >= 0.98 && frame.coverage[basin] <= 1);
+    }
+  }
+  for (const file of [`${frames[0].year}-water.webp`, `${frames.at(-1).year}.webp`]) {
+    const image = await fetch(new URL(`${path}/${file}`, base));
+    assert.equal(image.status, 200);
+    assert.match(image.headers.get("content-type"), /image\/webp/);
+    const header = Buffer.from(await image.arrayBuffer()).subarray(8, 12);
+    assert.equal(header.toString(), "WEBP");
+  }
+  const survey = await fetch(new URL(`${path}/depth-survey.json`, base));
+  assert.equal(survey.status, 200);
+  const depth = await survey.json();
+  assert.equal(depth.observations.length, 27);
+  assert.equal(depth.mapSamples.length, 10);
+  assert.ok(depth.observations.every(obs => obs.date === "1980-06-30" && obs.depth > 0));
+  const index = await fetch(new URL("/studies", base));
+  assert.match(await index.text(), /href="\/studies\/aral-sea"/);
+});
