@@ -1,0 +1,6 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/rasterio/features.py:382: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  _rasterize(valid_shapes, out, transform, all_touched, merge_alg)
+2025: 7 scenes, coverage {'north': 0.99915, 'west': 0.9987, 'east': 0.99959}
+2023: 11 scenes, coverage {'north': 0.98945, 'west': 1.0, 'east': 0.99674}
+2024: 13 scenes, coverage {'north': 0.99696, 'west': 0.99981, 'east': 0.99995}
+2026: 13 scenes, coverage {'north': 0.99841, 'west': 0.99578, 'east': 0.99055}
