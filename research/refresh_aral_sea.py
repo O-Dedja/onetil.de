@@ -3,10 +3,12 @@
 import argparse
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -106,8 +108,15 @@ def get_json(url, body=None):
     request = Request(
         url, data=None if body is None else json.dumps(body).encode(), headers=headers
     )
-    with urlopen(request, timeout=40) as response:
-        return json.load(response)
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=40) as response:
+                return json.load(response)
+        except HTTPError as error:
+            if error.code not in {429, 502, 503, 504} or attempt == 3:
+                raise
+            delay = error.headers.get("Retry-After", "")
+            time.sleep(min(int(delay), 60) if delay.isdecimal() else 3 * 2**attempt)
 
 
 def region_geometry(points):
@@ -157,11 +166,12 @@ def candidates(year):
     ]
 
 
-def read_item(item):
-    sample = item["assets"]["red"]["href"]
-    query = urlencode({"href": sample})
-    signed = get_json(f"{HOST}/sas/v1/sign?{query}")["href"]
-    token = signed.split("?", 1)[1]
+def landsat_token():
+    # The public catalog issues one short-lived token for the entire collection.
+    return get_json(f"{HOST}/sas/v1/token/landsateuwest/landsat-c2")["token"]
+
+
+def read_item(item, token):
     images = []
     with rasterio.Env(
         GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
@@ -171,6 +181,13 @@ def read_item(item):
     ):
         for band in BANDS:
             href = item["assets"][band]["href"]
+            url = urlsplit(href)
+            if (
+                url.scheme != "https"
+                or url.netloc != "landsateuwest.blob.core.windows.net"
+                or not url.path.startswith("/landsat-c2/")
+            ):
+                raise ValueError("Unexpected Landsat asset host")
             with (
                 rasterio.open(f"{href}?{token}", overview_level=2) as dataset,
                 WarpedVRT(dataset, **VRT) as vrt,
@@ -207,7 +224,7 @@ def plan(items, target):
     return selected
 
 
-def build_frame(year):
+def build_frame(year, token):
     items = candidates(year)
     if not items:
         print(f"{year}: no eligible scenes", flush=True)
@@ -222,7 +239,7 @@ def build_frame(year):
     valid = np.zeros((HEIGHT, WIDTH), dtype=bool)
     used = []
     for item in selected[:24]:
-        arrays = read_item(item)
+        arrays = read_item(item, token)
         qa = arrays[-1]
         added = ~valid & (arrays[:4] > 0).all(axis=0) & ((qa & 63) == 0)
         if (added & focus).sum() < 20:
