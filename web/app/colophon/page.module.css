@@ -3,20 +3,14 @@
   margin: 0 auto;
   padding: var(--page-top) var(--page-gutter) var(--space-7);
 }
-
-.header {
-  max-width: var(--measure);
-  margin-bottom: var(--space-7);
-  display: grid;
-  gap: var(--space-3);
-}
-
-.title {
-  font-size: var(--step-4);
-  font-style: italic;
-}
-
-.placeholder {
-  color: var(--ink-muted);
-  font-style: italic;
-}
+.header, .section { max-width: 65ch; }
+.title { font-size: var(--step-4); font-weight: 400; margin-bottom: var(--space-3); }
+.header p { font-size: 1.1rem; color: var(--ink-muted); }
+.section { border-top: 1px solid var(--line); padding-top: var(--space-4); margin-top: var(--space-5); }
+.section h2 { font-size: 1.25rem; margin-bottom: var(--space-3); }
+.section h2 span { font: .75rem var(--font-mono); color: var(--ink-muted); }
+.wrap p, .principles { line-height: 1.6; }
+.section p + p { margin-top: var(--space-3); }
+.principles { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: 0; }
+.principles dt { font-weight: 600; }
+.principles dd { margin: 0; }

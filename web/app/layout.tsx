@@ -20,7 +20,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 
 const DESCRIPTION =
-  "A mathematical notebook, a forecasting laboratory, a philosophical cabinet. Statistics, econometrics, and open data, treated honestly.";
+  "Explore public time series, compare forecasts with later observations, and follow interactive studies in measurement and simulation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://onetil.de"),

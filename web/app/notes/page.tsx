@@ -10,8 +10,7 @@ export default async function NotesIndex() {
   return (
     <div className={styles.wrap}>
       <header className={styles.header}>
-        <p className="eyebrow">The notebook</p>
-        <h1 className={styles.title}>Arguments worth examining.</h1>
+        <h1 className={styles.title}>Notes</h1>
         <p className={styles.lede}>
           Essays on measurement, inference, and the categories we use to understand the world.
         </p>

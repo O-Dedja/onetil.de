@@ -39,6 +39,7 @@ export function DataExplorer({series}:{series:ObservationSummary[]}) {
       .sort((a,b)=>filters.sort==='name'?a.title.localeCompare(b.title):Number(a.state==='collecting')-Number(b.state==='collecting')||(b.lastObservation??'').localeCompare(a.lastObservation??'')||a.title.localeCompare(b.title));
   },[series,filters]);
   const active=filters.q!==''||filters.cadence!=='all'||filters.theme!=='all';
+  const clearFilters=()=>setFilters(previous=>({...previous,q:'',cadence:'all',theme:'all'}));
   return <section aria-label="Browse observations">
     <fieldset className={styles.controls} disabled={!initialized} aria-label="Filter and display observations">
     <div className={styles.toolbar}>
@@ -46,10 +47,13 @@ export function DataExplorer({series}:{series:ObservationSummary[]}) {
       <div className={styles.select}><label htmlFor="series-theme" className="visually-hidden">Filter by theme</label><select id="series-theme" value={filters.theme} onChange={e=>update('theme',e.target.value)}><option value="all">All themes</option>{themes.map(theme=><option key={theme}>{theme}</option>)}</select></div>
       <div className={styles.select}><label htmlFor="series-sort" className="visually-hidden">Sort observations</label><select id="series-sort" value={filters.sort} onChange={e=>update('sort',e.target.value)}><option value="recent">Recent observations</option><option value="name">Alphabetical</option></select></div>
     </div>
-    <div className={styles.filterRow}><div className={styles.pills} role="group" aria-label="Observation cadence">{CADENCES.map(([key,label])=><button key={key} type="button" aria-pressed={filters.cadence===key} onClick={()=>update('cadence',key)}>{label} <span>{series.filter(s=>matchesCadence(s,key)).length}</span></button>)}</div></div>
+    <div className={styles.filterRow}><div className={styles.pills} role="group" aria-label="Observation cadence">{CADENCES.map(([key,label])=>{
+      const count=series.filter(s=>matchesCadence(s,key)).length;
+      if (!count && filters.cadence!==key) return null;
+      return <button key={key} type="button" aria-pressed={filters.cadence===key} onClick={()=>update('cadence',key)}>{label} <span>{count}</span></button>})}</div></div>
     </fieldset>
-    <div className={styles.results}><p role="status" aria-live="polite">{filtered.length} of {series.length} series</p>{active&&<button type="button" onClick={()=>setFilters(DEFAULTS)}>Clear filters</button>}<span className={styles.previewNote}>Previews show observations; open a series to explore forecasts.</span><div className={styles.view} role="group" aria-label="Display observations">{['list','cards'].map(view=><button key={view} type="button" disabled={!initialized} aria-pressed={filters.view===view} onClick={()=>update('view',view)}>{view==='list'?'List':'Cards'}</button>)}</div></div>
-    {filtered.length===0?<div className={styles.empty}><h2>No observations match this search.</h2><p>Try another place, source or theme.</p><button type="button" onClick={()=>setFilters(DEFAULTS)}>Clear filters</button></div>:filters.view==='cards'?<div className={styles.cards}>{filtered.map(s=><ObservationCard key={s.id} series={s} heading="h2"/>)}</div>:<>
+    <div className={styles.results}><p role="status" aria-live="polite">{active ? filtered.length+' of '+series.length : series.length} series</p>{active&&<button type="button" onClick={clearFilters}>Clear filters</button>}<div className={styles.view} role="group" aria-label="Display observations">{['list','cards'].map(view=><button key={view} type="button" disabled={!initialized} aria-pressed={filters.view===view} onClick={()=>update('view',view)}>{view==='list'?'List':'Cards'}</button>)}</div></div>
+    {filtered.length===0?<div className={styles.empty}><h2>No observations match this search.</h2><p>Try another place, source or theme.</p></div>:filters.view==='cards'?<div className={styles.cards}>{filtered.map(s=><ObservationCard key={s.id} series={s} heading="h2"/>)}</div>:<>
       <div className={styles.columns} aria-hidden="true"><span>Series / source</span><span>Recent record</span><span>Latest reading</span><span>Last observed / status</span></div>
       <ul className={styles.list}>{filtered.map(s=><li key={s.id} data-series-id={s.id}>
         <Link href={s.href} prefetch={false} className={styles.row}>

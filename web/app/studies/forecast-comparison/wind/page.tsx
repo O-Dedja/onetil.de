@@ -5,7 +5,7 @@ import summaries from "@/.generated/forecast-labs.json";
 
 export const metadata: Metadata = {
   title:"When the wind turns · Forecast comparison",
-  description:"Compare genuine Chronos-2, TimesFM and Timestral forecasts with daily observations, historical checkpoints and uncertainty scores.",
+  description:"Compare four forecasts of German wind generation and check their ranges against later observations.",
   alternates:{canonical:"/studies/forecast-comparison/wind"},
 };
 export default function Page() { return <ForecastLabPage series="wind" comparison={summaries.wind as LabSummary}/>; }
