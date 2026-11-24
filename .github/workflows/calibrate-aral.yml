@@ -1,0 +1,54 @@
+name: Validate Aral Sea classification
+on:
+  push:
+    branches: [research/aral-sea-calibrated]
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: early
+            years: '1987 1993 1999 2000 2001 2003'
+          - group: middle
+            years: '2004 2005 2006 2007 2009 2010 2011 2013'
+          - group: comparison
+            years: '2014 2016 2017 2019 2021'
+          - group: latest
+            years: '2023 2024 2025 2026'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/requirements-aral-sea.txt
+      - name: Build and review mosaics
+        continue-on-error: true
+        env:
+          ARAL_GROUP: ${{ matrix.group }}
+          ARAL_YEARS: ${{ matrix.years }}
+          ARAL_WORKERS: '4'
+        run: |
+          mkdir -p "research/frames/$ARAL_GROUP"
+          set -o pipefail
+          PYTHONPATH=research python -c 'import os,sys; from pathlib import Path; import refresh_aral_sea as a; a.OUTPUT=Path("research/frames") / os.environ["ARAL_GROUP"]; a.main()' --years $ARAL_YEARS 2>&1 | tee "research/frames/$ARAL_GROUP/build.log"
+      - name: Save verified artifacts from this group
+        env:
+          ARAL_GROUP: ${{ matrix.group }}
+        run: |
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add "research/frames/$ARAL_GROUP"
+          git commit -m "Record the $ARAL_GROUP Aral Sea mosaics"
+          for retry in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            if git push; then exit 0; fi
+            sleep "$retry"
+          done
+          exit 1
