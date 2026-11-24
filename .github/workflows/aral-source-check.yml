@@ -7,14 +7,19 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
-      - run: python research/aral_extra.py
+      - run: pip install 'rasterio~=1.4.0' 'scipy~=1.16.0' 'numpy~=2.2.0' 'Pillow~=12.0'
+      - run: |
+          mkdir -p research/samples
+          set -o pipefail
+          python research/refresh_aral_sea.py --history 2>&1 | tee research/samples/build.log
+        continue-on-error: true
       - run: |
           git config user.name onetil-bot
           git config user.email bot@onetil.de
-          git add research/samples
+          git add research/samples web/public/studies/aral-sea
           if ! git diff --cached --quiet; then
             git commit -m "Record public Aral Sea source checks"
             git push
