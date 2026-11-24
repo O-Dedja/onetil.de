@@ -1,0 +1,28 @@
+[
+  [
+    "essd",
+    200,
+    "https://essd.copernicus.org/articles/12/1141/2020/",
+    243027
+  ],
+  [
+    "hydrometadata",
+    200,
+    "https://hydroweb.next.theia-land.fr/api/catalog/stac/collections/HYDROWEB_LAKES_RESEARCH",
+    6548
+  ],
+  [
+    "cawater_ru",
+    "HTTP Error 404: Not Found"
+  ],
+  [
+    "g-realm-aral",
+    "HTTP Error 503: Service Unavailable"
+  ],
+  [
+    "yahoo",
+    200,
+    "https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands",
+    105248
+  ]
+]
