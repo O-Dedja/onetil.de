@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python research/aral_depth_probe.py
+      - run: python research/aral_data_refs.py
       - run: |
           git config user.name onetil-bot
           git config user.email bot@onetil.de
