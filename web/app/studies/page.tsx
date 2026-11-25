@@ -16,9 +16,9 @@ export default function Studies() {
       <p>Follow the shoreline through decades of satellite imagery, and see how the three basins diverged.</p>
     </article>
     <article>
-      <p className="eyebrow">Monte Carlo simulation</p>
-      <h2><Link href="/studies/stained-glass">The temperature of a window.</Link></h2>
-      <p>Trace random walks through stained glass and recover the temperature inside the pane.</p>
+      <p className="eyebrow">Probability study</p>
+      <h2><Link href="/studies/paper-city">The Paper City</Link></h2>
+      <p>Take a random walk through a fictional city and see why it keeps returning to the square.</p>
     </article>
     <article>
       <p className="eyebrow">Historical observations · Jena, 2015</p>

@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/notes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/data`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/studies`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/studies/stained-glass`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/studies/paper-city`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/studies/aral-sea`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/studies/eclipse`, changeFrequency: "monthly", priority: 0.8 },
     ...Object.values(catalog).map(lab=>({url:BASE+lab.href,changeFrequency:lab.frequency==='hourly'?'hourly' as const:'daily' as const,priority:0.8})),

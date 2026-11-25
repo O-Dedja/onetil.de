@@ -49,7 +49,7 @@ try {
   assert.equal(await page.locator('main article[data-series-id]').count(),6,'The home page should preview six diverse records');
   await screenshot(page, "home-desktop.png");
   await page.getByRole('link',{name:'Explore the data',exact:false}).click();
-  await page.getByRole('heading',{name:'The world, in observations.'}).waitFor();
+  await page.getByRole('heading',{name:'Observation register'}).waitFor();
   const total=await page.locator('main [data-series-id]').count();
   assert.equal(total,14,'All registry and comparison series must be discoverable together');
   assert.equal(await page.getByRole('navigation',{name:'Primary',exact:true}).getByRole('link',{name:'Data',exact:true}).getAttribute('aria-current'),'page');
@@ -217,6 +217,31 @@ try {
 
   await visit(page, "/notes/recession-rate-distortion");
   assert.ok(await page.locator(".katex").count() > 0, "The essay's equations must render");
+
+  await visit(page, "/studies/paper-city");
+  const walkMap = page.getByRole("img", { name: "Street map of The Paper City" });
+  const step = page.getByRole("button", { name: "Step", exact: true });
+  const walkStatus = page.getByRole("status");
+  await walkStatus.filter({ hasText: "Step 0. 0 returns." }).waitFor();
+  // Give the controls a predictable east–west excursion without changing the study's initial state.
+  await page.evaluate(() => {
+    const draws = [0.25, 0.75];
+    Math.random = () => draws.shift() ?? 0;
+  });
+  await step.focus();
+  await page.keyboard.press("Enter");
+  await walkStatus.filter({ hasText: "Step 1. 0 returns. Position (1, 0)." }).waitFor();
+  await page.keyboard.press("Enter");
+  await walkStatus.filter({ hasText: "Step 2. 1 return" }).waitFor();
+  await page.getByText("Return steps · 2", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("region", { name: "Return timeline" }).locator("line").count(), 1);
+  assert.match(await walkMap.getAttribute("aria-labelledby"), /description/);
+  await page.getByText("Why does the limit equal one?", { exact: true }).click();
+  assert.equal(await page.locator("main details").getAttribute("open"), "");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await walkStatus.filter({ hasText: "Step 0. 0 returns." }).waitFor();
+  assert.equal(await page.getByRole("region", { name: "Return timeline" }).locator("line").count(), 0);
+  await screenshot(page, "paper-city-desktop.png");
   await desktop.close();
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -256,9 +281,24 @@ try {
 
   await mobilePage.setViewportSize({ width: 320, height: 720 });
   await checkWidth(mobilePage);
+  await visit(mobilePage, "/studies/paper-city");
+  await checkWidth(mobilePage);
+  await mobilePage.getByLabel("Speed", { exact: true }).selectOption("30");
+  await mobilePage.getByRole("button", { name: "Play", exact: true }).tap();
+  await mobilePage.waitForFunction(() => {
+    const steps = document.querySelector("main dl dd");
+    return Number(steps?.textContent) >= 5;
+  });
+  await mobilePage.getByRole("button", { name: "Pause", exact: true }).tap();
+  const pausedSteps = await mobilePage.locator("main dl dd").first().textContent();
+  await mobilePage.getByRole("button", { name: "Step", exact: true }).tap();
+  assert.equal(Number(await mobilePage.locator("main dl dd").first().textContent()), Number(pausedSteps) + 1);
+  await mobilePage.getByText("Why does the limit equal one?", { exact: true }).tap();
+  await checkWidth(mobilePage);
+  await screenshot(mobilePage, "paper-city-mobile.png");
   await mobile.close();
   assert.deepEqual(errors, [], "No browser or hydration errors should occur");
-  console.log("Browser smoke passed: 14-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, and math.");
+  console.log("Browser smoke passed: 14-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, Paper City returns, and math.");
 } finally {
   await browser.close();
 }
