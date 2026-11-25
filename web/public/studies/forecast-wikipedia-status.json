@@ -1,9 +1,9 @@
 {
-  "condition": "insufficient-history",
+  "condition": "delayed",
   "frequency": "hourly",
-  "checkedAt": "2026-11-25T06:33:30.136919+00:00",
-  "requiredDate": "2026-11-25T05:00:00Z",
-  "lastAvailableDate": "2026-11-25T01:00:00Z",
-  "message": "Only 3 consecutive complete hours are available; 824 are required.",
-  "historyCount": 3
+  "checkedAt": "2026-11-25T07:24:44.329074+00:00",
+  "requiredDate": "2026-11-25T06:00:00Z",
+  "lastAvailableDate": "2026-11-25T02:00:00Z",
+  "message": "The latest complete published hour is 2026-11-25T02:00:00Z. This source publishes behind real time; forecasts use that actual cutoff and refresh hourly.",
+  "historyCount": 836
 }
