@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { INITIAL_WALK, takeStep } from "../lib/paper-city.ts";
+import { INITIAL_WALK, takeStep } from "../lib/random-walk.ts";
 
 test("four equal ranges map to the four cardinal moves", () => {
   const cases = [
@@ -17,7 +17,7 @@ test("four equal ranges map to the four cardinal moves", () => {
   }
 });
 
-test("the starting square counts only when revisited", () => {
+test("the starting point counts only when revisited", () => {
   const walk = [0.25, 0.75, 0, 0.25, 0.5, 0.75, 0].reduce(takeStep, INITIAL_WALK);
   assert.deepEqual(walk.position, [0, 1]);
   assert.deepEqual(walk.returnSteps, [2, 6]);

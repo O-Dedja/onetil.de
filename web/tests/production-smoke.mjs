@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/paper-city", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/little-prince", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -31,19 +31,23 @@ test('home and data expose the world catalogue without embedding full forecast h
   assert.match(data,/Historical archive/);
 });
 
-test("Paper City starts at zero and explains recurrence before any steps are taken", async () => {
-  const response = await fetch(new URL("/studies/paper-city", base));
+test("The Little Prince starts at the well and the study explains the exact return odds", async () => {
+  const response = await fetch(new URL("/studies/little-prince", base));
   const html = await response.text();
   assert.equal(response.status, 200);
-  assert.match(html, /The walker is at \(0, 0\) after 0 steps/);
+  assert.match(html, /The Little Prince is at \(0, 0\) after 0 steps/);
   assert.match(html, /<dt>Steps taken<\/dt><dd>0<\/dd>/);
   assert.match(html, /<dt>Returns<\/dt><dd[^>]*>0<\/dd>/);
   assert.match(html, /Why does the limit equal one/);
   assert.match(html, /katex-mathml/);
 
-  const old = await fetch(new URL("/studies/stained-glass", base), { redirect: "manual" });
-  assert.equal(old.status, 308);
-  assert.equal(new URL(old.headers.get("location"), base).pathname, "/studies/paper-city");
+  assert.match(html, /Back by step 2<\/dt><dd>25%<\/dd>/);
+  assert.match(html, /Back by step 4<\/dt><dd>32\.8125%<\/dd>/);
+  for (const legacy of ["/studies/paper-city", "/studies/stained-glass"]) {
+    const old = await fetch(new URL(legacy, base), { redirect: "manual" });
+    assert.equal(old.status, 308);
+    assert.equal(new URL(old.headers.get("location"), base).pathname, "/studies/little-prince");
+  }
 });
 
 test("eclipse study serves actual observations, initial calculations and source limitations", async () => {
@@ -273,8 +277,9 @@ test("retired pages and downloads are gone from production and discovery", async
     const content = await response.text();
     for (const retired of removed) assert.ok(!content.includes(retired), `${path} links to ${retired}`);
     assert.ok(content.includes("/studies/eclipse"));
-    assert.ok(content.includes("/studies/paper-city"));
+    assert.ok(content.includes("/studies/little-prince"));
     assert.ok(!content.includes("/studies/stained-glass"));
+    assert.ok(!content.includes("/studies/paper-city"));
   }
 });
 
@@ -284,7 +289,7 @@ test("concept terms are discoverable on the main reading surfaces", async () => 
     ["/data", "time-series"],
     ["/data/sunspots", "forecast-origin"],
     ["/studies/eclipse", "solar-irradiance"],
-    ["/studies/paper-city", "recurrence"],
+    ["/studies/little-prince", "recurrence"],
     ["/notes/recession-rate-distortion", "rate-distortion"],
     ["/colophon", "coverage"],
   ]) {

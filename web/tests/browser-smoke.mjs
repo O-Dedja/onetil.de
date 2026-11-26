@@ -218,8 +218,8 @@ try {
   await visit(page, "/notes/recession-rate-distortion");
   assert.ok(await page.locator(".katex").count() > 0, "The essay's equations must render");
 
-  await visit(page, "/studies/paper-city");
-  const walkMap = page.getByRole("img", { name: "Street map of The Paper City" });
+  await visit(page, "/studies/little-prince");
+  const walkMap = page.getByRole("img", { name: "Desert map of the Little Prince’s walk" });
   const step = page.getByRole("button", { name: "Step", exact: true });
   const walkStatus = page.getByRole("status");
   await walkStatus.filter({ hasText: "Step 0. 0 returns." }).waitFor();
@@ -234,6 +234,7 @@ try {
   await page.keyboard.press("Enter");
   await walkStatus.filter({ hasText: "Step 2. 1 return" }).waitFor();
   await page.getByText("Return steps · 2", { exact: true }).waitFor();
+  await page.getByText("At the well (0, 0)", { exact: true }).waitFor();
   assert.equal(await page.getByRole("region", { name: "Return timeline" }).locator("line").count(), 1);
   assert.match(await walkMap.getAttribute("aria-labelledby"), /description/);
   await page.getByText("Why does the limit equal one?", { exact: true }).click();
@@ -241,7 +242,7 @@ try {
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await walkStatus.filter({ hasText: "Step 0. 0 returns." }).waitFor();
   assert.equal(await page.getByRole("region", { name: "Return timeline" }).locator("line").count(), 0);
-  await screenshot(page, "paper-city-desktop.png");
+  await screenshot(page, "little-prince-desktop.png");
   await desktop.close();
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -281,7 +282,7 @@ try {
 
   await mobilePage.setViewportSize({ width: 320, height: 720 });
   await checkWidth(mobilePage);
-  await visit(mobilePage, "/studies/paper-city");
+  await visit(mobilePage, "/studies/little-prince");
   await checkWidth(mobilePage);
   await mobilePage.getByLabel("Speed", { exact: true }).selectOption("30");
   await mobilePage.getByRole("button", { name: "Play", exact: true }).tap();
@@ -295,10 +296,10 @@ try {
   assert.equal(Number(await mobilePage.locator("main dl dd").first().textContent()), Number(pausedSteps) + 1);
   await mobilePage.getByText("Why does the limit equal one?", { exact: true }).tap();
   await checkWidth(mobilePage);
-  await screenshot(mobilePage, "paper-city-mobile.png");
+  await screenshot(mobilePage, "little-prince-mobile.png");
   await mobile.close();
   assert.deepEqual(errors, [], "No browser or hydration errors should occur");
-  console.log("Browser smoke passed: 14-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, Paper City returns, and math.");
+  console.log("Browser smoke passed: 14-series catalogue, search/filter restoration, navigation, five dataset explorers, historical origin mouse/touch drag, comparisons, request cancellation, errors, exports, themes, mobile layouts, Little Prince returns, and math.");
 } finally {
   await browser.close();
 }

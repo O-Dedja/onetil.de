@@ -17,8 +17,8 @@ export default function Studies() {
     </article>
     <article>
       <p className="eyebrow">Probability study</p>
-      <h2><Link href="/studies/paper-city">The Paper City</Link></h2>
-      <p>Take a random walk through a fictional city and see why it keeps returning to the square.</p>
+      <h2><Link href="/studies/little-prince">The Little Prince and the Well</Link></h2>
+      <p>Follow a random walk through the desert and discover why the Little Prince keeps returning to the well.</p>
     </article>
     <article>
       <p className="eyebrow">Historical observations · Jena, 2015</p>

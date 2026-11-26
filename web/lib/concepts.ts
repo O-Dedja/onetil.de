@@ -236,14 +236,14 @@ const entries = {
   "random-walk": {
     title: "Random walk",
     meaning: "A sequence of positions formed by taking steps chosen at random.",
-    here: "At each intersection, the walker chooses one of four directions with equal probability and independently of all previous steps.",
+    here: "At each step, the Little Prince chooses one of four directions with equal probability and independently of all previous steps.",
     broader: "random-process",
     related: ["recurrence", "brownian-motion", "monte-carlo"],
   },
   recurrence: {
     title: "Recurrence",
     meaning: "An eventual return to a starting state with probability one.",
-    here: "Every return to the square restarts the same random walk. The walker returns infinitely often, with a random wait between visits.",
+    here: "Every return to the well restarts the same random walk. The walker returns infinitely often, with a random wait between visits.",
     broader: "random-process",
     related: ["random-walk"],
   },

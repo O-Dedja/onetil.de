@@ -1,8 +1,9 @@
 .page {
-  --map-paper: color-mix(in srgb, var(--paper-raised) 94%, var(--warning));
-  --map-edge: color-mix(in srgb, var(--paper) 92%, var(--warning));
-  --parcel: color-mix(in srgb, var(--map-paper) 95%, var(--ink));
-  --roof: color-mix(in srgb, var(--map-paper) 91%, var(--ink));
+  --sand-light: color-mix(in srgb, var(--paper-raised) 79%, #d4a979);
+  --sand-shade: color-mix(in srgb, var(--paper) 69%, #b98769);
+  --dune-light: color-mix(in srgb, var(--sand-light) 78%, var(--paper-raised));
+  --dune-shade: color-mix(in srgb, var(--sand-shade) 81%, var(--ink-muted));
+  --desert-ink: color-mix(in srgb, var(--ink-muted) 85%, var(--warning));
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--page-top) var(--page-gutter) var(--space-7);
@@ -33,14 +34,16 @@
 .scene { display: grid; grid-template-columns: minmax(0, 3fr) minmax(12rem, 1fr); gap: var(--space-5); padding-bottom: var(--space-3); }
 .figure { margin: 0; min-width: 0; }
 .map { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); }
-.paperCenter { stop-color: var(--map-paper); }
-.paperEdge { stop-color: var(--map-edge); }
-.parcels { fill: var(--parcel); }
-.roofs { fill: var(--roof); stroke: var(--line); stroke-width: .6; }
-.streetLines { fill: none; stroke: var(--ink-muted); opacity: .17; stroke-width: .75; }
-.avenues { fill: none; stroke: var(--ink-muted); opacity: .32; stroke-width: 1; }
-.square, .litSquare { stroke: var(--warning); stroke-width: 1.3; fill: var(--map-paper); }
-.litSquare { fill: color-mix(in srgb, var(--warning) 38%, var(--map-paper)); }
+/* The grid describes where the walker can step. The dune drawing is decorative. */
+.sandLight { stop-color: var(--sand-light); }
+.sandShade { stop-color: var(--sand-shade); }
+.duneLight { fill: var(--dune-light); opacity: .72; }
+.duneShade { fill: var(--dune-shade); opacity: .45; }
+.duneLines { fill: none; stroke: var(--desert-ink); stroke-width: 1; opacity: .25; }
+.stepDot { fill: var(--desert-ink); opacity: .28; }
+.well > circle, .litWell > circle { stroke: var(--warning); stroke-width: 1.4; fill: var(--sand-light); }
+.litWell > circle { fill: color-mix(in srgb, var(--warning) 29%, var(--sand-light)); }
+.well ellipse, .litWell ellipse { fill: var(--accent); }
 .returnFlash {
   fill: none;
   stroke: var(--warning);
@@ -51,15 +54,21 @@
   from { opacity: 1; transform: scale(1); }
   to { opacity: 0; transform: scale(2.9); }
 }
-.path { fill: none; stroke: var(--accent); opacity: .74; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.walker { fill: var(--accent); stroke: var(--paper-raised); stroke-width: 1.5; }
-.mapLabel { fill: var(--ink-muted); font: 16px var(--font-mono); paint-order: stroke; stroke: var(--map-paper); stroke-width: 4; }
+.path { fill: none; stroke: var(--accent); opacity: .85; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.princeCoat { fill: var(--accent); stroke: var(--sand-light); stroke-width: .8; }
+.princeScarf { fill: none; stroke: var(--warning); stroke-width: 2; stroke-linecap: round; }
+.princeHead { fill: var(--sand-light); stroke: var(--accent); stroke-width: 1.4; }
+.princePosition { fill: var(--accent); stroke: var(--sand-light); stroke-width: 1; }
+.compass { color: var(--desert-ink); }
+.compass text { fill: currentColor; font: 14px var(--font-mono); }
+.compass path { fill: currentColor; stroke: currentColor; stroke-width: 1; }
+
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; }
 .legend span { display: inline-flex; align-items: center; gap: .42rem; font-size: var(--step--1); color: var(--ink-muted); }
 .legend i { display: inline-block; width: .65rem; height: .65rem; }
-.legend .squareKey { border: 1px solid var(--warning); background: var(--warning-bg); }
-.legend .walkerKey { border-radius: 100%; background: var(--accent); }
+.legend .wellKey { border: 1px solid var(--warning); border-radius: 100%; background: var(--warning-bg); }
+.legend .princeKey { border-radius: 100%; background: var(--accent); }
 .legend .pathKey { width: .9rem; height: 2px; background: var(--accent); }
 
 .ledger { border-left: 1px solid var(--line); padding-left: var(--space-5); align-self: start; }
@@ -83,6 +92,12 @@
 
 .proof { max-width: var(--measure); margin-top: var(--space-6); }
 .proof h2 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+.odds { display: grid; grid-template-columns: 1fr 1fr; margin: var(--space-4) 0; border-block: 1px solid var(--line); }
+.odds > div { padding: var(--space-3) 0; }
+.odds > div + div { padding-left: var(--space-4); border-left: 1px solid var(--line); }
+.odds dt { color: var(--ink-muted); font-size: var(--step--1); }
+.odds dd { margin: var(--space-1) 0 0; color: var(--warning); font: var(--step-1) var(--font-mono); }
+.credit { margin-top: var(--space-5); font-size: var(--step--1); color: var(--ink-muted); }
 .equation { overflow-x: auto; font-size: clamp(.83rem, 2.5vw, 1.05rem); }
 .equation :global(.katex-display) { margin: var(--space-3) 0 var(--space-5); }
 .details { border-top: 1px solid var(--line); margin-top: var(--space-5); }
