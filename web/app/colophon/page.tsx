@@ -17,10 +17,10 @@ export default function Colophon() {
       <section className={styles.section}>
         <h2>Design principles <span>(MUTU)</span></h2>
         <dl className={styles.principles}>
-          <dt>Minimal</dt><dd>Give the observation the most space.</dd>
-          <dt>Universal</dt><dd>Make the record readable on a phone, with a keyboard, or as a table.</dd>
-          <dt>Timeless</dt><dd>Keep the numbers in files a reader can open independently.</dd>
-          <dt>Useful</dt><dd>Put the source, date, and uncertainty beside the result.</dd>
+          <dt>Minimal</dt><dd>Use what the purpose requires, and make the essential easy to find.</dd>
+          <dt>Universal</dt><dd>Make the work understandable and usable across differences in ability, experience, and circumstance.</dd>
+          <dt>Timeless</dt><dd>Build the work so people can understand and maintain it as tools and tastes change.</dd>
+          <dt>Useful</dt><dd>Judge the work by what it helps people understand, decide, or do.</dd>
         </dl>
       </section>
       <section className={styles.section}>
