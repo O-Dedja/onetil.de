@@ -7159,6 +7159,10 @@
     {
       "date": "2026-11-25",
       "value": 529.39762
+    },
+    {
+      "date": "2026-11-26",
+      "value": 467.09121
     }
   ],
   "provenance": {
@@ -7169,16 +7173,16 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-11-26T18:33:51.378420+00:00",
+    "retrievedAt": "2026-11-27T00:48:03.630887+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
-    "lastObservation": "2026-11-25",
+    "lastObservation": "2026-11-26",
     "transformation": "Sum of observed SMARD onshore (4067) and offshore (1225) daily generation, Germany; MWh divided by 1000 to GWh; Europe/Berlin delivery dates; only matching, complete days",
     "missingValueTreatment": "No imputation. Gaps and source lag over three days fail the refresh; previous complete artifact is retained.",
     "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised",
     "dayTimeZone": "Europe/Berlin",
-    "expectedObservation": "2026-11-25",
+    "expectedObservation": "2026-11-26",
     "publicationStatus": "current"
   }
 }

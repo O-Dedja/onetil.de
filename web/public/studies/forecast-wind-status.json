@@ -1,9 +1,9 @@
 {
   "condition": "ok",
   "frequency": "daily",
-  "checkedAt": "2026-11-26T18:33:51.378393+00:00",
-  "requiredDate": "2026-11-25",
-  "lastAvailableDate": "2026-11-25",
+  "checkedAt": "2026-11-27T00:48:03.630861+00:00",
+  "requiredDate": "2026-11-26",
+  "lastAvailableDate": "2026-11-26",
   "message": "",
-  "historyCount": 1790
+  "historyCount": 1791
 }
