@@ -5,7 +5,7 @@
   "provenance": {
     "source": "German Federal Waterways and Shipping Administration (WSV), PEGELONLINE",
     "datasetName": "Rhine at Kaub: daily mean gauge water level",
-    "retrievedAt": "2026-11-26T18:23:37Z",
+    "retrievedAt": "2026-11-27T00:39:44Z",
     "frequency": "daily",
     "units": "cm above gauge zero",
     "geography": "Rhine at Kaub, Germany",
@@ -241,6 +241,10 @@
     {
       "date": "2026-11-25",
       "value": 236.39583333333334
+    },
+    {
+      "date": "2026-11-26",
+      "value": 228.25
     }
   ],
   "illustrative": false,
@@ -257,67 +261,67 @@
   },
   "forecast": [
     {
-      "date": "2026-11-26",
-      "median": 240.4128,
-      "lower": 226.3945,
-      "upper": 254.431
-    },
-    {
       "date": "2026-11-27",
-      "median": 244.4297,
-      "lower": 224.4404,
-      "upper": 264.419
+      "median": 232.0642,
+      "lower": 218.0199,
+      "upper": 246.1086
     },
     {
       "date": "2026-11-28",
-      "median": 248.4467,
-      "lower": 223.765,
-      "upper": 273.1283
+      "median": 235.8785,
+      "lower": 215.8546,
+      "upper": 255.9023
     },
     {
       "date": "2026-11-29",
-      "median": 252.4636,
-      "lower": 223.7348,
-      "upper": 281.1925
+      "median": 239.6927,
+      "lower": 214.9716,
+      "upper": 264.4138
     },
     {
       "date": "2026-11-30",
-      "median": 256.4806,
-      "lower": 224.1068,
-      "upper": 288.8543
+      "median": 243.5069,
+      "lower": 214.7358,
+      "upper": 272.2781
     },
     {
       "date": "2026-12-01",
-      "median": 260.4975,
-      "lower": 224.7579,
-      "upper": 296.2372
+      "median": 247.3212,
+      "lower": 214.9038,
+      "upper": 279.7386
     },
     {
       "date": "2026-12-02",
-      "median": 264.5145,
-      "lower": 225.6154,
-      "upper": 303.4135
+      "median": 251.1354,
+      "lower": 215.3518,
+      "upper": 286.919
+    },
+    {
+      "date": "2026-12-03",
+      "median": 254.9497,
+      "lower": 216.0072,
+      "upper": 293.8921
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 69.4058,
+      "value": 79.2166,
       "description": "Mean absolute error on 12 observed holdout points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 91.3548,
+      "value": 97.5029,
       "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 13.9275,
+      "value": 15.9235,
       "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 0.4167,
+      "value": 0.25,
       "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
