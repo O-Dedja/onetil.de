@@ -7,34 +7,38 @@ ecb = 'https://data-api.ecb.europa.eu/service/data/'
 fred = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
 monthly = '&geo=EA21&geo=EA20&geo=DE&sinceTimePeriod=2018-01'
 urls = {
-    'eurusd': f'{ecb}EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
-    'de10y': f'{ecb}FM/B.DE.EUR.4F.BB.DE10YT_RR.YLD?format=csvdata&startPeriod=2018-01-01',
-    'ecb-policy': f'{ecb}FM/B.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=2018-01-01',
-    'inflation': f'{eurostat}prc_hicp_manr?lang=EN&freq=M&unit=RCH_A&coicop=CP00&coicop=TOTAL{monthly}',
-    'inflation-v2': f'{eurostat}prc_hicp_minr?lang=EN&freq=M&unit=RCH_A&coicop18=TOTAL{monthly}',
-    'inflation-ecb': f'{ecb}ICP/M.U2.N.000000.4.ANR?format=csvdata&startPeriod=2018-01',
-    'inflation-de-ecb': f'{ecb}ICP/M.DE.N.000000.4.ANR?format=csvdata&startPeriod=2018-01',
-    'labor': f'{eurostat}une_rt_m?lang=EN&freq=M&unit=PC_ACT&sex=T&age=Y15-74&s_adj=SA{monthly}',
-    'industry': f'{eurostat}sts_inpr_m?lang=EN&freq=M&unit=I21&s_adj=SCA&nace_r2=B-D{monthly}',
-    'eu-gdp': f'{eurostat}namq_10_gdp?lang=EN&freq=Q&unit=CLV_PCH_PRE&s_adj=SCA&na_item=B1GQ&geo=EA21&geo=EA20&geo=DE&sinceTimePeriod=2018-Q1',
-    'fred': f'{fred}?id=DGS10,T10Y2Y,DCOILBRENTEU,ICSA,PAYEMS,CPIAUCSL,UNRATE,GDPC1&cosd=2018-01-01',
-    'claims': f'{fred}?id=ICSA&cosd=2018-01-01',
-    'oil': f'{fred}?id=DCOILBRENTEU&cosd=2018-01-01',
-    'us-gdp': f'{fred}?id=GDPC1&cosd=2018-01-01',
-    'us-jobs': f'{fred}?id=PAYEMS&cosd=2018-01-01',
-    'us-prices': f'{fred}?id=CPIAUCSL,CPIAUCNS&cosd=2017-01-01',
-    'us-yields': f'{fred}?id=DGS10,T10Y2Y&cosd=2018-01-01',
+    'de10y-bbk': 'https://api.statistiken.bundesbank.de/rest/download/BBK01/WT1010?format=csv&startPeriod=2018-01-01&lang=en',
+    'eurgbp': f'{ecb}EXR/D.GBP.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
+    'eurjpy': f'{ecb}EXR/D.JPY.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
+    'eurchf': f'{ecb}EXR/D.CHF.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
+    'treasury': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv',
+    'treasury-history': 'https://home.treasury.gov/system/files/276/yield-curve-rates-1990-2023.csv',
+    'fed': 'https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=csv&label=include&layout=seriescolumn&lastobs=3000',
+    'bls-cpi': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2025&endyear=2026',
+    'bls-job': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CES0000000001?startyear=2025&endyear=2026',
+    'bls-pr': 'https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems',
+    'bls-pay': 'https://download.bls.gov/pub/time.series/ce/ce.data.0.AllCESSeries',
+    'bea-gdp': 'https://apps.bea.gov/national/Release/XLS/Section1All_xls.xlsx',
+    'bea-gdp-csv': 'https://apps.bea.gov/national/Release/TXT/Section1All_csv.zip',
+    'eia-oil': 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rbrte&f=d',
+    'eia-oil-old': 'https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls',
+    'fred-alt': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10',
+    'eia-claims': 'https://oui.doleta.gov/unemploy/claims.asp',
+    'oecd-us': f'{eurostat}namq_10_gdp?lang=EN&freq=Q&unit=CLV_PCH_PRE&s_adj=SCA&na_item=B1GQ&geo=US&sinceTimePeriod=2018-Q1',
 }
 
 def probe(item):
     key, url = item
     try:
         with urlopen(Request(url, headers={'User-Agent':'onetil.de macro research'}), timeout=17) as response:
-            raw = response.read()
+            raw = response.read(8_000_001)
+            if len(raw) > 8_000_000:
+                raise ValueError("feed exceeds probe budget")
         Path(f'/tmp/macro-probe/{key}').write_bytes(raw)
         print(key, len(raw), raw[:95], raw[-140:], flush=True)
     except Exception as error:
         print(key, type(error).__name__, error, flush=True)
+        Path(f"/tmp/macro-probe/{key}.error").write_text(str(error))
 
 Path('/tmp/macro-probe').mkdir(exist_ok=True)
 with ThreadPoolExecutor(max_workers=6) as pool:
