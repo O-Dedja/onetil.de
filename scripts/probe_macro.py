@@ -7,24 +7,17 @@ ecb = 'https://data-api.ecb.europa.eu/service/data/'
 fred = 'https://fred.stlouisfed.org/graph/fredgraph.csv'
 monthly = '&geo=EA21&geo=EA20&geo=DE&sinceTimePeriod=2018-01'
 urls = {
-    'de10y-bbk': 'https://api.statistiken.bundesbank.de/rest/download/BBK01/WT1010?format=csv&startPeriod=2018-01-01&lang=en',
-    'eurgbp': f'{ecb}EXR/D.GBP.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
-    'eurjpy': f'{ecb}EXR/D.JPY.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
-    'eurchf': f'{ecb}EXR/D.CHF.EUR.SP00.A?format=csvdata&startPeriod=2018-01-01',
-    'treasury': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv',
-    'treasury-history': 'https://home.treasury.gov/system/files/276/yield-curve-rates-1990-2023.csv',
-    'fed': 'https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=csv&label=include&layout=seriescolumn&lastobs=3000',
-    'bls-cpi': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2025&endyear=2026',
-    'bls-job': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CES0000000001?startyear=2025&endyear=2026',
-    'bls-pr': 'https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems',
-    'bls-pay': 'https://download.bls.gov/pub/time.series/ce/ce.data.0.AllCESSeries',
-    'bea-gdp': 'https://apps.bea.gov/national/Release/XLS/Section1All_xls.xlsx',
-    'bea-gdp-csv': 'https://apps.bea.gov/national/Release/TXT/Section1All_csv.zip',
+    'de10y-daily': f'{ecb}FM/D.DE.EUR.4F.BB.DE10YT_RR.YLD?format=csvdata&startPeriod=2018-01-01',
+    'ea10y': f'{ecb}YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2018-01-01',
+    'labor-total': f'{eurostat}une_rt_m?lang=EN&freq=M&unit=PC_ACT&sex=T&age=TOTAL&s_adj=SA&geo=EA21&geo=DE&sinceTimePeriod=2018-01',
+    'labor-all': f'{eurostat}une_rt_m?lang=EN&freq=M&unit=PC_ACT&sex=T&s_adj=SA&geo=EA21&geo=DE&sinceTimePeriod=2018-01',
+    'bls-prices-full': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0?startyear=2018&endyear=2026',
+    'bls-jobs-full': 'https://api.bls.gov/publicAPI/v2/timeseries/data/CES0000000001?startyear=2018&endyear=2026',
+    'treasury-2024': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv',
+    'treasury-2025': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv',
+    'treasury-2026': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv',
+    'unemployment-weekly': 'https://oui.doleta.gov/unemploy/claims.asp',
     'eia-oil': 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=pet&s=rbrte&f=d',
-    'eia-oil-old': 'https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls',
-    'fred-alt': 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10',
-    'eia-claims': 'https://oui.doleta.gov/unemploy/claims.asp',
-    'oecd-us': f'{eurostat}namq_10_gdp?lang=EN&freq=Q&unit=CLV_PCH_PRE&s_adj=SCA&na_item=B1GQ&geo=US&sinceTimePeriod=2018-Q1',
 }
 
 def probe(item):
