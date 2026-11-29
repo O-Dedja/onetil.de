@@ -11,6 +11,11 @@ export default function Studies() {
   return <section className={styles.page}>
     <h1>Studies</h1>
     <article>
+      <p className="eyebrow">Economics</p>
+      <h2><Link href="/studies/macro-monitor">Macro monitor</Link></h2>
+      <p>See which markets moved unusually far and what the latest observations show about prices, jobs, and growth.</p>
+    </article>
+    <article>
       <p className="eyebrow">Satellite study · Central Asia</p>
       <h2><Link href="/studies/aral-sea">The shrinking Aral Sea.</Link></h2>
       <p>Follow the shoreline through decades of satellite imagery, and see how the three basins diverged.</p>

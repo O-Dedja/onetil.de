@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/little-prince", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/macro-monitor", "/studies/little-prince", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -48,6 +49,45 @@ test("The Little Prince starts at the well and the study explains the exact retu
     assert.equal(old.status, 308);
     assert.equal(new URL(old.headers.get("location"), base).pathname, "/studies/little-prince");
   }
+});
+
+test("macro monitor publishes dated and downloadable source observations", async () => {
+  const route = "/studies/macro-monitor";
+  const [page, snapshot] = await Promise.all([
+    fetch(new URL(route, base)),
+    fetch(new URL(`${route}/snapshot.json`, base)),
+  ]);
+  assert.equal(page.status, 200);
+  assert.equal(snapshot.status, 200);
+  const html = await page.text();
+  const archive = await snapshot.json();
+  assert.match(html, /Most unusual moves/);
+  assert.match(html, /Economic releases/);
+  assert.match(html, /Last successful check/);
+  assert.equal(archive.series.length, 15);
+  assert.ok(Buffer.byteLength(html) < 140000, "The page should include recent previews only");
+  assert.deepEqual([...new Set(archive.series.map(series => series.frequency))].sort(), ["daily", "monthly", "quarterly"]);
+  for (const list of ["/studies", "/sitemap.xml"]) {
+    assert.ok((await (await fetch(new URL(list, base))).text()).includes(route));
+  }
+  await Promise.all(archive.series.map(async series => {
+    assert.ok(series.date <= series.inputDate && series.inputDate <= archive.checkedOn, series.id);
+    assert.ok(series.sourceUrl.startsWith("https://"), series.id);
+    const download = await fetch(new URL(`${route}/${series.id}.csv`, base));
+    assert.equal(download.status, 200, series.id);
+    const body = await download.text();
+    assert.equal(createHash("sha256").update(body).digest("hex"), series.digest, series.id);
+    const rows = body.trim().split("\n").slice(1).map(line => line.split(","));
+    assert.ok(rows.length >= 35, series.id);
+    for (let i = 1; i < rows.length; i++) assert.ok(rows[i][0] > rows[i - 1][0], series.id);
+    assert.equal(rows.at(-1)[0], series.date, series.id);
+    assert.equal(Number(rows.at(-1)[1]), series.value, series.id);
+    if (series.percentile !== null) {
+      assert.equal(series.frequency, "daily", series.id);
+      assert.ok(series.percentile >= 0 && series.percentile <= 100, series.id);
+      assert.equal(rows.at(-6)[0], series.earlier, series.id);
+    }
+  }));
 });
 
 test("eclipse study serves actual observations, initial calculations and source limitations", async () => {

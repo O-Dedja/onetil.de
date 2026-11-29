@@ -1,0 +1,51 @@
+name: Refresh Macro Monitor
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-monitor-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and validate public observations
+        id: refresh
+        continue-on-error: true
+        run: python scripts/refresh_macro_monitor.py
+      - name: Publish updated observations and source status
+        if: ${{ !cancelled() && steps.refresh.outcome != 'skipped' }}
+        run: |
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add web/public/studies/macro-monitor
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Refresh Macro Monitor observations"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Report failed sources
+        if: ${{ steps.refresh.outcome == 'failure' }}
+        run: |
+          echo "Some source checks failed. The last verified readings were retained."
+          exit 1
