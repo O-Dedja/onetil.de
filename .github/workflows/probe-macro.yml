@@ -2,8 +2,9 @@ name: Probe public macro sources
 on:
   push:
     branches: [research/macro-monitor-sources]
+    paths: ['scripts/probe_macro.py', '.github/workflows/probe-macro.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -11,7 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/probe_macro.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macro-source-responses
-          path: /tmp/macro-probe
+      - name: Save public source responses on this research branch
+        run: |
+          mkdir -p data/macro-source-probe
+          cp /tmp/macro-probe/* data/macro-source-probe/
+          git config user.name onetil-bot
+          git config user.email bot@onetil.de
+          git add data/macro-source-probe
+          git commit -m "Record public macro source responses"
+          git push
