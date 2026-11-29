@@ -4,7 +4,7 @@
 .toolbar { border-block:1px solid var(--line); display:flex; gap:1rem; align-items:center; flex-wrap:wrap; padding:.7rem 0; }
 .toolbar > div { display:flex; gap:.3rem; }
 .toolbar > button { margin-left:auto; }
-.toolbar label { display:flex; gap:.6rem; align-items:center; font-size:.85rem; }
+.toolbar .colour { display:flex; gap:.6rem; align-items:center; font-size:.85rem; }
 .page button, .page select, .page input[type=number] { border:1px solid var(--line); border-radius:var(--radius); background:var(--paper-raised); color:var(--ink); min-height:42px; padding:.3rem .7rem; font-size:.85rem; }
 .page button { cursor:pointer; }
 .page button[aria-pressed=true] { background:var(--accent); color:var(--accent-contrast); }

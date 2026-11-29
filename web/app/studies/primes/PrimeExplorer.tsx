@@ -78,7 +78,7 @@ export function PrimeExplorer() {
   return <section aria-label="Prime number explorer">
     <div className={styles.toolbar}>
       <div role="group" aria-label="Arrangement">{["rows", "spiral"].map(value => <button key={value} aria-pressed={layout === value} onClick={() => setLayout(value)}>{value === "rows" ? "Rows" : "Spiral"}</button>)}</div>
-      <label htmlFor={id + "-colour"}>Colour <select id={id + "-colour"} value={colour} onChange={e => setColour(e.target.value)}><option value="gap">Next prime gap</option><option value="twins">Twin primes</option></select></label>
+      <div className={styles.colour}><label htmlFor={id + "-colour"}>Colour</label> <select id={id + "-colour"} value={colour} onChange={e => setColour(e.target.value)}><option value="gap">Next prime gap</option><option value="twins">Twin primes</option></select></div>
       <button onClick={() => { setPlaying(false); move(1); setWidth(40); }}>Reset</button>
     </div>
     <div className={styles.stage}>
