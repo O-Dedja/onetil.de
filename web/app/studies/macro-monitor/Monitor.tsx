@@ -35,7 +35,7 @@ function History({ series }: { series: MacroSeries }) {
     return () => controller.abort();
   }, [csv, series.digest]);
   return <>
-    <MacroChart key={history.length} series={series} history={history} />
+    <MacroChart series={series} history={history} />
     {error && <p className={styles.note}>Showing the saved preview. The full chart history could not be loaded.</p>}
     <details className={styles.values}>
       <summary>Recent readings</summary>

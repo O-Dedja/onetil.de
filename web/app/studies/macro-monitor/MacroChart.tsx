@@ -12,10 +12,11 @@ export function MacroChart({ series, history }: { series: MacroSeries; history: 
   const ranges = daily ? [["3M", 92], ["1Y", 366], ["All", Infinity]] as const
     : [["1Y", 366], ["3Y", 1096], ["All", Infinity]] as const;
   const [range, setRange] = useState(0);
-  const [cursor, setCursor] = useState<number | null>(null);
+  const [cursor, setCursor] = useState<string | null>(null);
   const end = Date.parse(history.at(-1)![0]);
   const points = history.filter(([date]) => end - Date.parse(date) <= ranges[range][1] * DAY);
-  const selected = cursor === null ? points.length - 1 : Math.min(cursor, points.length - 1);
+  const cursorIndex = points.findIndex(([date]) => date === cursor);
+  const selected = cursorIndex < 0 ? points.length - 1 : cursorIndex;
   const times = points.map(([date]) => Date.parse(date));
   const min = Math.min(...points.map(([, value]) => value));
   const max = Math.max(...points.map(([, value]) => value));
@@ -33,7 +34,7 @@ export function MacroChart({ series, history }: { series: MacroSeries; history: 
     const rect = event.currentTarget.getBoundingClientRect();
     const position = (event.clientX - rect.left) * PLOT.width / rect.width;
     const index = times.reduce((nearest, _, i) => Math.abs(x(i) - position) < Math.abs(x(nearest) - position) ? i : nearest, 0);
-    setCursor(index);
+    setCursor(points[index][0]);
   }
 
   return (
@@ -55,12 +56,12 @@ export function MacroChart({ series, history }: { series: MacroSeries; history: 
           const index = indices[event.key];
           if (index === undefined) return;
           event.preventDefault();
-          setCursor(Math.max(0, Math.min(index, points.length - 1)));
+          setCursor(points[Math.max(0, Math.min(index, points.length - 1))][0]);
         }}>
         {[lower, (lower + upper) / 2, upper].map(value => <g key={value}>
           <line x1={PLOT.left} x2={PLOT.right} y1={y(value)} y2={y(value)} className={styles.grid} />
           <text x={PLOT.left - 6} y={y(value)} textAnchor="end" dominantBaseline="middle">
-            {new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 2 }).format(value)}
+            {new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: Math.max(2, series.precision) }).format(value)}
           </text>
         </g>)}
         {ticks.map((i, index) => <text key={i} x={x(i)} y={PLOT.height - 6}

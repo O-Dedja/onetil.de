@@ -243,6 +243,30 @@ try {
   await walkStatus.filter({ hasText: "Step 0. 0 returns." }).waitFor();
   assert.equal(await page.getByRole("region", { name: "Return timeline" }).locator("line").count(), 0);
   await screenshot(page, "little-prince-desktop.png");
+  const macroCsv = "**/studies/macro-monitor/*.csv";
+  let releaseHistory;
+  const waitForHistory = new Promise(resolve => { releaseHistory = resolve; });
+  await page.route(macroCsv, async route => {
+    await waitForHistory;
+    await route.continue();
+  });
+  const historyRequested = page.waitForRequest(macroCsv);
+  await page.goto(new URL("/studies/macro-monitor", base).href, { waitUntil: "domcontentloaded" });
+  await historyRequested;
+  const macroChart = page.getByRole("img", { name: /history,.*Use arrow keys/ });
+  const fullHistory = page.getByRole("button", { name: "All", exact: true });
+  await fullHistory.click();
+  const previewLabel = await macroChart.getAttribute("aria-label");
+  const historyReceived = page.waitForResponse(macroCsv);
+  releaseHistory();
+  assert.equal((await historyReceived).status(), 200);
+  await page.waitForFunction(label => {
+    const chart = document.querySelector("main svg[role=img]");
+    return chart && chart.getAttribute("aria-label") !== label;
+  }, previewLabel);
+  assert.equal(await fullHistory.getAttribute("aria-pressed"), "true", "Loading history must preserve the selected range");
+  await page.unroute(macroCsv);
+
   await desktop.close();
 
   const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
