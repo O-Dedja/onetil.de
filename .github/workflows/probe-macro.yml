@@ -1,0 +1,17 @@
+name: Probe public macro sources
+on:
+  push:
+    branches: [research/macro-monitor-sources]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/probe_macro.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-source-responses
+          path: /tmp/macro-probe
