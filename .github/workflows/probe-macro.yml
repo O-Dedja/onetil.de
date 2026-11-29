@@ -2,7 +2,7 @@ name: Probe public macro sources
 on:
   push:
     branches: [research/macro-monitor-sources]
-    paths: ['scripts/probe_macro.py', '.github/workflows/probe-macro.yml']
+    paths: ['scripts/refresh_macro_monitor.py', '.github/workflows/probe-macro.yml']
 permissions:
   contents: write
 jobs:
@@ -11,13 +11,20 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python scripts/probe_macro.py
-      - name: Save public source responses on this research branch
+      - name: Verify collector against public feeds
+        id: refresh
+        continue-on-error: true
+        shell: bash
         run: |
-          mkdir -p data/macro-source-probe
-          cp /tmp/macro-probe/* data/macro-source-probe/
+          set -o pipefail
+          python scripts/refresh_macro_monitor.py 2>&1 | tee /tmp/macro-collector.log
+      - name: Save public source results on this research branch
+        run: |
+          cp /tmp/macro-collector.log data/macro-collector.log
           git config user.name onetil-bot
           git config user.email bot@onetil.de
-          git add data/macro-source-probe
-          git commit -m "Record public macro source responses"
+          git add web/public/studies/macro-monitor data/macro-collector.log
+          git commit -m "Verify the macro collector against public feeds"
           git push
+      - if: steps.refresh.outcome == 'failure'
+        run: exit 1
