@@ -1,9 +1,9 @@
 {
   "condition": "delayed",
   "frequency": "hourly",
-  "checkedAt": "2026-12-02T23:28:31.550008+00:00",
-  "requiredDate": "2026-12-02T22:00:00Z",
+  "checkedAt": "2026-12-03T00:58:06.941386+00:00",
+  "requiredDate": "2026-12-02T23:00:00Z",
   "lastAvailableDate": "2026-12-02T16:00:00Z",
   "message": "Source publication is outside its expected 6-hour window; the previous complete forecast is retained.",
-  "historyCount": 834
+  "historyCount": 833
 }
