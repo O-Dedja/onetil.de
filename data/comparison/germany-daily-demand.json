@@ -7190,7 +7190,11 @@
     },
     {
       "date": "2026-12-03",
-      "value": 1567.32645
+      "value": 1567.5366999999999
+    },
+    {
+      "date": "2026-12-04",
+      "value": 1565.9576499999998
     }
   ],
   "provenance": {
@@ -7198,16 +7202,16 @@
     "datasetName": "Germany daily realised electricity consumption",
     "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
     "apiUrl": "https://www.smard.de/app/chart_data/410/DE/index_day.json",
-    "retrievedAt": "2026-12-04T18:35:10.836224+00:00",
+    "retrievedAt": "2026-12-05T00:47:23.266880+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
-    "lastObservation": "2026-12-03",
+    "lastObservation": "2026-12-04",
     "transformation": "SMARD filter 410, Germany, daily MWh divided by 1000; Europe/Berlin delivery dates; excludes current day and null values",
     "missingValueTreatment": "No imputation. Gaps and source lag over three days fail the refresh; previous complete artifact is retained.",
     "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised",
     "dayTimeZone": "Europe/Berlin",
-    "expectedObservation": "2026-12-03",
+    "expectedObservation": "2026-12-04",
     "publicationStatus": "current"
   }
 }
