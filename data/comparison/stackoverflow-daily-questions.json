@@ -2770,7 +2770,7 @@
     },
     {
       "date": "2026-12-01",
-      "value": 35
+      "value": 33
     },
     {
       "date": "2026-12-02",
@@ -2782,23 +2782,27 @@
     },
     {
       "date": "2026-12-04",
-      "value": 42
+      "value": 40
     },
     {
       "date": "2026-12-05",
       "value": 25
+    },
+    {
+      "date": "2026-12-06",
+      "value": 23
     }
   ],
   "provenance": {
     "source": "Stack Exchange API / Stack Overflow",
     "datasetName": "New Stack Overflow questions per day",
     "sourceUrl": "https://api.stackexchange.com/docs/questions",
-    "retrievedAt": "2026-12-06T18:32:35.171885+00:00",
+    "retrievedAt": "2026-12-07T00:51:24.824548+00:00",
     "frequency": "daily",
     "units": "questions",
     "dayTimeZone": "UTC",
-    "lastObservation": "2026-12-05",
-    "expectedObservation": "2026-12-05",
+    "lastObservation": "2026-12-06",
+    "expectedObservation": "2026-12-06",
     "publicationStatus": "current",
     "transformation": "Explicit API total of currently publicly available Stack Overflow questions whose creation timestamps fall within each completed UTC day; explicit returned zero counts are retained.",
     "missingValueTreatment": "No imputation. Only a consecutive, complete trailing history is modelled; incomplete current days are excluded.",
