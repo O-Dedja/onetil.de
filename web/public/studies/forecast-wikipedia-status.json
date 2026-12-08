@@ -1,9 +1,9 @@
 {
   "condition": "delayed",
   "frequency": "hourly",
-  "checkedAt": "2026-12-08T21:23:01.140667+00:00",
-  "requiredDate": "2026-12-08T20:00:00Z",
-  "lastAvailableDate": "2026-12-08T17:00:00Z",
-  "message": "The latest complete published hour is 2026-12-08T17:00:00Z. This source publishes behind real time; forecasts use that actual cutoff and refresh hourly.",
+  "checkedAt": "2026-12-08T22:22:57.371375+00:00",
+  "requiredDate": "2026-12-08T21:00:00Z",
+  "lastAvailableDate": "2026-12-08T18:00:00Z",
+  "message": "The latest complete published hour is 2026-12-08T18:00:00Z. This source publishes behind real time; forecasts use that actual cutoff and refresh hourly.",
   "historyCount": 837
 }
