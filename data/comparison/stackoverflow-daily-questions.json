@@ -2746,7 +2746,7 @@
     },
     {
       "date": "2026-11-25",
-      "value": 28
+      "value": 26
     },
     {
       "date": "2026-11-26",
@@ -2790,7 +2790,7 @@
     },
     {
       "date": "2026-12-06",
-      "value": 23
+      "value": 22
     },
     {
       "date": "2026-12-07",
@@ -2798,14 +2798,14 @@
     },
     {
       "date": "2026-12-08",
-      "value": 41
+      "value": 42
     }
   ],
   "provenance": {
     "source": "Stack Exchange API / Stack Overflow",
     "datasetName": "New Stack Overflow questions per day",
     "sourceUrl": "https://api.stackexchange.com/docs/questions",
-    "retrievedAt": "2026-12-09T00:49:14.261022+00:00",
+    "retrievedAt": "2026-12-09T06:47:26.028692+00:00",
     "frequency": "daily",
     "units": "questions",
     "dayTimeZone": "UTC",
