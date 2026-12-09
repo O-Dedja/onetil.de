@@ -1,9 +1,9 @@
 {
   "condition": "failed",
   "frequency": "daily",
-  "checkedAt": "2026-12-09T12:42:47.090310+00:00",
+  "checkedAt": "2026-12-09T18:36:13.394555+00:00",
   "requiredDate": "2026-12-08",
   "lastAvailableDate": "2026-11-15",
-  "message": "Source validation failed (HTTP 503); previous forecasts retained.",
+  "message": "Source validation failed (TimeoutError); previous forecasts retained.",
   "historyCount": 1463
 }
