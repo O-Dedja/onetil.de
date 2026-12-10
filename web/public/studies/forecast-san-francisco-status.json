@@ -1,9 +1,9 @@
 {
   "condition": "insufficient-history",
   "frequency": "hourly",
-  "checkedAt": "2026-12-10T03:31:59.463979+00:00",
-  "requiredDate": "2026-12-10T02:00:00Z",
-  "lastAvailableDate": "2026-12-10T02:00:00Z",
-  "message": "Only 5 consecutive complete hours are available; 824 are required.",
-  "historyCount": 5
+  "checkedAt": "2026-12-10T04:30:24.301191+00:00",
+  "requiredDate": "2026-12-10T03:00:00Z",
+  "lastAvailableDate": "2026-12-10T03:00:00Z",
+  "message": "Only 6 consecutive complete hours are available; 824 are required.",
+  "historyCount": 6
 }
