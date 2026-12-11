@@ -5865,7 +5865,7 @@
     "source": "Hong Kong Immigration Department",
     "datasetName": "Daily visitor arrivals in Hong Kong",
     "sourceUrl": "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
-    "retrievedAt": "2026-12-11T06:48:26.300720+00:00",
+    "retrievedAt": "2026-12-11T12:42:47.827651+00:00",
     "frequency": "daily",
     "units": "visitors",
     "dayTimeZone": "Asia/Hong_Kong",

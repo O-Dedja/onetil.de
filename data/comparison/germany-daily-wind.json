@@ -7218,7 +7218,7 @@
     },
     {
       "date": "2026-12-10",
-      "value": 905.3081099999999
+      "value": 905.29883
     }
   ],
   "provenance": {
@@ -7229,7 +7229,7 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-12-11T06:47:30.664501+00:00",
+    "retrievedAt": "2026-12-11T12:41:28.888858+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
