@@ -1,9 +1,9 @@
 {
-  "condition": "failed",
+  "condition": "insufficient-history",
   "frequency": "hourly",
-  "checkedAt": "2026-12-15T05:29:53.015093+00:00",
-  "requiredDate": "2026-12-15T04:00:00Z",
-  "lastAvailableDate": "2026-12-04T15:00:00Z",
-  "message": "Source validation failed (HTTP 504); previous forecasts retained.",
-  "historyCount": 126
+  "checkedAt": "2026-12-15T06:39:52.726466+00:00",
+  "requiredDate": "2026-12-15T05:00:00Z",
+  "lastAvailableDate": "2026-12-15T05:00:00Z",
+  "message": "Only 128 consecutive complete hours are available; 824 are required.",
+  "historyCount": 128
 }
