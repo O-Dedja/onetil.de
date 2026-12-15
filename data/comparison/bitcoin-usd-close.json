@@ -1,10 +1,6 @@
 {
   "observations": [
     {
-      "date": "2022-12-11",
-      "value": 17085.21
-    },
-    {
       "date": "2022-12-12",
       "value": 17211.66
     },
@@ -5855,6 +5851,10 @@
     {
       "date": "2026-12-13",
       "value": 47568.4
+    },
+    {
+      "date": "2026-12-14",
+      "value": 45702.56
     }
   ],
   "provenance": {
@@ -5862,15 +5862,15 @@
     "datasetName": "BTC-USD daily closing trade price",
     "sourceUrl": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
     "apiUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-    "retrievedAt": "2026-12-14T18:38:21.893116+00:00",
+    "retrievedAt": "2026-12-15T00:55:12.678134+00:00",
     "frequency": "daily",
     "units": "USD",
     "geography": "Coinbase Exchange BTC-USD market",
-    "lastObservation": "2026-12-13",
+    "lastObservation": "2026-12-14",
     "transformation": "Final traded price (close) in each complete 86400-second BTC-USD UTC candle; current UTC day excluded; one exchange, not a global fixing",
     "missingValueTreatment": "No imputation. Missing or delayed daily candles fail refresh and retain the previous complete comparison.",
     "dayTimeZone": "UTC",
-    "expectedObservation": "2026-12-13",
+    "expectedObservation": "2026-12-14",
     "publicationStatus": "current"
   }
 }
