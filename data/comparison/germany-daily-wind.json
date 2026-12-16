@@ -7249,7 +7249,7 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-12-16T12:34:29.056520+00:00",
+    "retrievedAt": "2026-12-16T18:31:28.517400+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
