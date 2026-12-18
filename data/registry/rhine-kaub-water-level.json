@@ -5,12 +5,12 @@
   "provenance": {
     "source": "German Federal Waterways and Shipping Administration (WSV), PEGELONLINE",
     "datasetName": "Rhine at Kaub: daily mean gauge water level",
-    "retrievedAt": "2026-12-18T06:26:27Z",
+    "retrievedAt": "2026-12-18T12:23:45Z",
     "frequency": "daily",
     "units": "cm above gauge zero",
     "geography": "Rhine at Kaub, Germany",
     "sourceUrl": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/KAUB/W/measurements.json?start=P31D",
-    "transformation": "Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. Gauge height above local gauge zero, not absolute elevation or river discharge. Provisional source observations; rolling 31-day feed accumulated across refreshes. Source sample range: 63.0 to 242.0 cm.",
+    "transformation": "Arithmetic mean of all regularly sampled W readings per Europe/Berlin calendar day. Gauge height above local gauge zero, not absolute elevation or river discharge. Provisional source observations; rolling 31-day feed accumulated across refreshes. Source sample range: 67.0 to 242.0 cm.",
     "missingValueTreatment": "Current day, partial boundary days and days with missing sample intervals excluded. DST days require their actual 23/25-hour sample counts. No observation interpolation.; model input only: forward-filled 3 missing daily point(s). Published observations contain no filled values."
   },
   "observations": [
