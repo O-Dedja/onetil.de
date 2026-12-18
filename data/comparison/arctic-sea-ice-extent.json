@@ -1,10 +1,6 @@
 {
   "observations": [
     {
-      "date": "2022-12-13",
-      "value": 12.012
-    },
-    {
       "date": "2022-12-14",
       "value": 12.048
     },
@@ -5859,18 +5855,22 @@
     {
       "date": "2026-12-16",
       "value": 11.104
+    },
+    {
+      "date": "2026-12-17",
+      "value": 11.343
     }
   ],
   "provenance": {
     "source": "NSIDC / NOAA Sea Ice Index v4",
     "datasetName": "Daily Arctic sea ice extent",
     "sourceUrl": "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv",
-    "retrievedAt": "2026-12-17T18:32:03.564708+00:00",
+    "retrievedAt": "2026-12-18T12:36:25.795213+00:00",
     "frequency": "daily",
     "units": "million km\u00b2",
     "dayTimeZone": "UTC",
-    "lastObservation": "2026-12-16",
-    "expectedObservation": "2026-12-16",
+    "lastObservation": "2026-12-17",
+    "expectedObservation": "2026-12-17",
     "publicationStatus": "current",
     "transformation": "Northern Hemisphere daily Sea Ice Index v4 extent; only finite, nonnegative extent with zero missing coverage; source daily values, not interpolated historical alternate days.",
     "missingValueTreatment": "No imputation. Only a consecutive, complete trailing history is modelled; incomplete current days are excluded.",
