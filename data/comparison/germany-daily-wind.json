@@ -7261,7 +7261,7 @@
       "https://www.smard.de/app/chart_data/4067/DE/index_day.json",
       "https://www.smard.de/app/chart_data/1225/DE/index_day.json"
     ],
-    "retrievedAt": "2026-12-19T00:43:21.046126+00:00",
+    "retrievedAt": "2026-12-19T06:35:34.653051+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
