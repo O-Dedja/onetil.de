@@ -3349,7 +3349,7 @@
     "source": "Wikimedia Analytics",
     "datasetName": "English Wikipedia hourly readership",
     "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
-    "retrievedAt": "2026-12-27T07:22:27.130926Z",
+    "retrievedAt": "2026-12-27T07:34:09.956547Z",
     "frequency": "hourly",
     "units": "pageviews",
     "dayTimeZone": "UTC",
