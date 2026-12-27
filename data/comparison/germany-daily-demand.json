@@ -7250,7 +7250,39 @@
     },
     {
       "date": "2026-12-18",
-      "value": 1403.8979
+      "value": 1417.86185
+    },
+    {
+      "date": "2026-12-19",
+      "value": 1266.3016200000002
+    },
+    {
+      "date": "2026-12-20",
+      "value": 1213.74819
+    },
+    {
+      "date": "2026-12-21",
+      "value": 1374.83761
+    },
+    {
+      "date": "2026-12-22",
+      "value": 1355.1695300000001
+    },
+    {
+      "date": "2026-12-23",
+      "value": 1315.52164
+    },
+    {
+      "date": "2026-12-24",
+      "value": 1145.68228
+    },
+    {
+      "date": "2026-12-25",
+      "value": 1084.90272
+    },
+    {
+      "date": "2026-12-26",
+      "value": 1085.73208
     }
   ],
   "provenance": {
@@ -7258,16 +7290,16 @@
     "datasetName": "Germany daily realised electricity consumption",
     "sourceUrl": "https://www.smard.de/home/downloadcenter/download-marktdaten/",
     "apiUrl": "https://www.smard.de/app/chart_data/410/DE/index_day.json",
-    "retrievedAt": "2026-12-19T12:31:47.523391+00:00",
+    "retrievedAt": "2026-12-27T06:53:53.575017+00:00",
     "frequency": "daily",
     "units": "GWh",
     "geography": "Germany",
-    "lastObservation": "2026-12-18",
+    "lastObservation": "2026-12-26",
     "transformation": "SMARD filter 410, Germany, daily MWh divided by 1000; Europe/Berlin delivery dates; excludes current day and null values",
     "missingValueTreatment": "No imputation. Gaps and source lag over three days fail the refresh; previous complete artifact is retained.",
     "licence": "CC BY 4.0, Bundesnetzagentur / SMARD; provisional values may be revised",
     "dayTimeZone": "Europe/Berlin",
-    "expectedObservation": "2026-12-18",
+    "expectedObservation": "2026-12-26",
     "publicationStatus": "current"
   }
 }

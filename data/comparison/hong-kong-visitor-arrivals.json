@@ -1,38 +1,6 @@
 {
   "observations": [
     {
-      "date": "2022-12-15",
-      "value": 5020
-    },
-    {
-      "date": "2022-12-16",
-      "value": 4542
-    },
-    {
-      "date": "2022-12-17",
-      "value": 4762
-    },
-    {
-      "date": "2022-12-18",
-      "value": 4799
-    },
-    {
-      "date": "2022-12-19",
-      "value": 4992
-    },
-    {
-      "date": "2022-12-20",
-      "value": 5765
-    },
-    {
-      "date": "2022-12-21",
-      "value": 5652
-    },
-    {
-      "date": "2022-12-22",
-      "value": 6437
-    },
-    {
       "date": "2022-12-23",
       "value": 6276
     },
@@ -5859,18 +5827,50 @@
     {
       "date": "2026-12-18",
       "value": 163194
+    },
+    {
+      "date": "2026-12-19",
+      "value": 220938
+    },
+    {
+      "date": "2026-12-20",
+      "value": 209986
+    },
+    {
+      "date": "2026-12-21",
+      "value": 156661
+    },
+    {
+      "date": "2026-12-22",
+      "value": 132152
+    },
+    {
+      "date": "2026-12-23",
+      "value": 165088
+    },
+    {
+      "date": "2026-12-24",
+      "value": 167192
+    },
+    {
+      "date": "2026-12-25",
+      "value": 164445
+    },
+    {
+      "date": "2026-12-26",
+      "value": 215311
     }
   ],
   "provenance": {
     "source": "Hong Kong Immigration Department",
     "datasetName": "Daily visitor arrivals in Hong Kong",
     "sourceUrl": "https://www.immd.gov.hk/opendata/eng/transport/immigration_clearance/statistics_on_daily_passenger_traffic.csv",
-    "retrievedAt": "2026-12-19T12:32:49.426305+00:00",
+    "retrievedAt": "2026-12-27T06:55:50.148152+00:00",
     "frequency": "daily",
     "units": "visitors",
     "dayTimeZone": "Asia/Hong_Kong",
-    "lastObservation": "2026-12-18",
-    "expectedObservation": "2026-12-18",
+    "lastObservation": "2026-12-26",
+    "expectedObservation": "2026-12-26",
     "publicationStatus": "current",
     "transformation": "Sum Mainland Visitors plus Other Visitors on Arrival rows across individual control points; excludes returning Hong Kong residents, departure rows and aggregate totals; paired arrival/departure coverage required.",
     "missingValueTreatment": "No imputation. Only a consecutive, complete trailing history is modelled; incomplete current days are excluded.",

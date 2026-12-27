@@ -1,38 +1,6 @@
 {
   "observations": [
     {
-      "date": "2022-12-16",
-      "value": 16632.64
-    },
-    {
-      "date": "2022-12-17",
-      "value": 16782.25
-    },
-    {
-      "date": "2022-12-18",
-      "value": 16741.16
-    },
-    {
-      "date": "2022-12-19",
-      "value": 16439.74
-    },
-    {
-      "date": "2022-12-20",
-      "value": 16897.65
-    },
-    {
-      "date": "2022-12-21",
-      "value": 16826.56
-    },
-    {
-      "date": "2022-12-22",
-      "value": 16815.51
-    },
-    {
-      "date": "2022-12-23",
-      "value": 16777.21
-    },
-    {
       "date": "2022-12-24",
       "value": 16837.12
     },
@@ -5855,6 +5823,38 @@
     {
       "date": "2026-12-18",
       "value": 45696.65
+    },
+    {
+      "date": "2026-12-19",
+      "value": 47045.29
+    },
+    {
+      "date": "2026-12-20",
+      "value": 46402.85
+    },
+    {
+      "date": "2026-12-21",
+      "value": 44995.99
+    },
+    {
+      "date": "2026-12-22",
+      "value": 47976.41
+    },
+    {
+      "date": "2026-12-23",
+      "value": 47002.85
+    },
+    {
+      "date": "2026-12-24",
+      "value": 49181.35
+    },
+    {
+      "date": "2026-12-25",
+      "value": 49873.28
+    },
+    {
+      "date": "2026-12-26",
+      "value": 49303.86
     }
   ],
   "provenance": {
@@ -5862,15 +5862,15 @@
     "datasetName": "BTC-USD daily closing trade price",
     "sourceUrl": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
     "apiUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-    "retrievedAt": "2026-12-19T12:32:23.857847+00:00",
+    "retrievedAt": "2026-12-27T06:55:01.127597+00:00",
     "frequency": "daily",
     "units": "USD",
     "geography": "Coinbase Exchange BTC-USD market",
-    "lastObservation": "2026-12-18",
+    "lastObservation": "2026-12-26",
     "transformation": "Final traded price (close) in each complete 86400-second BTC-USD UTC candle; current UTC day excluded; one exchange, not a global fixing",
     "missingValueTreatment": "No imputation. Missing or delayed daily candles fail refresh and retain the previous complete comparison.",
     "dayTimeZone": "UTC",
-    "expectedObservation": "2026-12-18",
+    "expectedObservation": "2026-12-26",
     "publicationStatus": "current"
   }
 }
