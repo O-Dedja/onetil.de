@@ -23,7 +23,9 @@ def main():
             source_ready=True
             subprocess.run([sys.executable,str(ROOT/'scripts/compare_foundation_models.py'),'--series',series],check=True)
             successes.append(series)
-        except subprocess.CalledProcessError:
+        except subprocess.CalledProcessError as error:
+            if not source_ready and error.returncode == 75:
+                continue
             if source_ready:
                 status=ROOT/'web/public/studies'/(SERIES[series]['artifact']+'-status.json')
                 report=json.loads(status.read_text());report.update(condition='model-failed',message='Model computation failed; the previous complete comparison is retained.')

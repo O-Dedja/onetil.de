@@ -2,7 +2,7 @@
 import argparse
 import json
 import os
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -41,6 +41,14 @@ def fetch(series,target):
     return {'arctic-ice':fetch_ice,'hong-kong':fetch_visitors,'nyc-noise':fetch_noise}[series]()
 
 
+PENDING = 75  # source is late or still accumulating: not a failure
+MAX_LAG_DAYS = 7  # beyond this, a late daily source is an outage
+
+
+def overdue(latest, expected):
+    return (date.fromisoformat(expected) - date.fromisoformat(latest)).days > MAX_LAG_DAYS
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--series',choices=list(SERIES),default='demand');args=parser.parse_args()
     profile=SERIES[args.series]
@@ -69,7 +77,8 @@ def main():
             previous=json.loads(artifact.read_text())
             if previous['status']=='ready' and frequency!='hourly':
                 write(status,report)
-                raise SystemExit(report['message'])
+                print(report['message'])
+                raise SystemExit(1 if overdue(latest,expected) else PENDING)
             if previous['status']!='ready': report['message']+=' Initial forecasts use only this verified historical cutoff.'
         write(target,source)
         write(status,report)
@@ -77,7 +86,8 @@ def main():
     except SourcePending as error:
         report.update(condition=error.condition,message=str(error),lastAvailableDate=error.last or prior_report.get('lastAvailableDate'),historyCount=error.count if error.count is not None else prior_report.get('historyCount'))
         write(status,report)
-        raise SystemExit(str(error)) from None
+        print(error)
+        raise SystemExit(PENDING if error.condition in ('delayed','insufficient-history','rate-limited','quota-limited','backfilling') else 1) from None
     except Exception as error:  # noqa: BLE001 - isolate external-provider failures and publish an honest failure status.
         previous=json.loads(artifact.read_text())
         latest=previous.get('observations',[])
