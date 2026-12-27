@@ -215,9 +215,6 @@ try {
   assert.equal(await page.getByLabel("Forecast model", { exact: true }).inputValue(), "seasonal-naive");
   assert.equal(await page.getByRole("alert").filter({ hasText: "Chronos-2 test service unavailable" }).count(), 0);
 
-  await visit(page, "/notes/recession-rate-distortion");
-  assert.ok(await page.locator(".katex").count() > 0, "The essay's equations must render");
-
   await visit(page, "/studies/little-prince");
   const walkMap = page.getByRole("img", { name: "Desert map of the Little Prince’s walk" });
   const step = page.getByRole("button", { name: "Step", exact: true });

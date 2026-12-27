@@ -14,14 +14,14 @@ export default function Home() {
     <header className={styles.hero}>
       <div>
         <h1>A record of change.</h1>
-        <p className={styles.lead}>Follow Arctic sea ice, Wikipedia readership, and other public records. See what the models <ConceptTerm id="forecast">forecast</ConceptTerm>, then compare their predictions with later readings.</p>
+        <p className={styles.lead}>Public records, and <ConceptTerm id="forecast">forecasts</ConceptTerm> checked against what happened next.</p>
         <div className={styles.actions}><Link href="/data" className={styles.primary}>Explore the data <span aria-hidden="true">→</span></Link><Link href="/studies/forecast-comparison">Enter the forecast lab <span aria-hidden="true">→</span></Link></div>
       </div>
     </header>
     <section aria-labelledby="observations-heading" className={styles.observations}>
       <div className={styles.sectionHeading}><h2 id="observations-heading">Recent observations</h2><Link href="/data">All {series.length} series <span aria-hidden="true">→</span></Link></div>
       <div className={styles.grid}>{featured.map(s=><ObservationCard key={s.id} series={s}/>)}</div>
-      <p className={styles.dateNote}>Dates show when observations were made. Sources can report them later because of <ConceptTerm id="publication-lag">publication lag</ConceptTerm>. Select a dotted term to explore its meaning.</p>
+      <p className={styles.dateNote}>Dates mark observation, not release: see <ConceptTerm id="publication-lag">publication lag</ConceptTerm>.</p>
     </section>
     <section className={styles.explore} aria-label="Explore the notebook">
       <div className={styles.feature}>
@@ -34,7 +34,7 @@ export default function Home() {
         <Link href="/studies/aral-sea" className={styles.feature}><span className="eyebrow">Satellite study</span><h2>The shrinking Aral Sea.</h2><p>Move through decades of satellite imagery and follow the changing shoreline.</p><span className={styles.featureLink}>Explore the satellite record <span aria-hidden="true">→</span></span></Link>
         <Link href="/studies/little-prince" className={styles.feature}><span className="eyebrow">Probability study</span><h2>The Little Prince and the Well</h2><p>Follow the Little Prince through the desert. How long before he comes back to the well?</p><span className={styles.featureLink}>Take a walk <span aria-hidden="true">→</span></span></Link>
         <a href="/studies/eclipse" className={styles.feature}><span className="eyebrow">Solar eclipse · Jena, 2015</span><h2>A shadow in daylight.</h2><p>Compare rooftop sunlight readings from the eclipse with two nearby days.</p><span className={styles.featureLink}>Explore the study <span aria-hidden="true">→</span></span></a>
-        <Link href="/notes" className={styles.feature}><span className="eyebrow">From the notebook</span><h2>Notes on measurement</h2><p>Essays on measurement, inference, and the categories we use to understand the world.</p><span className={styles.featureLink}>Read the notes <span aria-hidden="true">→</span></span></Link>
+        <Link href="/notes" className={styles.feature}><h2>Notes</h2><p>On measurement and inference.</p><span className={styles.featureLink}>Open notes <span aria-hidden="true">→</span></span></Link>
       </div>
     </section>
   </div>;

@@ -285,31 +285,6 @@ const entries = {
     broader: "estimate",
     related: ["comparison-reference", "solar-irradiance", "counterfactual"],
   },
-  "information-theory": {
-    title: "Information theory",
-    meaning: "The study of how information can be measured, compressed and communicated.",
-    related: ["lossy-compression"],
-  },
-  "lossy-compression": {
-    title: "Lossy compression",
-    meaning: "Representing information more compactly by giving up some of the original detail.",
-    here: "The note treats the single decision “recession or not” as a compressed description of many economic measurements.",
-    related: ["information-theory", "rate-distortion", "recession"],
-  },
-  "rate-distortion": {
-    title: "Rate–distortion theory",
-    meaning: "A theory of how much detail you must give up when you describe something with a limited amount of information.",
-    here: "The note uses the theory to ask which details a one-bit recession decision should preserve.",
-    broader: "information-theory",
-    related: ["lossy-compression", "recession"],
-  },
-  recession: {
-    title: "Recession",
-    meaning: "A broad decline in economic activity. To date US recessions, the NBER considers several indicators, including income, employment and production.",
-    here: "The note asks what is lost when these different measurements are compressed into one category.",
-    related: ["rate-distortion", "lossy-compression"],
-    source: ["NBER business cycle dating", "https://www.nber.org/research/business-cycle-dating"],
-  },
 } as const;
 
 export type ConceptId = keyof typeof entries;

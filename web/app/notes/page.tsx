@@ -12,9 +12,11 @@ export default async function NotesIndex() {
       <header className={styles.header}>
         <h1 className={styles.title}>Notes</h1>
         <p className={styles.lede}>
-          Essays on measurement, inference, and the categories we use to understand the world.
+          On measurement and inference.
         </p>
       </header>
+
+      {notes.length === 0 && <p>No notes yet.</p>}
 
       <ol className={styles.list}>
         {notes.map((note) => (

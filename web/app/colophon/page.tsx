@@ -12,15 +12,15 @@ export default function Colophon() {
     <article className={styles.wrap}>
       <header className={styles.header}>
         <h1 className={styles.title}>Colophon</h1>
-        <p>onetil is a public notebook for following measurements over time and checking forecasts against what happens next.</p>
+        <p>onetil is a public notebook for measurements and forecasts.</p>
       </header>
       <section className={styles.section}>
         <h2>Design principles <span>(MUTU)</span></h2>
         <dl className={styles.principles}>
-          <dt>Minimal</dt><dd>Use what the purpose requires, and make the essential easy to find.</dd>
-          <dt>Universal</dt><dd>Make the work understandable and usable across differences in ability, experience, and circumstance.</dd>
-          <dt>Timeless</dt><dd>Build the work so people can understand and maintain it as tools and tastes change.</dd>
-          <dt>Useful</dt><dd>Judge the work by what it helps people understand, decide, or do.</dd>
+          <dt>Minimal</dt><dd>Only what is needed.</dd>
+          <dt>Universal</dt><dd>Clear to anyone.</dd>
+          <dt>Timeless</dt><dd>Made to last.</dd>
+          <dt>Useful</dt><dd>Helps people understand and act.</dd>
         </dl>
       </section>
       <section className={styles.section}>

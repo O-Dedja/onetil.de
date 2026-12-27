@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "onetil.de",
     description: DESCRIPTION,
-    url: "https://onetil.de",
     siteName: "onetil.de",
     type: "website",
   },

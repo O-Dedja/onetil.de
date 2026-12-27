@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 // Exercise the actual built deployment, including bundled data and the API.
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:3000";
 
-for (const route of ["/", "/data", "/data/sunspots", "/notes", "/notes/recession-rate-distortion", "/colophon", "/studies", "/studies/macro-monitor", "/studies/little-prince", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
+for (const route of ["/", "/data", "/data/sunspots", "/notes", "/colophon", "/studies", "/studies/macro-monitor", "/studies/little-prince", "/studies/eclipse", "/studies/forecast-comparison", "/studies/forecast-comparison/wind", "/studies/forecast-comparison/bitcoin"]) {
   test(`production content: ${route}`, async () => {
     const response = await fetch(new URL(route, base));
     assert.equal(response.status, 200);
@@ -330,7 +330,6 @@ test("concept terms are discoverable on the main reading surfaces", async () => 
     ["/data/sunspots", "forecast-origin"],
     ["/studies/eclipse", "solar-irradiance"],
     ["/studies/little-prince", "recurrence"],
-    ["/notes/recession-rate-distortion", "rate-distortion"],
     ["/colophon", "coverage"],
   ]) {
     const response = await fetch(new URL(path, base));
