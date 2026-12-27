@@ -31,6 +31,7 @@ from onetil_engine.evaluation.metrics import (
 from onetil_engine.forecasting.base import Forecaster
 from onetil_engine.history import load_history, merge, save_history
 from onetil_engine.processing.transform import fill_calendar_gaps
+from onetil_engine.retry import with_retry
 
 QUANTILE_LEVELS: tuple[float, ...] = (0.1, 0.5, 0.9)
 DEFAULT_HORIZON = 12
@@ -98,7 +99,7 @@ def run_pipeline(
         raise ValueError("dataset id must be a filename-safe slug")
     if min(horizon, backtest_holdout, mase_season_length) < 1:
         raise ValueError("horizon, holdout, and season length must be positive")
-    raw = source.fetch()
+    raw = with_retry(source.fetch)
     fresh = validate_observations(raw.observations)
     history_path = history_dir / f"{source.id}.csv" if history_dir else None
     observations = validate_observations(

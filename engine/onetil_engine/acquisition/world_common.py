@@ -8,6 +8,8 @@ from datetime import UTC, date, timedelta
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from onetil_engine.retry import with_retry
+
 
 class SourcePending(RuntimeError):
     def __init__(self, message, *, last=None, count=None, condition='unavailable'):
@@ -18,8 +20,10 @@ class SourcePending(RuntimeError):
 
 
 def text(url, *, user_agent='onetil.de public forecasting laboratory'):
-    with urlopen(Request(url,headers={'User-Agent':user_agent,'Accept-Encoding':'identity'}),timeout=90) as response:
-        body=response.read()
+    def read():
+        with urlopen(Request(url,headers={'User-Agent':user_agent,'Accept-Encoding':'identity'}),timeout=90) as response:
+            return response.read()
+    body=with_retry(read)
     if body[:2]==b'\x1f\x8b': body=gzip.decompress(body)
     return body.decode('utf-8-sig')
 

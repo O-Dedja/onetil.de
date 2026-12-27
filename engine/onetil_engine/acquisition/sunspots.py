@@ -27,7 +27,6 @@ Solar Influences Data Analysis Center, Royal Observatory of Belgium.
 from __future__ import annotations
 
 import csv
-import time
 import urllib.request
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -44,15 +43,8 @@ class SunspotSource:
 
     def fetch(self) -> RawSeries:
         req = urllib.request.Request(URL, headers={"User-Agent": "onetil.de data pipeline"})
-        for attempt in range(3):
-            try:
-                with urllib.request.urlopen(req, timeout=30) as response:
-                    text = response.read().decode("utf-8")
-                break
-            except OSError:
-                if attempt == 2:
-                    raise
-                time.sleep(5 * (attempt + 1))
+        with urllib.request.urlopen(req, timeout=30) as response:
+            text = response.read().decode("utf-8")
 
         observations: list[ObservationPoint] = []
         for row in csv.reader(text.splitlines(), delimiter=";"):
