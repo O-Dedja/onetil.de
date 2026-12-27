@@ -5862,7 +5862,7 @@
     "datasetName": "BTC-USD daily closing trade price",
     "sourceUrl": "https://docs.cdp.coinbase.com/exchange/reference/exchangerestapi_getproductcandles",
     "apiUrl": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-    "retrievedAt": "2026-12-27T12:34:47.848426+00:00",
+    "retrievedAt": "2026-12-27T18:30:47.442897+00:00",
     "frequency": "daily",
     "units": "USD",
     "geography": "Coinbase Exchange BTC-USD market",
