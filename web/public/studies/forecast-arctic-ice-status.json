@@ -1,7 +1,7 @@
 {
   "condition": "delayed",
   "frequency": "daily",
-  "checkedAt": "2026-12-28T00:48:23.717835+00:00",
+  "checkedAt": "2026-12-28T06:49:28.496502+00:00",
   "requiredDate": "2026-12-27",
   "lastAvailableDate": "2026-12-26",
   "message": "Awaiting the complete local-calendar observation for 2026-12-27; last available complete day is 2026-12-26.",
