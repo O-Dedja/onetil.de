@@ -7,20 +7,20 @@
   "artifactUrl": "/studies/forecast-wikipedia.json",
   "recipe": "hourly-v1",
   "status": "ready",
-  "generatedAt": "2026-12-29T18:26:00.551184+00:00",
-  "sourceHash": "25f2d7982b450fecaa14c337f1891e7f0803704e9ac20dbddceee4073efa4df1",
+  "generatedAt": "2026-12-29T19:22:37.791304+00:00",
+  "sourceHash": "054f5db2fb64c4379b18d0b96f9fb6b227df46c67d93f1ae831561647731180c",
   "source": {
     "source": "Wikimedia Analytics",
     "datasetName": "English Wikipedia hourly readership",
     "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
-    "retrievedAt": "2026-12-29T18:25:43.866061Z",
+    "retrievedAt": "2026-12-29T19:22:28.738127Z",
     "frequency": "hourly",
     "units": "pageviews",
     "dayTimeZone": "UTC",
     "timeZone": "UTC",
     "timestampMeaning": "Start of each complete UTC hour",
     "lastObservation": "2026-12-29T13:00:00Z",
-    "expectedObservation": "2026-12-29T17:00:00Z",
+    "expectedObservation": "2026-12-29T18:00:00Z",
     "publicationStatus": "delayed",
     "maxPublicationLagHours": 6,
     "transformation": "English Wikipedia, all access methods, agent=user. Explicit hourly pageviews, not unique readers. Automated-agent filtering follows Wikimedia methodology. Missing hours are never counted as zero.",
@@ -29,10 +29,6 @@
     "revisionPolicy": "The full rolling 35-day window is re-fetched for revisions. Wikimedia commonly publishes a few hours behind real time; forecasts advance with the latest complete published hour within a six-hour limit."
   },
   "observations": [
-    {
-      "date": "2026-11-24T18:00:00Z",
-      "value": 8575993
-    },
     {
       "date": "2026-11-24T19:00:00Z",
       "value": 8763780
