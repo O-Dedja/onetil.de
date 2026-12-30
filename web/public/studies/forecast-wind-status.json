@@ -1,9 +1,9 @@
 {
-  "condition": "delayed",
+  "condition": "failed",
   "frequency": "daily",
-  "checkedAt": "2026-12-29T18:34:20.409197+00:00",
-  "requiredDate": "2026-12-28",
+  "checkedAt": "2026-12-30T00:45:03.090627+00:00",
+  "requiredDate": "2026-12-29",
   "lastAvailableDate": "2026-12-26",
-  "message": "Awaiting the complete local-calendar observation for 2026-12-28; last available complete day is 2026-12-26.",
+  "message": "Source validation failed (ValueError); previous forecasts retained.",
   "historyCount": 1821
 }
