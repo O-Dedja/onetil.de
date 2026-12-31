@@ -1,10 +1,6 @@
 {
   "observations": [
     {
-      "date": "2026-11-26T11:00:00Z",
-      "value": 5649287
-    },
-    {
       "date": "2026-11-26T12:00:00Z",
       "value": 6209911
     },
@@ -3347,20 +3343,24 @@
     {
       "date": "2026-12-31T07:00:00Z",
       "value": 5547301
+    },
+    {
+      "date": "2026-12-31T08:00:00Z",
+      "value": 5363774
     }
   ],
   "provenance": {
     "source": "Wikimedia Analytics",
     "datasetName": "English Wikipedia hourly readership",
     "sourceUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
-    "retrievedAt": "2026-12-31T11:22:37.113636Z",
+    "retrievedAt": "2026-12-31T12:26:57.414698Z",
     "frequency": "hourly",
     "units": "pageviews",
     "dayTimeZone": "UTC",
     "timeZone": "UTC",
     "timestampMeaning": "Start of each complete UTC hour",
-    "lastObservation": "2026-12-31T07:00:00Z",
-    "expectedObservation": "2026-12-31T10:00:00Z",
+    "lastObservation": "2026-12-31T08:00:00Z",
+    "expectedObservation": "2026-12-31T11:00:00Z",
     "publicationStatus": "delayed",
     "maxPublicationLagHours": 6,
     "transformation": "English Wikipedia, all access methods, agent=user. Explicit hourly pageviews, not unique readers. Automated-agent filtering follows Wikimedia methodology. Missing hours are never counted as zero.",
