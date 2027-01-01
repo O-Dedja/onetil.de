@@ -5,7 +5,7 @@
   "provenance": {
     "source": "SILSO / WDC-SILSO, Royal Observatory of Belgium",
     "datasetName": "Daily total sunspot number",
-    "retrievedAt": "2027-01-01T06:29:12Z",
+    "retrievedAt": "2027-01-01T12:24:32Z",
     "frequency": "daily",
     "units": "sunspot number (Wolf number)",
     "geography": "global (disk-integrated solar observation)",
@@ -292245,6 +292245,130 @@
     {
       "date": "2026-11-30",
       "value": 48.0
+    },
+    {
+      "date": "2026-12-01",
+      "value": 51.0
+    },
+    {
+      "date": "2026-12-02",
+      "value": 72.0
+    },
+    {
+      "date": "2026-12-03",
+      "value": 71.0
+    },
+    {
+      "date": "2026-12-04",
+      "value": 89.0
+    },
+    {
+      "date": "2026-12-05",
+      "value": 81.0
+    },
+    {
+      "date": "2026-12-06",
+      "value": 77.0
+    },
+    {
+      "date": "2026-12-07",
+      "value": 78.0
+    },
+    {
+      "date": "2026-12-08",
+      "value": 70.0
+    },
+    {
+      "date": "2026-12-09",
+      "value": 44.0
+    },
+    {
+      "date": "2026-12-10",
+      "value": 65.0
+    },
+    {
+      "date": "2026-12-11",
+      "value": 52.0
+    },
+    {
+      "date": "2026-12-12",
+      "value": 49.0
+    },
+    {
+      "date": "2026-12-13",
+      "value": 38.0
+    },
+    {
+      "date": "2026-12-14",
+      "value": 27.0
+    },
+    {
+      "date": "2026-12-15",
+      "value": 23.0
+    },
+    {
+      "date": "2026-12-16",
+      "value": 26.0
+    },
+    {
+      "date": "2026-12-17",
+      "value": 26.0
+    },
+    {
+      "date": "2026-12-18",
+      "value": 50.0
+    },
+    {
+      "date": "2026-12-19",
+      "value": 41.0
+    },
+    {
+      "date": "2026-12-20",
+      "value": 35.0
+    },
+    {
+      "date": "2026-12-21",
+      "value": 27.0
+    },
+    {
+      "date": "2026-12-22",
+      "value": 18.0
+    },
+    {
+      "date": "2026-12-23",
+      "value": 26.0
+    },
+    {
+      "date": "2026-12-24",
+      "value": 28.0
+    },
+    {
+      "date": "2026-12-25",
+      "value": 17.0
+    },
+    {
+      "date": "2026-12-26",
+      "value": 53.0
+    },
+    {
+      "date": "2026-12-27",
+      "value": 57.0
+    },
+    {
+      "date": "2026-12-28",
+      "value": 64.0
+    },
+    {
+      "date": "2026-12-29",
+      "value": 78.0
+    },
+    {
+      "date": "2026-12-30",
+      "value": 91.0
+    },
+    {
+      "date": "2026-12-31",
+      "value": 86.0
     }
   ],
   "illustrative": false,
@@ -292261,205 +292385,205 @@
   },
   "forecast": [
     {
-      "date": "2026-12-01",
-      "median": 47.9998,
-      "lower": 19.4579,
-      "upper": 76.5417
+      "date": "2027-01-01",
+      "median": 86.0003,
+      "lower": 57.4622,
+      "upper": 114.5384
     },
     {
-      "date": "2026-12-02",
-      "median": 47.9996,
-      "lower": 7.6349,
-      "upper": 88.3642
+      "date": "2027-01-02",
+      "median": 86.0006,
+      "lower": 45.6413,
+      "upper": 126.3598
     },
     {
-      "date": "2026-12-03",
-      "median": 47.9993,
-      "lower": -1.4373,
-      "upper": 97.436
+      "date": "2027-01-03",
+      "median": 86.0008,
+      "lower": 36.5708,
+      "upper": 135.4309
     },
     {
-      "date": "2026-12-04",
-      "median": 47.9991,
-      "lower": -9.0858,
-      "upper": 105.084
+      "date": "2027-01-04",
+      "median": 86.0011,
+      "lower": 28.9238,
+      "upper": 143.0784
     },
     {
-      "date": "2026-12-05",
-      "median": 47.9989,
-      "lower": -15.8244,
-      "upper": 111.8222
+      "date": "2027-01-05",
+      "median": 86.0014,
+      "lower": 22.1866,
+      "upper": 149.8162
     },
     {
-      "date": "2026-12-06",
-      "median": 47.9987,
-      "lower": -21.9167,
-      "upper": 117.9141
+      "date": "2027-01-06",
+      "median": 86.0017,
+      "lower": 16.0956,
+      "upper": 155.9077
     },
     {
-      "date": "2026-12-07",
-      "median": 47.9984,
-      "lower": -27.5193,
-      "upper": 123.5162
+      "date": "2027-01-07",
+      "median": 86.0019,
+      "lower": 10.4943,
+      "upper": 161.5096
     },
     {
-      "date": "2026-12-08",
-      "median": 47.9982,
-      "lower": -32.7342,
-      "upper": 128.7306
+      "date": "2027-01-08",
+      "median": 86.0022,
+      "lower": 5.2806,
+      "upper": 166.7238
     },
     {
-      "date": "2026-12-09",
-      "median": 47.998,
-      "lower": -37.6322,
-      "upper": 133.6282
+      "date": "2027-01-09",
+      "median": 86.0025,
+      "lower": 0.3837,
+      "upper": 171.6212
     },
     {
-      "date": "2026-12-10",
-      "median": 47.9978,
-      "lower": -42.265,
-      "upper": 138.2605
+      "date": "2027-01-10",
+      "median": 86.0028,
+      "lower": -4.2479,
+      "upper": 176.2534
     },
     {
-      "date": "2026-12-11",
-      "median": 47.9975,
-      "lower": -46.6714,
-      "upper": 142.6665
+      "date": "2027-01-11",
+      "median": 86.003,
+      "lower": -8.6533,
+      "upper": 180.6594
     },
     {
-      "date": "2026-12-12",
-      "median": 47.9973,
-      "lower": -50.8819,
-      "upper": 146.8765
+      "date": "2027-01-12",
+      "median": 86.0033,
+      "lower": -12.8627,
+      "upper": 184.8693
     },
     {
-      "date": "2026-12-13",
-      "median": 47.9971,
-      "lower": -54.9203,
-      "upper": 150.9145
+      "date": "2027-01-13",
+      "median": 86.0036,
+      "lower": -16.9001,
+      "upper": 188.9072
     },
     {
-      "date": "2026-12-14",
-      "median": 47.9969,
-      "lower": -58.8062,
-      "upper": 154.8
+      "date": "2027-01-14",
+      "median": 86.0039,
+      "lower": -20.785,
+      "upper": 192.7927
     },
     {
-      "date": "2026-12-15",
-      "median": 47.9967,
-      "lower": -62.5558,
-      "upper": 158.5491
+      "date": "2027-01-15",
+      "median": 86.0041,
+      "lower": -24.5336,
+      "upper": 196.5418
     },
     {
-      "date": "2026-12-16",
-      "median": 47.9964,
-      "lower": -66.1824,
-      "upper": 162.1753
+      "date": "2027-01-16",
+      "median": 86.0044,
+      "lower": -28.1592,
+      "upper": 200.168
     },
     {
-      "date": "2026-12-17",
-      "median": 47.9962,
-      "lower": -69.6974,
-      "upper": 165.6898
+      "date": "2027-01-17",
+      "median": 86.0047,
+      "lower": -31.6732,
+      "upper": 203.6826
     },
     {
-      "date": "2026-12-18",
-      "median": 47.996,
-      "lower": -73.1105,
-      "upper": 169.1025
+      "date": "2027-01-18",
+      "median": 86.005,
+      "lower": -35.0854,
+      "upper": 207.0953
     },
     {
-      "date": "2026-12-19",
-      "median": 47.9958,
-      "lower": -76.4302,
-      "upper": 172.4217
+      "date": "2027-01-19",
+      "median": 86.0052,
+      "lower": -38.4041,
+      "upper": 210.4145
     },
     {
-      "date": "2026-12-20",
-      "median": 47.9955,
-      "lower": -79.6636,
-      "upper": 175.6547
+      "date": "2027-01-20",
+      "median": 86.0055,
+      "lower": -41.6366,
+      "upper": 213.6476
     },
     {
-      "date": "2026-12-21",
-      "median": 47.9953,
-      "lower": -82.8173,
-      "upper": 178.8079
+      "date": "2027-01-21",
+      "median": 86.0058,
+      "lower": -44.7893,
+      "upper": 216.8009
     },
     {
-      "date": "2026-12-22",
-      "median": 47.9951,
-      "lower": -85.8967,
-      "upper": 181.8869
+      "date": "2027-01-22",
+      "median": 86.0061,
+      "lower": -47.8679,
+      "upper": 219.88
     },
     {
-      "date": "2026-12-23",
-      "median": 47.9949,
-      "lower": -88.907,
-      "upper": 184.8968
+      "date": "2027-01-23",
+      "median": 86.0063,
+      "lower": -50.8773,
+      "upper": 222.8899
     },
     {
-      "date": "2026-12-24",
-      "median": 47.9947,
-      "lower": -91.8526,
-      "upper": 187.8419
+      "date": "2027-01-24",
+      "median": 86.0066,
+      "lower": -53.822,
+      "upper": 225.8352
     },
     {
-      "date": "2026-12-25",
-      "median": 47.9944,
-      "lower": -94.7375,
-      "upper": 190.7264
+      "date": "2027-01-25",
+      "median": 86.0069,
+      "lower": -56.706,
+      "upper": 228.7198
     },
     {
-      "date": "2026-12-26",
-      "median": 47.9942,
-      "lower": -97.5654,
-      "upper": 193.5538
+      "date": "2027-01-26",
+      "median": 86.0072,
+      "lower": -59.533,
+      "upper": 231.5473
     },
     {
-      "date": "2026-12-27",
-      "median": 47.994,
-      "lower": -100.3394,
-      "upper": 196.3273
+      "date": "2027-01-27",
+      "median": 86.0074,
+      "lower": -62.3061,
+      "upper": 234.321
     },
     {
-      "date": "2026-12-28",
-      "median": 47.9938,
-      "lower": -103.0625,
-      "upper": 199.05
+      "date": "2027-01-28",
+      "median": 86.0077,
+      "lower": -65.0284,
+      "upper": 237.0438
     },
     {
-      "date": "2026-12-29",
-      "median": 47.9935,
-      "lower": -105.7375,
-      "upper": 201.7246
+      "date": "2027-01-29",
+      "median": 86.008,
+      "lower": -67.7025,
+      "upper": 239.7185
     },
     {
-      "date": "2026-12-30",
-      "median": 47.9933,
-      "lower": -108.3668,
-      "upper": 204.3535
+      "date": "2027-01-30",
+      "median": 86.0083,
+      "lower": -70.331,
+      "upper": 242.3475
     }
   ],
   "evaluation": [
     {
       "metric": "MAE",
-      "value": 54.7526,
+      "value": 23.1676,
       "description": "Mean absolute error on 12 observed holdout points (naive-drift)."
     },
     {
       "metric": "RMSE",
-      "value": 56.5675,
+      "value": 26.7004,
       "description": "Root mean squared error over the same observed holdout."
     },
     {
       "metric": "MASE",
-      "value": 3.9083,
+      "value": 1.6539,
       "description": "Holdout MAE divided by in-sample seasonal-naive MAE; below 1 means smaller error than that training scale, not a head-to-head holdout win."
     },
     {
       "metric": "coverage",
-      "value": 0.75,
+      "value": 1.0,
       "description": "Share of 12 observed holdout points inside the interval; nominal target 80%. One holdout cannot establish calibration."
     }
   ]
