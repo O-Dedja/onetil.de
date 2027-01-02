@@ -1,7 +1,7 @@
 {
   "condition": "failed",
   "frequency": "daily",
-  "checkedAt": "2027-01-02T06:36:31.390107+00:00",
+  "checkedAt": "2027-01-02T12:32:13.411125+00:00",
   "requiredDate": "2027-01-01",
   "lastAvailableDate": "2026-12-26",
   "message": "Source validation failed (ValueError); previous forecasts retained.",
